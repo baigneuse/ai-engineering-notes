@@ -1,13 +1,22 @@
-# Publication policy · 精选公开规则
+# Publication Policy / 公开边界
 
-1. **Default private** — only explicit approved public items may be exported. A public repository is not a private backup.
-2. **No private-source links** — never publish private Notion page addresses, personal conversation links, internal project paths, customer data, secrets, tokens, identity details, private uploads, or screenshots.
-3. **Portable integrity** — preserve existing colon-based IDs, dates, primary source URLs, Related IDs, evidence status, and corrections; never reuse an ID.
-4. **Evidence truth** — separate official specification, vendor claims, interpretation, proposed experiments, and documented local results. Do not present a proposed test as performed.
-5. **Public changes** — review the exact content to be made public; new items are draft-only until explicitly approved. Already approved items may receive reviewed corrections with a readback check.
-6. **Traceability** — update manifest and verify every changed file; no blank daily commits, no automatic release from an unverified source.
-7. **Intellectual property** — summarize/paraphrase and link to the original source; do not mirror proprietary code, whole articles or closed-licensed content.
+## Scope
 
-**Canonical workspace:** Private curated knowledge base. This repository contains only selected editorial derivatives and does not overwrite the private canonical records.
+2026-12-07：资料库所有当时存在、经过安全检查的 **16 Concepts、45 Events、8 Debates、45 Field Notes** 已根据所有者明确提出的全量迁移要求公开。公开的是筛选后的研究文本，而不是整个 Notion 工作区。
 
-**Automation:** A daily review task may synchronize already approved items, while new candidates require approval. Publishing from a public CI workflow must not expose Notion credentials.
+## Default-private safeguards
+
+- 私人 Notion canonical 数据、用户记忆、个人职业资料、原始聊天、私有 GitHub 源码、内部客户或雇主记录、凭证及个人身份资料不公开。
+- 私人原始 Notion 页面链接与附件不进入公开 Markdown。发现非可移植附件或私人段落先移除或另作安全改写，不能盲目复制。
+- 公开研究保留稳定 colon-based Portable IDs、标准 Source URLs、相关对象 ID、事件日期、复核日期、证据状态和重要修正。
+- 公共网页、代码仓库可阅读，不等于获得复制与再分发许可。保留来源指向并用原创摘要，不复制整篇第三方作品。
+- 区分官方发布、厂商/作者自述、推断、Open Question、未执行实验和已执行合成微实验，不将局部测试标记为产品全面通过。
+
+## Updates and review gates
+
+- **Already published objects:** 只有确有实质变更、通过内容/隐私/来源审核时才增量同步；提交后回读验证，无改动不产生空 commit。
+- **Future new objects:** 默认先作为候选，检查用途与公开边界；未经明确授权不自动从私人主库披露新对象。
+- 不在公开 GitHub Actions 中保存私人 Notion 凭据，不允许未经审批的自动发布或数据写回私有主库。
+- 出现不确定的个人信息、外部权限、版权或材料来源时，暂停对应对象并报告，不能以“全量”作为无条件披露授权。
+
+**Canonical:** Private knowledge base remains the source of truth. This repository is a portable, curated public mirror, not a full private backup or a two-way sync.

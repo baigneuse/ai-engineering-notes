@@ -7,7 +7,6 @@ status: "Active"
 last_reviewed: 2026-11-23
 source_urls:
   - "https://blog.primeradiant.com/external-sandboxes-for-coding-agents/"
-  - "http://localhost"
   - "https://github.com/prime-radiant-inc/external-sandbox-v86"
   - "https://github.com/prime-radiant-inc/external-sandbox-container"
   - "https://github.com/prime-radiant-inc/external-sandbox-quicksand"

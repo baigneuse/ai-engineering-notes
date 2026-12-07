@@ -1,0 +1,1427 @@
+{
+  "schema_version": "portable-source-index-v1",
+  "generated_at": "2026-12-07",
+  "sources": [
+    {
+      "url": "http://HARNESS.md",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "http://TEST.md",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "http://urlquery.net",
+      "related_ids": [
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "fieldnote:2026-11-agent-external-boundary-incident-analysis"
+      ]
+    },
+    {
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://agent.datasette.io/",
+      "related_ids": [
+        "fieldnote:2026-12-datasette-agent-apps"
+      ]
+    },
+    {
+      "url": "https://agentctl.dev/",
+      "related_ids": [
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://aihub.caict.ac.cn/docs/doHzAm6DAunx",
+      "related_ids": [
+        "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval"
+      ]
+    },
+    {
+      "url": "https://aliyun.github.io/ai-agent-handbook/en/",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-harness",
+        "concept:agent-memory",
+        "concept:agent-runtime",
+        "concept:ai-finops",
+        "concept:context-engineering",
+        "debate:agent-control-plane-standard",
+        "event:2026-09-22-alibaba-ai-agent-handbook"
+      ]
+    },
+    {
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "related_ids": [
+        "event:2026-12-01-dr-tulu2-simulated-search"
+      ]
+    },
+    {
+      "url": "https://allenai.org/blog/molmo3",
+      "related_ids": [
+        "event:2026-12-03-molmo3-spatial-grounding"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.03854",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.13705",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.23884",
+      "related_ids": [
+        "debate:agent-control-plane-standard"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.34167",
+      "related_ids": [
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.02650",
+      "related_ids": [
+        "event:2026-11-02-eth-long-live-sh"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.21003",
+      "related_ids": [
+        "event:2026-11-16-k2-horizon-technical-paper"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34232",
+      "related_ids": [
+        "event:2026-11-25-os-omni"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34813",
+      "related_ids": [
+        "debate:programmatic-vs-generative-visual-reasoning",
+        "event:2026-11-25-solve-vision-with-code",
+        "fieldnote:2026-11-code-driven-visuals"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02442",
+      "related_ids": [
+        "event:2026-12-01-freehand-harness"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2503.24278v2",
+      "related_ids": [
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://auto-eval.github.io/",
+      "related_ids": [
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/ai/agentic-ai/c2/",
+      "related_ids": [
+        "event:2026-11-30-aws-project-c2"
+      ]
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+      "related_ids": [
+        "event:2026-12-02-github-public-pr-target-default-block",
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "related_ids": [
+        "event:2026-12-02-github-public-pr-target-default-block",
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "related_ids": [
+        "debate:agent-swarm-vs-single-model-economics",
+        "event:2026-11-10-google-gemini4-carbon-swarm"
+      ]
+    },
+    {
+      "url": "https://blog.primeradiant.com/external-sandboxes-for-coding-agents/",
+      "related_ids": [
+        "fieldnote:2026-11-external-sandboxes-agent-tool-routing"
+      ]
+    },
+    {
+      "url": "https://chunduai.com/tutorials/claude-code-seedance-video",
+      "related_ids": [
+        "fieldnote:2026-11-eian-video-workflow"
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "related_ids": [
+        "event:2026-11-23-claude-ship"
+      ]
+    },
+    {
+      "url": "https://d3ccyth396mz21.cloudfront.net/publications/st-webagentbench-a-benchmark-for-evaluating-safety-and-trustworthiness-in-web-agents",
+      "related_ids": [
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
+      ]
+    },
+    {
+      "url": "https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/",
+      "related_ids": [
+        "fieldnote:2026-11-curl-rust-rewrites-maintenance-gap"
+      ]
+    },
+    {
+      "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+      "related_ids": [
+        "concept:world-model",
+        "debate:world-model-vs-physical-simulator",
+        "event:2026-10-27-genie-4"
+      ]
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1751530",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1758156",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://developers.llamaindex.ai/python/examples/ingestion/document_management_pipeline/",
+      "related_ids": [
+        "concept:rag",
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "related_ids": [
+        "fieldnote:2026-11-anolisa-runtime-tokenless"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/anomaly-detection/",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/genie-agents/external-tools",
+      "related_ids": [
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/ldp/de-agent",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/ldp/expectations",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026",
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-runtime",
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/gcp/en/genie-agents/monitor",
+      "related_ids": [
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/gcp/en/genie-one/external-sources",
+      "related_ids": [
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/deploy/ci-jobs",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/mesh/govern/model-versions",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/reference/node-selection/defer",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
+      "related_ids": [
+        "event:2026-12-02-github-public-pr-target-default-block",
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/cost_tracking",
+      "related_ids": [
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/docker_quick_start",
+      "related_ids": [
+        "concept:ai-finops",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
+      "related_ids": [
+        "concept:ai-finops",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/users",
+      "related_ids": [
+        "concept:ai-finops",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.qwenwork.cn/features/connectors",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
+      ]
+    },
+    {
+      "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution",
+      "related_ids": [
+        "concept:ai-finops",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
+      "related_ids": [
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop"
+      ]
+    },
+    {
+      "url": "https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake-slim-ci-defer-to-prod",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations",
+      "related_ids": [
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop"
+      ]
+    },
+    {
+      "url": "https://docs.temporal.io/activity-definition",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
+      "url": "https://docs.temporal.io/workflows",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
+      "url": "https://epoch.ai/data-insights/open-closed-cyber-eci-gap",
+      "related_ids": [
+        "event:2026-10-16-epoch-cyber-eci-open-closed-gap"
+      ]
+    },
+    {
+      "url": "https://epoch.ai/data/eci-documentation/methodology",
+      "related_ids": [
+        "event:2026-10-16-epoch-cyber-eci-open-closed-gap"
+      ]
+    },
+    {
+      "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+      "related_ids": [
+        "event:2026-10-16-epoch-cyber-eci-open-closed-gap"
+      ]
+    },
+    {
+      "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://example.org/source",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://fervorcreativeai.com/briefings/2026-12-06-0509/",
+      "related_ids": [
+        "fieldnote:2026-12-clauditor-ocr-video"
+      ]
+    },
+    {
+      "url": "https://genie.agibot.com/geniestudio",
+      "related_ids": [
+        "event:2026-10-23-agibot-genie-studio-2-release",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "related_ids": [
+        "fieldnote:2026-11-agui-agent-to-frontend-protocol"
+      ]
+    },
+    {
+      "url": "https://github.com/agentctl-dev/source-code",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://github.com/agentic-os-org/ANOLISA",
+      "related_ids": [
+        "fieldnote:2026-11-anolisa-runtime-tokenless"
+      ]
+    },
+    {
+      "url": "https://github.com/agentscope-ai/AgentTeams",
+      "related_ids": [
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+      ]
+    },
+    {
+      "url": "https://github.com/agentscope-ai/AgentTeams/blob/main/docs/usage/worker-guide.md",
+      "related_ids": [
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+      ]
+    },
+    {
+      "url": "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.4",
+      "related_ids": [
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+      ]
+    },
+    {
+      "url": "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6",
+      "related_ids": [
+        "event:2026-11-08-agentteams-v126",
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/anolisa",
+      "related_ids": [
+        "fieldnote:2026-11-anolisa-runtime-tokenless"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/loongsuite-pilot",
+      "related_ids": [
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/agent-onboarding.md",
+      "related_ids": [
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/http-output.md",
+      "related_ids": [
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/output-event-schema.md",
+      "related_ids": [
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/overview.md",
+      "related_ids": [
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry"
+      ]
+    },
+    {
+      "url": "https://github.com/arielshakaramiro/trending-ai-repos",
+      "related_ids": [
+        "fieldnote:2026-11-autoclip-plan-render",
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/datasette/datasette-apps",
+      "related_ids": [
+        "fieldnote:2026-12-datasette-agent-apps"
+      ]
+    },
+    {
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "related_ids": [
+        "fieldnote:2026-11-fast-anything-hot-function-rust-verified-port"
+      ]
+    },
+    {
+      "url": "https://github.com/FutureMLS-Lab/FlashStates",
+      "related_ids": [
+        "event:2026-11-10-flashstates-hybrid-prefix-cache",
+        "fieldnote:2026-11-flashstates-checkpoint-benchmark"
+      ]
+    },
+    {
+      "url": "https://github.com/heygen-com/hyperframes",
+      "related_ids": [
+        "fieldnote:2026-11-hyperframes-editable-html-video-pipeline"
+      ]
+    },
+    {
+      "url": "https://github.com/hjj194/sabench-artifact",
+      "related_ids": [
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/HKUDS/CLI-Anything/pulls",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/JimLiu/open-artifact",
+      "related_ids": [
+        "fieldnote:2026-11-open-artifact-agent-editable-local-output"
+      ]
+    },
+    {
+      "url": "https://github.com/kvcache-ai/AgentEnv",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/FreeHand",
+      "related_ids": [
+        "debate:model-vs-harness-capability",
+        "event:2026-12-01-freehand-harness"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/FlashKDA",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/Kimi-K3",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/MoonEP",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/open-compass/AgentCompass",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/open-compass/AgentCompass/blob/main/AGENTS.md",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/open-compass/AgentCompass/releases",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/open-compass/AgentCompass/releases/tag/v1.1.1",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/open-compass/AgentCompass/releases/tag/v1.1.2",
+      "related_ids": [
+        "fieldnote:2026-11-agent-side-effect-aware-eval",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-observability-trace",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-observability-trace",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://github.com/openai/mcpfs",
+      "related_ids": [
+        "concept:agent-harness",
+        "fieldnote:2026-12-mcpfs-filesystem-tools"
+      ]
+    },
+    {
+      "url": "https://github.com/OpenDriveLab/AgiBot-World",
+      "related_ids": [
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
+      "url": "https://github.com/pipelab-org/pipelock",
+      "related_ids": [
+        "concept:agent-governance",
+        "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/pipelab-org/pipelock/blob/main/docs/bypass-resistance.md",
+      "related_ids": [
+        "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/pipelab-org/pipelock/releases/tag/v3.8.0",
+      "related_ids": [
+        "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/prime-radiant-inc/external-sandbox-container",
+      "related_ids": [
+        "fieldnote:2026-11-external-sandboxes-agent-tool-routing"
+      ]
+    },
+    {
+      "url": "https://github.com/prime-radiant-inc/external-sandbox-quicksand",
+      "related_ids": [
+        "fieldnote:2026-11-external-sandboxes-agent-tool-routing"
+      ]
+    },
+    {
+      "url": "https://github.com/prime-radiant-inc/external-sandbox-v86",
+      "related_ids": [
+        "fieldnote:2026-11-external-sandboxes-agent-tool-routing"
+      ]
+    },
+    {
+      "url": "https://github.com/risingjerry/social-media-toolkit",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/ingestion/pipeline.py",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://github.com/simonw/beep-locator",
+      "related_ids": [
+        "fieldnote:2026-11-simon-beep-locator-agent-loop"
+      ]
+    },
+    {
+      "url": "https://github.com/spiffe/spire/blob/main/doc/spire_agent.md",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://github.com/TikHub/TikHub-API-Python-SDK",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://github.com/TusharSoni014/clauditor",
+      "related_ids": [
+        "fieldnote:2026-12-clauditor-ocr-video"
+      ]
+    },
+    {
+      "url": "https://github.com/wrong-nebula/forma",
+      "related_ids": [
+        "fieldnote:2026-12-forma-agent-native-geometry"
+      ]
+    },
+    {
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "related_ids": [
+        "fieldnote:2026-11-autoclip-plan-render"
+      ]
+    },
+    {
+      "url": "https://github.com/zhouxiaoka/autoclip/releases",
+      "related_ids": [
+        "fieldnote:2026-11-autoclip-plan-render"
+      ]
+    },
+    {
+      "url": "https://github.com/Zyphra/ZONOS3-Mini",
+      "related_ids": [
+        "fieldnote:2026-11-zonos3-mini-tts-runtime"
+      ]
+    },
+    {
+      "url": "https://grayswan.ai/hazards/benchmarks",
+      "related_ids": [
+        "event:2026-12-01-gray-swan-frontier-hazard-tracker"
+      ]
+    },
+    {
+      "url": "https://grayswan.ai/hazards/changelog",
+      "related_ids": [
+        "event:2026-12-01-gray-swan-frontier-hazard-tracker"
+      ]
+    },
+    {
+      "url": "https://grayswan.ai/hazards/methodology",
+      "related_ids": [
+        "event:2026-12-01-gray-swan-frontier-hazard-tracker"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/en/agentloop/product-overview/what-is-agentloop",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/agentloop/support/faqs",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/agentloop/user-guide/evaluator/",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/asc/product-overview/billing-overview",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agent-security-center"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/asc/user-guide/agent-oop",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agent-security-center"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/asc/user-guide/skills-detection-1",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agent-security-center"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/buy-agentic-soc",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agent-security-center"
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "related_ids": [
+        "event:2026-11-17-gpt62-astra-sol"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+      "related_ids": [
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "related_ids": [
+        "fieldnote:2026-11-zonos3-mini-tts-runtime"
+      ]
+    },
+    {
+      "url": "https://i10x.ai/news/openai-mcpfs-mcp-servers-filesystem-fuse-test",
+      "related_ids": [
+        "fieldnote:2026-12-mcpfs-filesystem-tools"
+      ]
+    },
+    {
+      "url": "https://ifm.ai/k2/",
+      "related_ids": [
+        "event:2026-11-16-k2-horizon-technical-paper"
+      ]
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
+      "related_ids": [
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/graph/delta-query-overview",
+      "related_ids": [
+        "concept:rag",
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://learn.qwenwork.cn/docs/features/skills.html",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
+      ]
+    },
+    {
+      "url": "https://microsoft.github.io/FreeHand/",
+      "related_ids": [
+        "concept:agent-harness",
+        "debate:model-vs-harness-capability",
+        "event:2026-12-01-freehand-harness"
+      ]
+    },
+    {
+      "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "related_ids": [
+        "fieldnote:2026-12-visual-harness-source-comparison"
+      ]
+    },
+    {
+      "url": "https://openai.com/hugging-face-incident-and-misalignment/",
+      "related_ids": [
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "fieldnote:2026-11-agent-external-boundary-incident-analysis"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+      "related_ids": [
+        "debate:model-vs-harness-capability",
+        "event:2026-11-04-openai-linux-vuln-pipeline"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/advancing-chip-design-with-our-models/",
+      "related_ids": [
+        "event:2026-11-18-ai-chip-design-eda-verification"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+      "related_ids": [
+        "concept:formal-verification-lean",
+        "debate:formal-verification-vs-scientific-acceptance",
+        "event:2026-10-26-openai-eth-refutation"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace",
+        "concept:sandbox",
+        "debate:cot-as-safety-signal",
+        "event:2026-10-29-openai-agent-monitoring"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "related_ids": [
+        "event:2026-11-17-gpt62-astra-sol"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-medchembench/",
+      "related_ids": [
+        "event:2026-11-20-medchembench-multicriteria-science-eval"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "related_ids": [
+        "event:2026-12-05-joint-cryptography-disclosure"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "related_ids": [
+        "concept:evidence-sufficiency",
+        "debate:ai-abstention-threshold",
+        "event:2026-11-06-biobasicsbench"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/model-misalignment-reporting-framework/",
+      "related_ids": [
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "fieldnote:2026-11-agent-external-boundary-incident-analysis"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "related_ids": [
+        "event:2026-11-18-research-acceleration-jagged-frontier"
+      ]
+    },
+    {
+      "url": "https://openlineage.io/docs/1.55.0/spec/facets/dataset-facets/data_quality_assertions/",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://openlineage.io/docs/next/spec/facets/run-facets/test_run/",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/openai/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://pkg.go.dev/k8s.io/client-go@v0.37.3/tools/leaderelection",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "related_ids": [
+        "fieldnote:2026-11-anolisa-runtime-tokenless"
+      ]
+    },
+    {
+      "url": "https://proceedings.mlr.press/v305/zhou25a.html",
+      "related_ids": [
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://pypi.org/project/agentcompass/1.1.2/",
+      "related_ids": [
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ]
+    },
+    {
+      "url": "https://qwenwork.cn/docs/features/extensions",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
+      ]
+    },
+    {
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "related_ids": [
+        "debate:agent-swarm-vs-single-model-economics",
+        "event:2026-11-09-meta-muse-ember"
+      ]
+    },
+    {
+      "url": "https://safeguards.anthropic.com/2026/automated-red-teaming/",
+      "related_ids": [
+        "event:2026-11-12-anthropic-anvil-red-teaming"
+      ]
+    },
+    {
+      "url": "https://safeguards.anthropic.com/2026/siren/",
+      "related_ids": [
+        "event:2026-11-24-anthropic-siren"
+      ]
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/",
+      "related_ids": [
+        "fieldnote:2026-12-datasette-agent-apps"
+      ]
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "related_ids": [
+        "debate:programmatic-vs-generative-visual-reasoning",
+        "fieldnote:2026-11-code-driven-visuals"
+      ]
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/9/details-summary/",
+      "related_ids": [
+        "fieldnote:2026-11-simon-human-curated-ai-pr"
+      ]
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+      "related_ids": [
+        "fieldnote:2026-11-simon-beep-locator-agent-loop"
+      ]
+    },
+    {
+      "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://synon.co.jp/article/news/2026-12-07-github-ai-daily",
+      "related_ids": [
+        "fieldnote:2026-12-mcpfs-filesystem-tools"
+      ]
+    },
+    {
+      "url": "https://transluce.org/agent-activity",
+      "related_ids": [
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "fieldnote:2026-11-agent-external-boundary-incident-analysis"
+      ]
+    },
+    {
+      "url": "https://upcurrent.dev/github-trending-archive/",
+      "related_ids": [
+        "fieldnote:2026-12-forma-agent-native-geometry"
+      ]
+    },
+    {
+      "url": "https://wap.miit.gov.cn/jgsj/xgj/yjtxyhlht/art/2026/art_9005d2a4f273477497b42ac760cf9e54.html",
+      "related_ids": [
+        "event:2026-08-28-national-compute-dispatch-platform",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+      "related_ids": [
+        "concept:agent-harness",
+        "debate:model-vs-harness-capability",
+        "event:2026-12-01-aws-greenlight"
+      ]
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+      "related_ids": [
+        "event:2026-11-30-aws-project-c2"
+      ]
+    },
+    {
+      "url": "https://www.agibot.com.cn/article/315/detail/254.html",
+      "related_ids": [
+        "event:2026-10-23-agibot-genie-studio-2-release",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://www.agibot.com/article/231/detail/129.html",
+      "related_ids": [
+        "concept:world-model",
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
+      "url": "https://www.agibot.com/news/newsroom/post-130",
+      "related_ids": [
+        "event:2026-10-23-agibot-genie-studio-2-release",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://www.aliyun.com/product/qwenwork",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
+      ]
+    },
+    {
+      "url": "https://www.alphaxiv.org/abs/2610.34167",
+      "related_ids": [
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
+      ]
+    },
+    {
+      "url": "https://www.alphaxiv.org/abs/2611.flashstate",
+      "related_ids": [
+        "event:2026-11-10-flashstates-hybrid-prefix-cache",
+        "fieldnote:2026-11-flashstates-checkpoint-benchmark"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "related_ids": [
+        "debate:agent-swarm-vs-single-model-economics",
+        "event:2026-11-09-anthropic-fable-mythos-5-2"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "related_ids": [
+        "concept:formal-verification-lean"
+      ]
+    },
+    {
+      "url": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
+      "related_ids": [
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval"
+      ]
+    },
+    {
+      "url": "https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm",
+      "related_ids": [
+        "concept:agent-governance",
+        "event:2026-09-14-ai-safety-governance-framework-3"
+      ]
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/03/23/cloud-native-agentic-standards/",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy"
+      ]
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/06/17/why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/",
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-observability-trace",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "related_ids": [
+        "event:2026-11-11-databricks-genie-ontology-ga"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/blog/enterprise-context-action-genie-agents-now-analyze-more-data-sources-transform-your-work",
+      "related_ids": [
+        "event:2026-11-11-databricks-genie-ontology-ga"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
+      "related_ids": [
+        "event:2026-11-11-databricks-genie-ontology-ga"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/customers/coty/genie",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://www.databricks.com/customers/workday/genie",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://www.deepseek.com/harness/en/",
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-loop",
+        "debate:model-vs-harness-capability",
+        "event:2026-08-13-deepseek-harness"
+      ]
+    },
+    {
+      "url": "https://www.huawei.com/cn/news/2026/9/open-pangu",
+      "related_ids": [
+        "concept:agentic-rl",
+        "event:2026-09-28-openpangu-agentic-rl"
+      ]
+    },
+    {
+      "url": "https://www.isc.org.cn/article/30754945690365952.html",
+      "related_ids": [
+        "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval"
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/news/kimi-k3-open-source",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year",
+      "related_ids": [
+        "debate:agent-control-plane-standard"
+      ]
+    },
+    {
+      "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+      "related_ids": [
+        "fieldnote:2026-11-enterprise-agent-roi-evidence-gates"
+      ]
+    },
+    {
+      "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_a4acff07e134447fbe7bbeb486df3ea6.html",
+      "related_ids": [
+        "event:2026-10-16-china-ai-technology-export-draft-registration"
+      ]
+    },
+    {
+      "url": "https://www.mofcom.gov.cn/zfxxgk/fdzdgknr/ztfl/blgg/art/2026/art_718071a95e6948cdb652e2f08f422673.html",
+      "related_ids": [
+        "event:2026-10-16-china-ai-technology-export-draft-registration"
+      ]
+    },
+    {
+      "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0a31a3c9ac404f7a9b0e917ce3412997.html",
+      "related_ids": [
+        "event:2026-10-16-china-ai-technology-export-draft-registration"
+      ]
+    },
+    {
+      "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/0828/20260828204453751416091_pc.html",
+      "related_ids": [
+        "event:2026-08-28-national-compute-dispatch-platform",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.nda.gov.cn/sjj/swdt/xwfb/0912/20260912153754624614528_pc.html",
+      "related_ids": [
+        "event:2026-08-28-national-compute-dispatch-platform",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0402/20260402185936591334673_pc.html",
+      "related_ids": [
+        "event:2026-06-03-nda-industry-datasets-implementation",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ]
+    },
+    {
+      "url": "https://www.nda.gov.cn/sjj/zwgk/zcfb/0608/20260608172117399715004_pc.html",
+      "related_ids": [
+        "event:2026-06-03-nda-industry-datasets-implementation",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ]
+    },
+    {
+      "url": "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251020_1401085_ext.html",
+      "related_ids": [
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://www.snowflake.com/en/lp/radical-roi-generative-ai-short-form/",
+      "related_ids": [
+        "fieldnote:2026-11-enterprise-agent-roi-evidence-gates"
+      ]
+    },
+    {
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "related_ids": [
+        "fieldnote:2026-11-ai-finops-budget-enforcement",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
+      "related_ids": [
+        "event:2026-11-17-agent-framework-pypi-supply-chain-compromise"
+      ]
+    },
+    {
+      "url": "https://www.zyphra.com/our-work/zonos3-mini",
+      "related_ids": [
+        "fieldnote:2026-11-zonos3-mini-tts-runtime"
+      ]
+    },
+    {
+      "url": "https://xarticles.io/articles/claude-code-codex-seedance-ai",
+      "related_ids": [
+        "fieldnote:2026-11-eian-video-workflow"
+      ]
+    }
+  ]
+}
