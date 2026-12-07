@@ -6,7 +6,7 @@
   "canonical": "private-notion",
   "counts": {
     "concepts": 16,
-    "events": 10,
+    "events": 20,
     "debates": 8,
     "field_notes": 2
   },
@@ -816,6 +816,249 @@
       "evidence_strength": "B — Strong but incomplete",
       "evidence_type": "Source claim",
       "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-25-os-omni",
+      "path": "events/event.2026-11-25-os-omni.md",
+      "type": "event",
+      "title": "OS-Omni：跨平台长任务与持久状态评测",
+      "category": [
+        "Eval / Observability",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Developing",
+      "event_date": "2026-11-25",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://arxiv.org/abs/2611.34232"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-harness"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-11-24-anthropic-siren",
+      "path": "events/event.2026-11-24-anthropic-siren.md",
+      "type": "event",
+      "title": "Siren：分离越界、利用与不符合授权的利用",
+      "category": [
+        "Safety / Governance",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-24",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://safeguards.anthropic.com/2026/siren/"
+      ],
+      "related_ids": [
+        "concept:sandbox",
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+      "path": "events/event.2026-11-20-databricks-genie-agent-mcp-tools-ga.md",
+      "type": "event",
+      "title": "Databricks Genie Agents MCP tools reach GA with governed external connectors",
+      "category": [
+        "Enterprise AI",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-20",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026",
+        "https://docs.databricks.com/aws/en/genie-agents/external-tools",
+        "https://docs.databricks.com/gcp/en/genie-one/external-sources"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-evaluation",
+        "concept:agent-runtime",
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-16-k2-horizon-technical-paper",
+      "path": "events/event.2026-11-16-k2-horizon-technical-paper.md",
+      "type": "event",
+      "title": "K2-Horizon paper：Mixture-of-Value Attention、Uno decoding 与开放训练链",
+      "category": [
+        "Models & Reasoning",
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-16",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://arxiv.org/abs/2611.21003",
+        "https://ifm.ai/k2/"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:ai-finops",
+        "concept:evidence-sufficiency"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-11-17-gpt62-astra-sol",
+      "path": "events/event.2026-11-17-gpt62-astra-sol.md",
+      "type": "event",
+      "title": "GPT-6.2 Astra / Sol：专业 Agent 的任务成本与缓存分层",
+      "category": [
+        "Models & Reasoning",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-17",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "https://help.openai.com/en/articles/9624314-model-release-notes"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:ai-finops",
+        "concept:agent-harness"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-20-medchembench-multicriteria-science-eval",
+      "path": "events/event.2026-11-20-medchembench-multicriteria-science-eval.md",
+      "type": "event",
+      "title": "MedChemBench：多目标化学推断与证据驱动的 Agent Eval",
+      "category": [
+        "AI for Science",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-20",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://openai.com/index/introducing-medchembench/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:evidence-sufficiency"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-18-ai-chip-design-eda-verification",
+      "path": "events/event.2026-11-18-ai-chip-design-eda-verification.md",
+      "type": "event",
+      "title": "OpenAI × AMD / Synopsys：AI 芯片设计进入工具验证闭环",
+      "category": [
+        "AI for Science",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-18",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://openai.com/index/advancing-chip-design-with-our-models/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:evidence-sufficiency"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-18-research-acceleration-jagged-frontier",
+      "path": "events/event.2026-11-18-research-acceleration-jagged-frontier.md",
+      "type": "event",
+      "title": "OpenAI Jagged Frontier：Agent 研究成功率与投入—产出断裂",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-18",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://openai.com/index/research-acceleration-jagged-frontier/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:ai-finops",
+        "concept:evidence-sufficiency"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-17-agent-framework-pypi-supply-chain-compromise",
+      "path": "events/event.2026-11-17-agent-framework-pypi-supply-chain-compromise.md",
+      "type": "event",
+      "title": "Microsoft agent-framework PyPI 投毒：.pth 在导入前执行与密钥暴露",
+      "category": [
+        "Safety / Governance",
+        "Infrastructure",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-17",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+      ],
+      "related_ids": [
+        "concept:sandbox",
+        "concept:agent-governance",
+        "concept:agent-runtime"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Independent research"
+    },
+    {
+      "id": "event:2026-10-16-china-ai-technology-export-draft-registration",
+      "path": "events/event.2026-10-16-china-ai-technology-export-draft-registration.md",
+      "type": "event",
+      "title": "China MOFCOM 2026 No. 48 proposes AI technology export controls and interim registration",
+      "category": [
+        "Safety / Governance",
+        "Enterprise AI"
+      ],
+      "status": "Developing",
+      "event_date": "2026-10-16",
+      "last_reviewed": "2026-11-22",
+      "source_urls": [
+        "https://www.mofcom.gov.cn/zfxxgk/fdzdgknr/ztfl/blgg/art/2026/art_718071a95e6948cdb652e2f08f422673.html",
+        "https://www.mofcom.gov.cn/syxwfb/art/2026/art_a4acff07e134447fbe7bbeb486df3ea6.html",
+        "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0a31a3c9ac404f7a9b0e917ce3412997.html"
+      ],
+      "related_ids": [
+        "concept:agent-governance"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Standard / Regulation"
     }
   ]
 }
