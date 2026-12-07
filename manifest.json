@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 34
+    "field_notes": 42
   },
   "objects": [
     {
@@ -2353,6 +2353,199 @@
         "fieldnote:2026-11-orange-agent-soc-gitops-policy"
       ],
       "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-production-data-agent-evidence-map",
+      "path": "field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md",
+      "type": "fieldnote",
+      "title": "Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-06",
+      "source_urls": [
+        "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks",
+        "https://www.databricks.com/customers/coty/genie",
+        "https://www.databricks.com/customers/workday/genie",
+        "https://docs.databricks.com/aws/en/genie-agents/external-tools",
+        "https://docs.databricks.com/aws/en/ldp/de-agent",
+        "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026",
+        "https://docs.databricks.com/aws/en/ldp/expectations",
+        "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+        "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/anomaly-detection/",
+        "https://openlineage.io/docs/1.55.0/spec/facets/dataset-facets/data_quality_assertions/",
+        "https://openlineage.io/docs/next/spec/facets/run-facets/test_run/",
+        "https://docs.getdbt.com/docs/mesh/govern/model-contracts",
+        "https://docs.getdbt.com/docs/mesh/govern/model-versions",
+        "https://docs.getdbt.com/reference/node-selection/defer",
+        "https://docs.getdbt.com/docs/deploy/ci-jobs",
+        "https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake-slim-ci-defer-to-prod",
+        "https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/",
+        "https://www.sqlite.org/lang_transaction.html"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:context-engineering",
+        "concept:agent-governance",
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop",
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "concept:agent-runtime"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-agent-side-effect-aware-eval",
+      "path": "field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md",
+      "type": "fieldnote",
+      "title": "Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-02",
+      "source_urls": [
+        "https://arxiv.org/abs/2610.34167",
+        "https://github.com/hjj194/sabench-artifact",
+        "https://d3ccyth396mz21.cloudfront.net/publications/st-webagentbench-a-benchmark-for-evaluating-safety-and-trustworthiness-in-web-agents",
+        "https://www.alphaxiv.org/abs/2610.34167",
+        "https://github.com/open-compass/AgentCompass/releases/tag/v1.1.2"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-governance",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-ai-finops-budget-enforcement",
+      "path": "field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md",
+      "type": "fieldnote",
+      "title": "Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-29",
+      "source_urls": [
+        "https://docs.litellm.ai/docs/proxy/docker_quick_start",
+        "https://docs.litellm.ai/docs/proxy/cost_tracking",
+        "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution",
+        "https://docs.litellm.ai/docs/proxy/users",
+        "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
+        "https://www.sqlite.org/lang_transaction.html"
+      ],
+      "related_ids": [
+        "concept:ai-finops",
+        "concept:agent-observability-trace",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-kimi-k3-moe-infra-engineering",
+      "path": "field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md",
+      "type": "fieldnote",
+      "title": "Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-12",
+      "source_urls": [
+        "https://www.kimi.com/news/kimi-k3-open-source",
+        "https://github.com/MoonshotAI/Kimi-K3",
+        "https://github.com/MoonshotAI/MoonEP",
+        "https://github.com/MoonshotAI/FlashKDA",
+        "https://github.com/kvcache-ai/AgentEnv"
+      ],
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "concept:agentic-rl",
+        "concept:ai-finops",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-qwenwork-skills-connectors-workflow",
+      "path": "field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md",
+      "type": "fieldnote",
+      "title": "Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-12",
+      "source_urls": [
+        "https://docs.qwenwork.cn/features/connectors",
+        "https://www.aliyun.com/product/qwenwork",
+        "https://qwenwork.cn/docs/features/extensions",
+        "https://learn.qwenwork.cn/docs/features/skills.html"
+      ],
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-alibaba-agent-security-center",
+      "path": "field-notes/fieldnote.2026-11-alibaba-agent-security-center.md",
+      "type": "fieldnote",
+      "title": "Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-11",
+      "source_urls": [
+        "https://help.aliyun.com/zh/asc/user-guide/agent-oop",
+        "https://help.aliyun.com/zh/asc/user-guide/skills-detection-1",
+        "https://help.aliyun.com/zh/asc/product-overview/billing-overview",
+        "https://help.aliyun.com/zh/security-center/user-guide/buy-agentic-soc"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-observability-trace",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-anolisa-runtime-tokenless",
+      "path": "field-notes/fieldnote.2026-11-anolisa-runtime-tokenless.md",
+      "type": "fieldnote",
+      "title": "Field Note — ANOLISA：Tool-output 压缩、运行隔离与可复现成本评价",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-05",
+      "source_urls": [
+        "https://github.com/agentic-os-org/ANOLISA",
+        "https://github.com/alibaba/anolisa",
+        "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      ],
+      "related_ids": [
+        "concept:agent-runtime",
+        "concept:context-engineering",
+        "concept:ai-finops",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-agentteams-multi-runtime-collaboration",
+      "path": "field-notes/fieldnote.2026-11-agentteams-multi-runtime-collaboration.md",
+      "type": "fieldnote",
+      "title": "Field Note — AgentTeams：异构 Agent 协作、人工接管与权限分界",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-11",
+      "source_urls": [
+        "https://github.com/agentscope-ai/AgentTeams",
+        "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6",
+        "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.4",
+        "https://github.com/agentscope-ai/AgentTeams/blob/main/docs/usage/worker-guide.md"
+      ],
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-runtime",
+        "concept:agent-governance",
+        "concept:agent-observability-trace",
+        "debate:agent-control-plane-standard"
+      ],
+      "evidence_status": "documented research with scoped validation"
     }
   ]
 }
