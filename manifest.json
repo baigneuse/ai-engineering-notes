@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 42
+    "field_notes": 44
   },
   "objects": [
     {
@@ -2546,6 +2546,50 @@
         "debate:agent-control-plane-standard"
       ],
       "evidence_status": "documented research with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-alibaba-agentloop-eval-loop",
+      "path": "field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md",
+      "type": "fieldnote",
+      "title": "Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-10",
+      "source_urls": [
+        "https://help.aliyun.com/en/agentloop/product-overview/what-is-agentloop",
+        "https://help.aliyun.com/zh/agentloop/user-guide/evaluator/",
+        "https://help.aliyun.com/zh/agentloop/support/faqs",
+        "https://developer.aliyun.com/article/1758156",
+        "https://developer.aliyun.com/article/1751530"
+      ],
+      "related_ids": [
+        "concept:agent-observability-trace",
+        "concept:agent-evaluation",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "research synthesis and scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-loongsuite-pilot-agent-telemetry",
+      "path": "field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md",
+      "type": "fieldnote",
+      "title": "Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-10",
+      "source_urls": [
+        "https://github.com/alibaba/loongsuite-pilot",
+        "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/overview.md",
+        "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/output-event-schema.md",
+        "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/agent-onboarding.md",
+        "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/http-output.md"
+      ],
+      "related_ids": [
+        "concept:agent-observability-trace",
+        "concept:agent-evaluation",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "research synthesis and scoped experiments"
     }
   ]
 }
