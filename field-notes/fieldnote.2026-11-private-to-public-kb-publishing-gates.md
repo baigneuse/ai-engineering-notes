@@ -12,13 +12,11 @@ source_urls:
   - "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
   - "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
   - "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
-  - "https://example.org/source"
 related_ids:
   - "concept:agent-governance"
   - "concept:evidence-sufficiency"
   - "fieldnote:2026-11-simon-human-curated-ai-pr"
   - "event:2026-12-02-github-public-pr-target-default-block"
-  - "fieldnote:demo"
 evidence_status: "research synthesis; local tests only where explicitly stated"
 ---
 

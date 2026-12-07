@@ -10,8 +10,6 @@ source_urls:
   - "https://arxiv.org/abs/2606.03854"
   - "https://github.com/arielshakaramiro/trending-ai-repos"
   - "https://github.com/HKUDS/CLI-Anything/pulls"
-  - "http://HARNESS.md"
-  - "http://TEST.md"
 related_ids:
   - "concept:agent-harness"
   - "concept:agent-evaluation"
@@ -29,7 +27,7 @@ evidence_status: "research synthesis; distinguish reported local tests from unex
 
 ## Architecture and tradeoffs
 
-核心不是生成 shell 命令，而是从真实软件 API/源码建立命令树、状态/项目文件、JSON 输出、可重复测试、原生渲染 backend，再增量扩展 CLI。读 cli-anything-plugin/[HARNESS.md](http://HARNESS.md) 与单软件 agent-harness/tests/[TEST.md](http://TEST.md)；真实渲染避免假替代导致效果丢失。CLI/typed API 更容易组合与回放，GUI 更通用但易被 UI 变更打断；开发 wrapper 有初始成本、版本兼容维护、权限与状态变更风险。
+核心不是生成 shell 命令，而是从真实软件 API/源码建立命令树、状态/项目文件、JSON 输出、可重复测试、原生渲染 backend，再增量扩展 CLI。读 cli-anything-plugin/`HARNESS.md` 与单软件 agent-harness/tests/`TEST.md`；真实渲染避免假替代导致效果丢失。CLI/typed API 更容易组合与回放，GUI 更通用但易被 UI 变更打断；开发 wrapper 有初始成本、版本兼容维护、权限与状态变更风险。
 
 ## Reproduction design
 

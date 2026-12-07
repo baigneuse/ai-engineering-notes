@@ -1831,9 +1831,7 @@
         "https://github.com/HKUDS/CLI-Anything",
         "https://arxiv.org/abs/2606.03854",
         "https://github.com/arielshakaramiro/trending-ai-repos",
-        "https://github.com/HKUDS/CLI-Anything/pulls",
-        "http://HARNESS.md",
-        "http://TEST.md"
+        "https://github.com/HKUDS/CLI-Anything/pulls"
       ],
       "related_ids": [
         "concept:agent-harness",
@@ -1996,15 +1994,13 @@
         "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
         "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
         "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
-        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
-        "https://example.org/source"
+        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
       ],
       "related_ids": [
         "concept:agent-governance",
         "concept:evidence-sufficiency",
         "fieldnote:2026-11-simon-human-curated-ai-pr",
-        "event:2026-12-02-github-public-pr-target-default-block",
-        "fieldnote:demo"
+        "event:2026-12-02-github-public-pr-target-default-block"
       ],
       "evidence_status": "research synthesis with scoped validation"
     },
