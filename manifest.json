@@ -5,7 +5,7 @@
   "visibility": "public-curated",
   "canonical": "private-notion",
   "counts": {
-    "concepts": 1,
+    "concepts": 6,
     "field_notes": 2,
     "events": 0,
     "debates": 0
@@ -66,6 +66,133 @@
         "concept:agent-evaluation"
       ],
       "evidence_status": "documented-local-microtest;production-unverified"
+    },
+    {
+      "id": "concept:world-model",
+      "path": "concepts/concept.world-model.md",
+      "type": "concept",
+      "title": "World Model",
+      "category": "World Models / Robotics",
+      "status": "Active",
+      "last_reviewed": "2026-11-19",
+      "source_urls": [
+        "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+        "https://www.agibot.com/article/231/detail/129.html"
+      ],
+      "related_ids": [
+        "debate:world-model-vs-physical-simulator",
+        "event:2026-10-27-genie-4",
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "event:2026-10-23-agibot-genie-studio-2-release",
+        "fieldnote:2026-11-agibot-physical-reasoning-data",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ],
+      "evidence_status": "curated source-based research"
+    },
+    {
+      "id": "concept:agentic-rl",
+      "path": "concepts/concept.agentic-rl.md",
+      "type": "concept",
+      "title": "Agentic RL",
+      "category": "Models & Reasoning",
+      "status": "Active",
+      "last_reviewed": "2026-11-12",
+      "source_urls": [
+        "https://www.huawei.com/cn/news/2026/9/open-pangu"
+      ],
+      "related_ids": [
+        "event:2026-09-28-openpangu-agentic-rl",
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ],
+      "evidence_status": "curated source-based research"
+    },
+    {
+      "id": "concept:ai-finops",
+      "path": "concepts/concept.ai-finops.md",
+      "type": "concept",
+      "title": "AI FinOps",
+      "category": "Infrastructure",
+      "status": "Active",
+      "last_reviewed": "2026-11-29",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://docs.litellm.ai/docs/proxy/docker_quick_start",
+        "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution",
+        "https://docs.litellm.ai/docs/proxy/users",
+        "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10"
+      ],
+      "related_ids": [
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "event:2026-08-28-national-compute-dispatch-platform",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering",
+        "fieldnote:2026-11-ai-finops-budget-enforcement",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ],
+      "evidence_status": "curated source-based research"
+    },
+    {
+      "id": "concept:agent-control-plane",
+      "path": "concepts/concept.agent-control-plane.md",
+      "type": "concept",
+      "title": "Agent Control Plane",
+      "category": "Enterprise AI",
+      "status": "Active",
+      "last_reviewed": "2026-11-24",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://github.com/agentctl-dev/source-code",
+        "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+        "https://a2a-protocol.org/latest/specification/",
+        "https://www.cncf.io/blog/2026/06/17/why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md"
+      ],
+      "related_ids": [
+        "debate:agent-control-plane-standard",
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-11-08-agentteams-v126",
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration",
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ],
+      "evidence_status": "curated source-based research"
+    },
+    {
+      "id": "concept:agent-governance",
+      "path": "concepts/concept.agent-governance.md",
+      "type": "concept",
+      "title": "Agent Governance",
+      "category": "Safety / Governance",
+      "status": "Active",
+      "last_reviewed": "2026-12-03",
+      "source_urls": [
+        "https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm",
+        "https://github.com/pipelab-org/pipelock",
+        "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026"
+      ],
+      "related_ids": [
+        "debate:cot-as-safety-signal",
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-09-14-ai-safety-governance-framework-3",
+        "event:2026-10-29-openai-agent-monitoring",
+        "event:2026-11-08-agentteams-v126",
+        "event:2026-11-11-databricks-genie-ontology-ga",
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+        "event:2026-10-16-china-ai-technology-export-draft-registration",
+        "event:2026-10-16-epoch-cyber-eci-open-closed-gap",
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "event:2026-12-02-github-public-pr-target-default-block",
+        "fieldnote:2026-11-alibaba-agent-security-center",
+        "fieldnote:2026-11-agent-side-effect-aware-eval",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval",
+        "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
+      ],
+      "evidence_status": "curated source-based research"
     }
   ]
 }
