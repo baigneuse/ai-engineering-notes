@@ -7,7 +7,7 @@
   "counts": {
     "concepts": 16,
     "events": 0,
-    "debates": 0,
+    "debates": 8,
     "field_notes": 2
   },
   "objects": [
@@ -400,6 +400,183 @@
         "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
       ],
       "evidence_status": "source-based research"
+    },
+    {
+      "id": "debate:programmatic-vs-generative-visual-reasoning",
+      "path": "debates/debate.programmatic-vs-generative-visual-reasoning.md",
+      "type": "debate",
+      "title": "Program synthesis vs generative visual models：任务如何选择表示与验证方式？",
+      "category": "Models & Reasoning",
+      "status": "Open",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://arxiv.org/abs/2611.34813",
+        "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-harness",
+        "event:2026-11-25-solve-vision-with-code",
+        "fieldnote:2026-11-code-driven-visuals",
+        "fieldnote:2026-11-autoclip-plan-render"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:agent-swarm-vs-single-model-economics",
+      "path": "debates/debate.agent-swarm-vs-single-model-economics.md",
+      "type": "debate",
+      "title": "When does model-tiered agent orchestration outperform a single-model workflow?",
+      "category": "Agent / Harness / Runtime",
+      "status": "Open",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "https://research.meta.ai/blog/muse-ember"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-runtime",
+        "concept:agent-evaluation",
+        "concept:ai-finops",
+        "event:2026-11-10-google-gemini4-carbon-swarm",
+        "event:2026-11-09-anthropic-fable-mythos-5-2",
+        "event:2026-11-09-meta-muse-ember"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:agent-control-plane-standard",
+      "path": "debates/debate.agent-control-plane-standard.md",
+      "type": "debate",
+      "title": "Will an Agent Control Plane become a standard enterprise layer?",
+      "category": "Enterprise AI",
+      "status": "Open",
+      "last_reviewed": "2026-11-28",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://github.com/agentctl-dev/source-code",
+        "https://a2a-protocol.org/latest/specification/",
+        "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+        "https://arxiv.org/abs/2607.23884",
+        "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year",
+        "https://www.cncf.io/blog/2026/03/23/cloud-native-agentic-standards/",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md",
+        "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+        "https://www.rfc-editor.org/rfc/rfc8693.html",
+        "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+        "https://github.com/spiffe/spire/blob/main/doc/spire_agent.md",
+        "https://pkg.go.dev/k8s.io/client-go@v0.37.3/tools/leaderelection",
+        "https://etcd.io/docs/v3.6/learning/api_guarantees/"
+      ],
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-harness",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:formal-verification-vs-scientific-acceptance",
+      "path": "debates/debate.formal-verification-vs-scientific-acceptance.md",
+      "type": "debate",
+      "title": "Does formal verification equal scientific acceptance?",
+      "category": "AI for Science",
+      "status": "Open",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/building-scientific-understanding-with-academic-communities/"
+      ],
+      "related_ids": [
+        "concept:formal-verification-lean"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:cot-as-safety-signal",
+      "path": "debates/debate.cot-as-safety-signal.md",
+      "type": "debate",
+      "title": "Can chain-of-thought be trusted as a safety signal?",
+      "category": "Safety / Governance",
+      "status": "Open",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+      ],
+      "related_ids": [
+        "concept:agent-observability-trace",
+        "concept:agent-governance"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:world-model-vs-physical-simulator",
+      "path": "debates/debate.world-model-vs-physical-simulator.md",
+      "type": "debate",
+      "title": "Can generative world models replace physical simulators?",
+      "category": "World Models / Robotics",
+      "status": "Open",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+      ],
+      "related_ids": [
+        "concept:world-model"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:model-vs-harness-capability",
+      "path": "debates/debate.model-vs-harness-capability.md",
+      "type": "debate",
+      "title": "How much Agent capability comes from the model versus the harness?",
+      "category": "Agent / Harness / Runtime",
+      "status": "Open",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+        "https://www.deepseek.com/harness/en/",
+        "https://microsoft.github.io/FreeHand/",
+        "https://github.com/microsoft/FreeHand",
+        "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-loop",
+        "concept:agent-evaluation",
+        "event:2026-12-01-freehand-harness",
+        "event:2026-12-01-aws-greenlight"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "debate:ai-abstention-threshold",
+      "path": "debates/debate.ai-abstention-threshold.md",
+      "type": "debate",
+      "title": "When should an AI abstain instead of answering?",
+      "category": "Eval / Observability",
+      "status": "Open",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+      ],
+      "related_ids": [
+        "concept:evidence-sufficiency",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_status": "open methodological debate"
     }
   ]
 }
