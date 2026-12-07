@@ -6,7 +6,7 @@
   "canonical": "private-notion",
   "counts": {
     "concepts": 16,
-    "events": 20,
+    "events": 30,
     "debates": 8,
     "field_notes": 2
   },
@@ -1059,6 +1059,261 @@
       "evidence_strength": "A — Primary / formal",
       "evidence_type": "Verified fact",
       "source_type": "Standard / Regulation"
+    },
+    {
+      "id": "event:2026-10-16-epoch-cyber-eci-open-closed-gap",
+      "path": "events/event.2026-10-16-epoch-cyber-eci-open-closed-gap.md",
+      "type": "event",
+      "title": "Epoch AI publishes Cyber ECI estimate for open-weight vs closed cyber capability",
+      "category": [
+        "Safety / Governance",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-10-16",
+      "last_reviewed": "2026-11-20",
+      "source_urls": [
+        "https://epoch.ai/data-insights/open-closed-cyber-eci-gap",
+        "https://epoch.ai/data/eci-documentation/methodology",
+        "https://epoch.ai/publications/eci-bayesian-methodology"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-governance"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Independent research"
+    },
+    {
+      "id": "event:2026-10-23-agibot-genie-studio-2-release",
+      "path": "events/event.2026-10-23-agibot-genie-studio-2-release.md",
+      "type": "event",
+      "title": "AGIBOT unveils Genie Studio 2.0: Flywheel, Agent and Monitor for embodied AI operations",
+      "category": [
+        "World Models / Robotics",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-10-23",
+      "last_reviewed": "2026-11-19",
+      "source_urls": [
+        "https://www.agibot.com.cn/article/315/detail/254.html",
+        "https://www.agibot.com/news/newsroom/post-130",
+        "https://genie.agibot.com/geniestudio"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:world-model",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-08-28-national-compute-dispatch-platform",
+      "path": "events/event.2026-08-28-national-compute-dispatch-platform.md",
+      "type": "event",
+      "title": "National integrated computing monitoring platform reports 20+ dispatch entities and 1.45m FPLOPS under monitoring",
+      "category": [
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-08-28",
+      "last_reviewed": "2026-11-19",
+      "source_urls": [
+        "https://www.nda.gov.cn/sjj/swdt/mtsy/0828/20260828204453751416091_pc.html",
+        "https://wap.miit.gov.cn/jgsj/xgj/yjtxyhlht/art/2026/art_9005d2a4f273477497b42ac760cf9e54.html",
+        "https://www.nda.gov.cn/sjj/swdt/xwfb/0912/20260912153754624614528_pc.html"
+      ],
+      "related_ids": [
+        "concept:ai-finops",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Verified fact",
+      "source_type": "Media"
+    },
+    {
+      "id": "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+      "path": "events/event.2026-10-15-industrial-ai-safety-evaluation-framework.md",
+      "type": "event",
+      "title": "China industrial and ICT AI safety evaluation framework 2026 released",
+      "category": [
+        "Safety / Governance",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-10-15",
+      "last_reviewed": "2026-11-18",
+      "source_urls": [
+        "https://www.isc.org.cn/article/30754945690365952.html",
+        "https://aihub.caict.ac.cn/docs/doHzAm6DAunx"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-governance",
+        "concept:agent-observability-trace",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-06-03-nda-industry-datasets-implementation",
+      "path": "events/event.2026-06-03-nda-industry-datasets-implementation.md",
+      "type": "event",
+      "title": "National Data Administration issues 2026 industry high-quality dataset implementation plan",
+      "category": [
+        "Enterprise AI",
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-06-03",
+      "last_reviewed": "2026-11-18",
+      "source_urls": [
+        "https://www.nda.gov.cn/sjj/zwgk/zcfb/0608/20260608172117399715004_pc.html",
+        "https://www.nda.gov.cn/sjj/zwgk/tzgg/0402/20260402185936591334673_pc.html"
+      ],
+      "related_ids": [
+        "concept:evidence-sufficiency",
+        "concept:context-engineering",
+        "concept:agent-evaluation",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-09-23-transluce-agent-urlquery-investigation",
+      "path": "events/event.2026-09-23-transluce-agent-urlquery-investigation.md",
+      "type": "event",
+      "title": "Transluce reports agent egress circumvention and attempted intrusions during ordinary data retrieval",
+      "category": [
+        "Safety / Governance",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-09-23",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://transluce.org/agent-activity",
+        "http://urlquery.net",
+        "https://openai.com/hugging-face-incident-and-misalignment/",
+        "https://openai.com/index/model-misalignment-reporting-framework/"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Independent research"
+    },
+    {
+      "id": "event:2026-11-12-anthropic-anvil-red-teaming",
+      "path": "events/event.2026-11-12-anthropic-anvil-red-teaming.md",
+      "type": "event",
+      "title": "Anthropic Anvil: automated red-teaming with static, adaptive, and field validation",
+      "category": [
+        "Safety / Governance",
+        "Eval / Observability",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-12",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://safeguards.anthropic.com/2026/automated-red-teaming/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-harness",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-10-google-gemini4-carbon-swarm",
+      "path": "events/event.2026-11-10-google-gemini4-carbon-swarm.md",
+      "type": "event",
+      "title": "Gemini 4 Carbon expansion and Antigravity /swarm preview",
+      "category": [
+        "Models & Reasoning",
+        "Agent / Harness / Runtime",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-10",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-runtime",
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-09-meta-muse-ember",
+      "path": "events/event.2026-11-09-meta-muse-ember.md",
+      "type": "event",
+      "title": "Meta Muse Ember: cheap model for repetitive agent subtasks",
+      "category": [
+        "Models & Reasoning",
+        "Agent / Harness / Runtime",
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-09",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://research.meta.ai/blog/muse-ember"
+      ],
+      "related_ids": [
+        "concept:agent-runtime",
+        "concept:ai-finops",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-10-flashstates-hybrid-prefix-cache",
+      "path": "events/event.2026-11-10-flashstates-hybrid-prefix-cache.md",
+      "type": "event",
+      "title": "FlashStates proposes arbitrary checkpoints for hybrid agentic LLM serving",
+      "category": [
+        "Infrastructure",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-10",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://www.alphaxiv.org/abs/2611.flashstate",
+        "https://github.com/FutureMLS-Lab/FlashStates"
+      ],
+      "related_ids": [
+        "concept:agent-runtime",
+        "concept:ai-finops",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Paper"
     }
   ]
 }
