@@ -1,0 +1,71 @@
+{
+  "schema_version": "portable-knowledge-v1",
+  "mirror_version": "public-curated-v1",
+  "published_at": "2026-12-07",
+  "visibility": "public-curated",
+  "canonical": "private-notion",
+  "counts": {
+    "concepts": 1,
+    "field_notes": 2,
+    "events": 0,
+    "debates": 0
+  },
+  "objects": [
+    {
+      "id": "concept:agent-evaluation",
+      "path": "concepts/concept.agent-evaluation.md",
+      "type": "concept",
+      "title": "Agent Evaluation：任务结果、过程合规与业务副作用",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+      ],
+      "related_ids": [
+        "debate:model-vs-harness-capability",
+        "debate:ai-abstention-threshold",
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ],
+      "evidence_status": "source-reviewed;experiment-not-rerun"
+    },
+    {
+      "id": "fieldnote:2026-11-data-agent-semantic-refinement-loop",
+      "path": "field-notes/fieldnote.2026-11-data-agent-semantic-refinement-loop.md",
+      "type": "fieldnote",
+      "title": "Data Agent：从线上 Trace 到业务语义层的闭环修正",
+      "last_reviewed": "2026-11-13",
+      "source_urls": [
+        "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations",
+        "https://docs.databricks.com/gcp/en/genie-agents/monitor"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace",
+        "concept:rag"
+      ],
+      "evidence_status": "source-reviewed;experiment-not-rerun"
+    },
+    {
+      "id": "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
+      "path": "field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md",
+      "type": "fieldnote",
+      "title": "Durable Agent Execution：Replay、幂等写入与崩溃恢复",
+      "last_reviewed": "2026-12-01",
+      "source_urls": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/activity-definition",
+        "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://www.sqlite.org/lang_transaction.html"
+      ],
+      "related_ids": [
+        "concept:agent-runtime",
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "documented-local-microtest;production-unverified"
+    }
+  ]
+}
