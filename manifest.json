@@ -6,7 +6,7 @@
   "canonical": "private-notion",
   "counts": {
     "concepts": 16,
-    "events": 40,
+    "events": 45,
     "debates": 8,
     "field_notes": 2
   },
@@ -1565,6 +1565,127 @@
       "evidence_strength": "A — Primary / formal",
       "evidence_type": "Source claim",
       "source_type": "Official"
+    },
+    {
+      "id": "event:2026-10-27-genie-4",
+      "path": "events/event.2026-10-27-genie-4.md",
+      "type": "event",
+      "title": "Google DeepMind announces Genie 4 world model",
+      "category": [
+        "World Models / Robotics",
+        "Models & Reasoning"
+      ],
+      "status": "Developing",
+      "event_date": "2026-10-27",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+      ],
+      "related_ids": [
+        "concept:world-model"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-09-14-ai-safety-governance-framework-3",
+      "path": "events/event.2026-09-14-ai-safety-governance-framework-3.md",
+      "type": "event",
+      "title": "China releases Artificial Intelligence Safety Governance Framework 3.0",
+      "category": [
+        "Safety / Governance",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-09-14",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:sandbox",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Standard / Regulation"
+    },
+    {
+      "id": "event:2026-10-29-openai-agent-monitoring",
+      "path": "events/event.2026-10-29-openai-agent-monitoring.md",
+      "type": "event",
+      "title": "OpenAI publishes layered frontier-agent misalignment monitoring architecture",
+      "category": [
+        "Safety / Governance",
+        "Eval / Observability",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-10-29",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+      ],
+      "related_ids": [
+        "concept:agent-observability-trace",
+        "concept:sandbox",
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-04-openai-linux-vuln-pipeline",
+      "path": "events/event.2026-11-04-openai-linux-vuln-pipeline.md",
+      "type": "event",
+      "title": "OpenAI reports autonomous Linux vulnerability discovery and patching pipeline",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Safety / Governance",
+        "Eval / Observability"
+      ],
+      "status": "Developing",
+      "event_date": "2026-11-04",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/a-thousand-fewer-paths-to-root/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:sandbox",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-08-13-deepseek-harness",
+      "path": "events/event.2026-08-13-deepseek-harness.md",
+      "type": "event",
+      "title": "DeepSeek Harness enters public preview and open source",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Enterprise AI"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-08-13",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://www.deepseek.com/harness/en/"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-runtime",
+        "concept:agent-loop"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Verified fact",
+      "source_type": "Open source"
     }
   ]
 }
