@@ -6,7 +6,7 @@
   "canonical": "private-notion",
   "counts": {
     "concepts": 16,
-    "events": 0,
+    "events": 10,
     "debates": 8,
     "field_notes": 2
   },
@@ -577,6 +577,245 @@
       ],
       "evidence_strength": "A — Primary / formal",
       "evidence_status": "open methodological debate"
+    },
+    {
+      "id": "event:2026-12-03-molmo3-spatial-grounding",
+      "path": "events/event.2026-12-03-molmo3-spatial-grounding.md",
+      "type": "event",
+      "title": "Ai2 Molmo 3：视觉语言模型的几何感知与原生 grounding",
+      "category": [
+        "World Models / Robotics",
+        "Models & Reasoning"
+      ],
+      "status": "Developing",
+      "event_date": "2026-12-03",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://allenai.org/blog/molmo3"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "debate:programmatic-vs-generative-visual-reasoning"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-30-aws-project-c2",
+      "path": "events/event.2026-11-30-aws-project-c2.md",
+      "type": "event",
+      "title": "AWS Project C2：LLM 与自动推理联合发现并发缺陷",
+      "category": [
+        "AI for Science",
+        "Eval / Observability"
+      ],
+      "status": "Developing",
+      "event_date": "2026-11-30",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+        "https://aws.amazon.com/ai/agentic-ai/c2/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-12-01-freehand-harness",
+      "path": "events/event.2026-12-01-freehand-harness.md",
+      "type": "event",
+      "title": "Freehand：模型能力与 Harness 约束的交互效应",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Eval / Observability"
+      ],
+      "status": "Developing",
+      "event_date": "2026-12-01",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://microsoft.github.io/FreeHand/",
+        "https://github.com/microsoft/FreeHand",
+        "https://arxiv.org/abs/2612.02442"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-evaluation",
+        "debate:model-vs-harness-capability"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-12-01-gray-swan-frontier-hazard-tracker",
+      "path": "events/event.2026-12-01-gray-swan-frontier-hazard-tracker.md",
+      "type": "event",
+      "title": "Gray Swan Frontier Hazard Tracker：可比较的 Agent reward hacking 风险",
+      "category": [
+        "Eval / Observability",
+        "Safety / Governance"
+      ],
+      "status": "Developing",
+      "event_date": "2026-12-01",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://grayswan.ai/hazards/benchmarks",
+        "https://grayswan.ai/hazards/methodology",
+        "https://grayswan.ai/hazards/changelog"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-governance"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Independent research"
+    },
+    {
+      "id": "event:2026-12-01-dr-tulu2-simulated-search",
+      "path": "events/event.2026-12-01-dr-tulu2-simulated-search.md",
+      "type": "event",
+      "title": "DR Tulu 2 / DR-Anything：离线搜索环境训练研究 Agent",
+      "category": [
+        "Context / Memory / RAG",
+        "Models & Reasoning",
+        "Eval / Observability"
+      ],
+      "status": "Developing",
+      "event_date": "2026-12-01",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://allenai.org/blog/dr-tulu2"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-12-01-aws-greenlight",
+      "path": "events/event.2026-12-01-aws-greenlight.md",
+      "type": "event",
+      "title": "AWS Greenlight：用形式化策略约束 Agent 工具序列",
+      "category": [
+        "Safety / Governance",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Developing",
+      "event_date": "2026-12-01",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-harness"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-12-05-joint-cryptography-disclosure",
+      "path": "events/event.2026-12-05-joint-cryptography-disclosure.md",
+      "type": "event",
+      "title": "OpenAI / Anthropic：AI 辅助密码学发现与 PQC 迁移",
+      "category": [
+        "AI for Science",
+        "Safety / Governance"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-12-05",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      ],
+      "related_ids": [
+        "concept:agent-governance"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-12-02-github-public-pr-target-default-block",
+      "path": "events/event.2026-12-02-github-public-pr-target-default-block.md",
+      "type": "event",
+      "title": "GitHub Actions begins default pull\\_request\\_target enforcement for affected public repositories",
+      "category": [
+        "Safety / Governance",
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-12-02",
+      "last_reviewed": "2026-12-03",
+      "source_urls": [
+        "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+        "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-25-solve-vision-with-code",
+      "path": "events/event.2026-11-25-solve-vision-with-code.md",
+      "type": "event",
+      "title": "Solve Vision with Code：符号可解视觉任务的程序合成对照",
+      "category": [
+        "Models & Reasoning",
+        "Eval / Observability"
+      ],
+      "status": "Developing",
+      "event_date": "2026-11-25",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://arxiv.org/abs/2611.34813"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-harness",
+        "fieldnote:2026-11-code-driven-visuals"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-11-23-claude-ship",
+      "path": "events/event.2026-11-23-claude-ship.md",
+      "type": "event",
+      "title": "Claude Ship：PR Steward 与 policy-based approval",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Safety / Governance",
+        "Enterprise AI"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-23",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://claude.com/resources/articles/introducing-claude-ship"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
     }
   ]
 }
