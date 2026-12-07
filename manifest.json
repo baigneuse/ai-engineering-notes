@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 10
+    "field_notes": 18
   },
   "objects": [
     {
@@ -1841,6 +1841,173 @@
         "event:2026-11-25-os-omni"
       ],
       "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-otel-agent-telemetry-contract",
+      "path": "field-notes/fieldnote.2026-11-otel-agent-telemetry-contract.md",
+      "type": "fieldnote",
+      "title": "Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用计数与成本对账",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md",
+        "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/",
+        "https://opentelemetry.io/docs/specs/semconv/gen-ai/openai/",
+        "https://opentelemetry.io/docs/concepts/sampling/"
+      ],
+      "related_ids": [
+        "concept:agent-observability-trace",
+        "concept:agent-control-plane",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-open-artifact-agent-editable-local-output",
+      "path": "field-notes/fieldnote.2026-11-open-artifact-agent-editable-local-output.md",
+      "type": "fieldnote",
+      "title": "Field Note — Open Artifact：Local-first 可编辑成果物与 Agent 双向反馈",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://github.com/JimLiu/open-artifact"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-governance",
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-fast-anything-hot-function-rust-verified-port",
+      "path": "field-notes/fieldnote.2026-11-fast-anything-hot-function-rust-verified-port.md",
+      "type": "fieldnote",
+      "title": "Field Note — fast-anything：热点函数 Rust 移植与可逆回放验证",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://github.com/EL4CTEO/fast-anything"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:evidence-sufficiency",
+        "concept:ai-finops",
+        "fieldnote:2026-11-curl-rust-rewrites-maintenance-gap"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-hyperframes-editable-html-video-pipeline",
+      "path": "field-notes/fieldnote.2026-11-hyperframes-editable-html-video-pipeline.md",
+      "type": "fieldnote",
+      "title": "Field Note — HyperFrames：HTML 动画→可编辑视频→帧级验收 Pipeline",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://github.com/heygen-com/hyperframes"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:evidence-sufficiency",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-curl-rust-rewrites-maintenance-gap",
+      "path": "field-notes/fieldnote.2026-11-curl-rust-rewrites-maintenance-gap.md",
+      "type": "fieldnote",
+      "title": "Field Note — curl Rust 重写：AI 迁移演示与长期维护能力的差距",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:evidence-sufficiency",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-external-sandboxes-agent-tool-routing",
+      "path": "field-notes/fieldnote.2026-11-external-sandboxes-agent-tool-routing.md",
+      "type": "fieldnote",
+      "title": "Field Note — External Sandbox：工具路由、网络白名单与宿主边界",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://blog.primeradiant.com/external-sandboxes-for-coding-agents/",
+        "http://localhost",
+        "https://github.com/prime-radiant-inc/external-sandbox-v86",
+        "https://github.com/prime-radiant-inc/external-sandbox-container",
+        "https://github.com/prime-radiant-inc/external-sandbox-quicksand"
+      ],
+      "related_ids": [
+        "concept:sandbox",
+        "concept:agent-runtime",
+        "concept:agent-governance",
+        "event:2026-11-17-agent-framework-pypi-supply-chain-compromise"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-agui-agent-to-frontend-protocol",
+      "path": "field-notes/fieldnote.2026-11-agui-agent-to-frontend-protocol.md",
+      "type": "fieldnote",
+      "title": "Field Note — AG-UI：Event Stream、HITL 与前端状态一致性",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://github.com/ag-ui-protocol/ag-ui"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-runtime",
+        "concept:agent-governance",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
+    },
+    {
+      "id": "fieldnote:2026-11-private-to-public-kb-publishing-gates",
+      "path": "field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md",
+      "type": "fieldnote",
+      "title": "Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-03",
+      "source_urls": [
+        "https://docs.github.com/en/actions/reference/security/secure-use",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+        "https://example.org/source"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:evidence-sufficiency",
+        "fieldnote:2026-11-simon-human-curated-ai-pr",
+        "event:2026-12-02-github-public-pr-target-default-block",
+        "fieldnote:demo"
+      ],
+      "evidence_status": "research synthesis with scoped validation"
     }
   ]
 }
