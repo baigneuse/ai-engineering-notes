@@ -6,7 +6,7 @@
   "canonical": "private-notion",
   "counts": {
     "concepts": 16,
-    "events": 30,
+    "events": 40,
     "debates": 8,
     "field_notes": 2
   },
@@ -1314,6 +1314,257 @@
       "evidence_strength": "B — Strong but incomplete",
       "evidence_type": "Source claim",
       "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-11-09-anthropic-fable-mythos-5-2",
+      "path": "events/event.2026-11-09-anthropic-fable-mythos-5-2.md",
+      "type": "event",
+      "title": "Claude Fable 5.2 / Mythos 5.2: frontier coding and high-stakes autonomy",
+      "category": [
+        "Models & Reasoning",
+        "Agent / Harness / Runtime",
+        "Safety / Governance"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-09",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-runtime",
+        "concept:agent-harness"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-10-22-agibot-world-physical-reasoning",
+      "path": "events/event.2026-10-22-agibot-world-physical-reasoning.md",
+      "type": "event",
+      "title": "AGIBOT WORLD 2026 Release 4 opens Physical Reasoning dataset",
+      "category": [
+        "World Models / Robotics"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-10-22",
+      "last_reviewed": "2026-11-15",
+      "source_urls": [
+        "https://www.agibot.com/article/231/detail/129.html",
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+        "https://github.com/OpenDriveLab/AgiBot-World"
+      ],
+      "related_ids": [
+        "concept:world-model",
+        "concept:agent-evaluation",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-11-databricks-genie-ontology-ga",
+      "path": "events/event.2026-11-11-databricks-genie-ontology-ga.md",
+      "type": "event",
+      "title": "Databricks Genie Ontology reaches GA with authority-ranked enterprise context",
+      "category": [
+        "Enterprise AI",
+        "Context / Memory / RAG"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-11",
+      "last_reviewed": "2026-11-14",
+      "source_urls": [
+        "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+        "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
+        "https://www.databricks.com/blog/enterprise-context-action-genie-agents-now-analyze-more-data-sources-transform-your-work"
+      ],
+      "related_ids": [
+        "concept:context-engineering",
+        "concept:agent-governance",
+        "concept:agent-evaluation",
+        "fieldnote:2026-11-production-data-agent-evidence-map",
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-07-27-kimi-k3-open-weights-infra",
+      "path": "events/event.2026-07-27-kimi-k3-open-weights-infra.md",
+      "type": "event",
+      "title": "Kimi K3 open weights and training infrastructure released (MoonEP, FlashKDA, AgentEnv)",
+      "category": [
+        "Models & Reasoning",
+        "Infrastructure"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-07-27",
+      "last_reviewed": "2026-11-12",
+      "source_urls": [
+        "https://www.kimi.com/news/kimi-k3-open-source",
+        "https://github.com/MoonshotAI/Kimi-K3",
+        "https://github.com/MoonshotAI/MoonEP",
+        "https://github.com/MoonshotAI/FlashKDA",
+        "https://github.com/kvcache-ai/AgentEnv"
+      ],
+      "related_ids": [
+        "concept:agentic-rl",
+        "concept:ai-finops",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-08-agentteams-v126",
+      "path": "events/event.2026-11-08-agentteams-v126.md",
+      "type": "event",
+      "title": "AgentTeams v1.2.6 adds task pause/resume, native traces and model authorization",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Safety / Governance"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-08",
+      "last_reviewed": "2026-11-11",
+      "source_urls": [
+        "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6"
+      ],
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-runtime",
+        "concept:agent-governance",
+        "concept:agent-observability-trace",
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Open source"
+    },
+    {
+      "id": "event:2026-09-22-alibaba-ai-agent-handbook",
+      "path": "events/event.2026-09-22-alibaba-ai-agent-handbook.md",
+      "type": "event",
+      "title": "Alibaba Cloud AI Agent Handbook released as open enterprise-agent guide",
+      "category": [
+        "Agent / Harness / Runtime",
+        "Eval / Observability",
+        "Safety / Governance",
+        "Enterprise AI"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-09-22",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-runtime",
+        "concept:agent-observability-trace",
+        "concept:agent-governance",
+        "concept:agent-control-plane",
+        "concept:context-engineering"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Open source"
+    },
+    {
+      "id": "event:2026-11-02-eth-long-live-sh",
+      "path": "events/event.2026-11-02-eth-long-live-sh.md",
+      "type": "event",
+      "title": "MIT Hardness Group publishes “ETH is Dead, Long Live SH”",
+      "category": [
+        "AI for Science",
+        "Models & Reasoning"
+      ],
+      "status": "Developing",
+      "event_date": "2026-11-02",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://arxiv.org/abs/2611.02650"
+      ],
+      "related_ids": [
+        "concept:formal-verification-lean"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Paper"
+    },
+    {
+      "id": "event:2026-10-26-openai-eth-refutation",
+      "path": "events/event.2026-10-26-openai-eth-refutation.md",
+      "type": "event",
+      "title": "OpenAI announces AI-generated refutation of the Exponential Time Hypothesis",
+      "category": [
+        "AI for Science",
+        "Models & Reasoning"
+      ],
+      "status": "Developing",
+      "event_date": "2026-10-26",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/building-scientific-understanding-with-academic-communities/"
+      ],
+      "related_ids": [
+        "concept:formal-verification-lean"
+      ],
+      "evidence_strength": "B — Strong but incomplete",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-09-28-openpangu-agentic-rl",
+      "path": "events/event.2026-09-28-openpangu-agentic-rl.md",
+      "type": "event",
+      "title": "Huawei open-sources openPangu-2.0 pretraining, SFT and Agentic RL code",
+      "category": [
+        "Models & Reasoning",
+        "Infrastructure",
+        "Agent / Harness / Runtime"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-09-28",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://www.huawei.com/cn/news/2026/9/open-pangu"
+      ],
+      "related_ids": [
+        "concept:agentic-rl"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Verified fact",
+      "source_type": "Official"
+    },
+    {
+      "id": "event:2026-11-06-biobasicsbench",
+      "path": "events/event.2026-11-06-biobasicsbench.md",
+      "type": "event",
+      "title": "OpenAI and Ligo release BioBasicsBench for raw wet-lab evidence",
+      "category": [
+        "AI for Science",
+        "Eval / Observability"
+      ],
+      "status": "Confirmed",
+      "event_date": "2026-11-06",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+      ],
+      "related_ids": [
+        "concept:evidence-sufficiency",
+        "concept:agent-evaluation"
+      ],
+      "evidence_strength": "A — Primary / formal",
+      "evidence_type": "Source claim",
+      "source_type": "Official"
     }
   ]
 }
