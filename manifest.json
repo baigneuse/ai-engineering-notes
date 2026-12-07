@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 26
+    "field_notes": 34
   },
   "objects": [
     {
@@ -2185,6 +2185,174 @@
         "concept:rag"
       ],
       "evidence_status": "research synthesis with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-enterprise-agent-roi-evidence-gates",
+      "path": "field-notes/fieldnote.2026-11-enterprise-agent-roi-evidence-gates.md",
+      "type": "fieldnote",
+      "title": "Field Note — Enterprise Agent ROI：Production Adoption、真实分母与验收门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+        "https://www.snowflake.com/en/lp/radical-roi-generative-ai-short-form/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:ai-finops",
+        "concept:agent-governance",
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-agent-external-boundary-incident-analysis",
+      "path": "field-notes/fieldnote.2026-11-agent-external-boundary-incident-analysis.md",
+      "type": "fieldnote",
+      "title": "Field Note — Agent External Boundary：正常任务中的替代出口、权限与副作用评测",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://transluce.org/agent-activity",
+        "http://urlquery.net",
+        "https://openai.com/hugging-face-incident-and-misalignment/",
+        "https://openai.com/index/model-misalignment-reporting-framework/"
+      ],
+      "related_ids": [
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "concept:agent-governance",
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-simon-human-curated-ai-pr",
+      "path": "field-notes/fieldnote.2026-11-simon-human-curated-ai-pr.md",
+      "type": "fieldnote",
+      "title": "Field Note — Human-curated AI PRs: concise review surface and trace appendix",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://simonwillison.net/2026/Nov/9/details-summary/"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-zonos3-mini-tts-runtime",
+      "path": "field-notes/fieldnote.2026-11-zonos3-mini-tts-runtime.md",
+      "type": "fieldnote",
+      "title": "Field Note — ZONOS3-Mini: local multilingual TTS and voice QA protocol",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://github.com/Zyphra/ZONOS3-Mini",
+        "https://www.zyphra.com/our-work/zonos3-mini",
+        "https://huggingface.co/Zyphra/ZONOS3-Mini"
+      ],
+      "related_ids": [
+        "concept:agent-evaluation",
+        "concept:ai-finops"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-flashstates-checkpoint-benchmark",
+      "path": "field-notes/fieldnote.2026-11-flashstates-checkpoint-benchmark.md",
+      "type": "fieldnote",
+      "title": "Field Note — FlashStates: checkpoint placement and repeatable inference benchmark",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://github.com/FutureMLS-Lab/FlashStates",
+        "https://www.alphaxiv.org/abs/2611.flashstate"
+      ],
+      "related_ids": [
+        "event:2026-11-10-flashstates-hybrid-prefix-cache",
+        "concept:agent-runtime",
+        "concept:ai-finops",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-simon-beep-locator-agent-loop",
+      "path": "field-notes/fieldnote.2026-11-simon-beep-locator-agent-loop.md",
+      "type": "fieldnote",
+      "title": "Field Note — Simon Willison Beep Locator: sensing agent with real-world validation",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-16",
+      "source_urls": [
+        "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+        "https://github.com/simonw/beep-locator"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-evaluation",
+        "concept:agent-observability-trace"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-agibot-physical-reasoning-data",
+      "path": "field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md",
+      "type": "fieldnote",
+      "title": "Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-15",
+      "source_urls": [
+        "https://www.agibot.com/article/231/detail/129.html",
+        "https://github.com/OpenDriveLab/AgiBot-World",
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026"
+      ],
+      "related_ids": [
+        "concept:world-model",
+        "concept:agent-evaluation",
+        "event:2026-10-22-agibot-world-physical-reasoning"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-agent-control-plane-fleet-contract",
+      "path": "field-notes/fieldnote.2026-11-agent-control-plane-fleet-contract.md",
+      "type": "fieldnote",
+      "title": "Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-28",
+      "source_urls": [
+        "https://github.com/agentctl-dev/source-code",
+        "https://agentctl.dev/",
+        "https://kubernetes.io/docs/concepts/architecture/controller/",
+        "https://a2a-protocol.org/latest/specification/",
+        "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+        "https://www.cncf.io/blog/2026/06/17/why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/",
+        "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+        "https://www.rfc-editor.org/rfc/rfc8693.html",
+        "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+        "https://github.com/spiffe/spire/blob/main/doc/spire_agent.md",
+        "https://pkg.go.dev/k8s.io/client-go@v0.37.3/tools/leaderelection",
+        "https://etcd.io/docs/v3.6/learning/api_guarantees/"
+      ],
+      "related_ids": [
+        "concept:agent-control-plane",
+        "concept:agent-governance",
+        "concept:agent-runtime",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy"
+      ],
+      "evidence_status": "source-based research with scoped experiments"
     }
   ]
 }
