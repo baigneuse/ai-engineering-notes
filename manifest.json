@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 2
+    "field_notes": 10
   },
   "objects": [
     {
@@ -1686,6 +1686,161 @@
       "evidence_strength": "B — Strong but incomplete",
       "evidence_type": "Verified fact",
       "source_type": "Open source"
+    },
+    {
+      "id": "fieldnote:2026-12-clauditor-ocr-video",
+      "path": "field-notes/fieldnote.2026-12-clauditor-ocr-video.md",
+      "type": "fieldnote",
+      "title": "Field Note — Clauditor：OCR 锚定的录屏剪辑流水线",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://github.com/TusharSoni014/clauditor",
+        "https://fervorcreativeai.com/briefings/2026-12-06-0509/"
+      ],
+      "related_ids": [
+        "debate:programmatic-vs-generative-visual-reasoning"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-12-visual-harness-source-comparison",
+      "path": "field-notes/fieldnote.2026-12-visual-harness-source-comparison.md",
+      "type": "fieldnote",
+      "title": "Field Note — Maarten Grootendorst：四种 Agent Harness 源码对照",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-memory",
+        "debate:model-vs-harness-capability"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-12-forma-agent-native-geometry",
+      "path": "field-notes/fieldnote.2026-12-forma-agent-native-geometry.md",
+      "type": "fieldnote",
+      "title": "Field Note — Forma：声明式几何与 Agent-native CAD",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://github.com/wrong-nebula/forma",
+        "https://upcurrent.dev/github-trending-archive/"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-evaluation",
+        "debate:programmatic-vs-generative-visual-reasoning"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-12-mcpfs-filesystem-tools",
+      "path": "field-notes/fieldnote.2026-12-mcpfs-filesystem-tools.md",
+      "type": "fieldnote",
+      "title": "Field Note — mcpfs：按需工具发现与 Unix 文件接口",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://github.com/openai/mcpfs",
+        "https://i10x.ai/news/openai-mcpfs-mcp-servers-filesystem-fuse-test",
+        "https://synon.co.jp/article/news/2026-12-07-github-ai-daily"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-governance",
+        "event:2026-12-01-freehand-harness"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-12-datasette-agent-apps",
+      "path": "field-notes/fieldnote.2026-12-datasette-agent-apps.md",
+      "type": "fieldnote",
+      "title": "Field Note — Simon Willison：从临时数据问答到可复用的受控分析应用",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-12-07",
+      "source_urls": [
+        "https://github.com/datasette/datasette-apps",
+        "https://simonwillison.net/2026/Dec/",
+        "https://agent.datasette.io/"
+      ],
+      "related_ids": [
+        "concept:agent-governance",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-code-driven-visuals",
+      "path": "field-notes/fieldnote.2026-11-code-driven-visuals.md",
+      "type": "fieldnote",
+      "title": "Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+        "https://arxiv.org/abs/2611.34813"
+      ],
+      "related_ids": [
+        "event:2026-11-25-solve-vision-with-code",
+        "concept:agent-evaluation",
+        "concept:agent-harness"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-autoclip-plan-render",
+      "path": "field-notes/fieldnote.2026-11-autoclip-plan-render.md",
+      "type": "fieldnote",
+      "title": "Field Note — AutoClip：语义切片、编辑计划与本地渲染分层",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://github.com/zhouxiaoka/autoclip",
+        "https://github.com/zhouxiaoka/autoclip/releases",
+        "https://github.com/arielshakaramiro/trending-ai-repos"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-evaluation",
+        "event:2026-11-25-solve-vision-with-code"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-cli-anything-agent-native-cli",
+      "path": "field-notes/fieldnote.2026-11-cli-anything-agent-native-cli.md",
+      "type": "fieldnote",
+      "title": "Field Note — CLI-Anything：将 GUI 软件转换为 Agent-native CLI",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-30",
+      "source_urls": [
+        "https://github.com/HKUDS/CLI-Anything",
+        "https://arxiv.org/abs/2606.03854",
+        "https://github.com/arielshakaramiro/trending-ai-repos",
+        "https://github.com/HKUDS/CLI-Anything/pulls",
+        "http://HARNESS.md",
+        "http://TEST.md"
+      ],
+      "related_ids": [
+        "concept:agent-harness",
+        "concept:agent-evaluation",
+        "event:2026-11-25-os-omni"
+      ],
+      "evidence_status": "research synthesis and explicitly scoped experiments"
     }
   ]
 }
