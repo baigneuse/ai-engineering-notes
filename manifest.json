@@ -5,10 +5,10 @@
   "visibility": "public-curated",
   "canonical": "private-notion",
   "counts": {
-    "concepts": 6,
-    "field_notes": 2,
+    "concepts": 16,
     "events": 0,
-    "debates": 0
+    "debates": 0,
+    "field_notes": 2
   },
   "objects": [
     {
@@ -193,6 +193,213 @@
         "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
       ],
       "evidence_status": "curated source-based research"
+    },
+    {
+      "id": "concept:formal-verification-lean",
+      "path": "concepts/concept.formal-verification-lean.md",
+      "type": "concept",
+      "title": "Formal Verification / Lean",
+      "category": "AI for Science",
+      "status": "Active",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+        "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+      ],
+      "related_ids": [
+        "event:2026-10-26-openai-eth-refutation",
+        "event:2026-11-02-eth-long-live-sh",
+        "debate:formal-verification-vs-scientific-acceptance"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:evidence-sufficiency",
+      "path": "concepts/concept.evidence-sufficiency.md",
+      "type": "concept",
+      "title": "Evidence Sufficiency",
+      "category": "Eval / Observability",
+      "status": "Active",
+      "last_reviewed": "2026-11-18",
+      "source_urls": [
+        "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+      ],
+      "related_ids": [
+        "event:2026-11-06-biobasicsbench",
+        "event:2026-06-03-nda-industry-datasets-implementation",
+        "debate:ai-abstention-threshold",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:rag",
+      "path": "concepts/concept.rag.md",
+      "type": "concept",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "category": "Context / Memory / RAG",
+      "status": "Active",
+      "last_reviewed": "2026-12-04",
+      "source_urls": [
+        "https://developers.llamaindex.ai/python/examples/ingestion/document_management_pipeline/",
+        "https://learn.microsoft.com/en-us/graph/delta-query-overview"
+      ],
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:agent-runtime",
+      "path": "concepts/concept.agent-runtime.md",
+      "type": "concept",
+      "title": "Agent Runtime",
+      "category": "Agent / Harness / Runtime",
+      "status": "Active",
+      "last_reviewed": "2026-11-23",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026"
+      ],
+      "related_ids": [
+        "event:2026-08-13-deepseek-harness",
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-11-08-agentteams-v126",
+        "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:sandbox",
+      "path": "concepts/concept.sandbox.md",
+      "type": "concept",
+      "title": "Sandbox",
+      "category": "Safety / Governance",
+      "status": "Active",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+      ],
+      "related_ids": [
+        "event:2026-09-14-ai-safety-governance-framework-3",
+        "event:2026-10-29-openai-agent-monitoring",
+        "event:2026-11-04-openai-linux-vuln-pipeline"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:agent-harness",
+      "path": "concepts/concept.agent-harness.md",
+      "type": "concept",
+      "title": "Agent Harness",
+      "category": "Agent / Harness / Runtime",
+      "status": "Active",
+      "last_reviewed": "2026-11-19",
+      "source_urls": [
+        "https://www.deepseek.com/harness/en/",
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://microsoft.github.io/FreeHand/",
+        "https://github.com/openai/mcpfs",
+        "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+      ],
+      "related_ids": [
+        "event:2026-08-13-deepseek-harness",
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "debate:model-vs-harness-capability",
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
+        "event:2026-12-01-freehand-harness",
+        "event:2026-12-01-aws-greenlight",
+        "fieldnote:2026-12-mcpfs-filesystem-tools",
+        "fieldnote:2026-12-visual-harness-source-comparison"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:agent-memory",
+      "path": "concepts/concept.agent-memory.md",
+      "type": "concept",
+      "title": "Agent Memory",
+      "category": "Context / Memory / RAG",
+      "status": "Active",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/"
+      ],
+      "related_ids": [
+        "event:2026-09-22-alibaba-ai-agent-handbook"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:agent-loop",
+      "path": "concepts/concept.agent-loop.md",
+      "type": "concept",
+      "title": "Agent Loop",
+      "category": "Agent / Harness / Runtime",
+      "status": "Active",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://www.deepseek.com/harness/en/"
+      ],
+      "related_ids": [
+        "event:2026-08-13-deepseek-harness",
+        "debate:model-vs-harness-capability"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:agent-observability-trace",
+      "path": "concepts/concept.agent-observability-trace.md",
+      "type": "concept",
+      "title": "Agent Observability & Trace",
+      "category": "Eval / Observability",
+      "status": "Active",
+      "last_reviewed": "2026-11-24",
+      "source_urls": [
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
+        "https://www.cncf.io/blog/2026/06/17/why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md"
+      ],
+      "related_ids": [
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-09-14-ai-safety-governance-framework-3",
+        "event:2026-10-29-openai-agent-monitoring",
+        "event:2026-11-04-openai-linux-vuln-pipeline",
+        "event:2026-11-08-agentteams-v126",
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+        "debate:cot-as-safety-signal",
+        "fieldnote:2026-11-loongsuite-pilot-agent-telemetry",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ],
+      "evidence_status": "source-based research"
+    },
+    {
+      "id": "concept:context-engineering",
+      "path": "concepts/concept.context-engineering.md",
+      "type": "concept",
+      "title": "Context Engineering",
+      "category": "Context / Memory / RAG",
+      "status": "Active",
+      "last_reviewed": "2026-11-18",
+      "source_urls": [
+        "https://aliyun.github.io/ai-agent-handbook/en/"
+      ],
+      "related_ids": [
+        "event:2026-09-22-alibaba-ai-agent-handbook",
+        "event:2026-11-11-databricks-genie-ontology-ga",
+        "event:2026-06-03-nda-industry-datasets-implementation",
+        "fieldnote:2026-11-anolisa-runtime-tokenless",
+        "fieldnote:2026-11-production-data-agent-evidence-map",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ],
+      "evidence_status": "source-based research"
     }
   ]
 }
