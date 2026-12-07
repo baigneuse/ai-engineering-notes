@@ -8,7 +8,7 @@
     "concepts": 16,
     "events": 45,
     "debates": 8,
-    "field_notes": 44
+    "field_notes": 45
   },
   "objects": [
     {
@@ -2590,6 +2590,21 @@
         "concept:ai-finops"
       ],
       "evidence_status": "research synthesis and scoped experiments"
+    },
+    {
+      "id": "fieldnote:2026-11-eian-video-workflow",
+      "path": "field-notes/fieldnote.2026-11-eian-video-workflow.md",
+      "type": "fieldnote",
+      "title": "Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流",
+      "category": "AI Knowledge Base / Research Field Notes",
+      "status": "Active",
+      "last_reviewed": "2026-11-09",
+      "source_urls": [
+        "https://xarticles.io/articles/claude-code-codex-seedance-ai",
+        "https://chunduai.com/tutorials/claude-code-seedance-video"
+      ],
+      "related_ids": [],
+      "evidence_status": "public-source workflow synthesis"
     }
   ]
 }
