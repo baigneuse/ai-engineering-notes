@@ -76,6 +76,7 @@
 
 ### 2026-12 · 15 条
 
+- **2026-12-08** · [Durable Agent Execution：Replay、幂等写入与崩溃恢复](field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md) · fieldnote
 - **2026-12-07** · [Field Note — Clauditor：OCR 锚定的录屏剪辑流水线](field-notes/fieldnote.2026-12-clauditor-ocr-video.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — Maarten Grootendorst：四种 Agent Harness 源码对照](field-notes/fieldnote.2026-12-visual-harness-source-comparison.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — Forma：声明式几何与 Agent-native CAD](field-notes/fieldnote.2026-12-forma-agent-native-geometry.md) · fieldnote · Active
@@ -90,7 +91,6 @@
 - **2026-12-03** · [Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门](field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
-- **2026-12-01** · [Durable Agent Execution：Replay、幂等写入与崩溃恢复](field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md) · fieldnote
 
 ### 2026-11 · 54 条
 

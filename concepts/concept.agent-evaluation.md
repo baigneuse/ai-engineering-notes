@@ -9,12 +9,32 @@ published_mirror: 2026-12-07
 evidence_status: "Source-reviewed; proposed experiments not independently executed"
 source_urls:
   - "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+  - "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs"
+  - "https://www.agibot.com/article/231/detail/129.html"
+  - "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026"
 related_ids:
   - "debate:model-vs-harness-capability"
   - "debate:ai-abstention-threshold"
   - "event:2026-11-20-databricks-genie-agent-mcp-tools-ga"
   - "fieldnote:2026-11-data-agent-semantic-refinement-loop"
   - "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+  - "event:2026-10-29-openai-agent-monitoring"
+  - "event:2026-11-04-openai-linux-vuln-pipeline"
+  - "event:2026-11-06-biobasicsbench"
+  - "event:2026-11-11-databricks-genie-ontology-ga"
+  - "event:2026-10-22-agibot-world-physical-reasoning"
+  - "event:2026-09-23-transluce-agent-urlquery-investigation"
+  - "event:2026-06-03-nda-industry-datasets-implementation"
+  - "event:2026-10-15-industrial-ai-safety-evaluation-framework"
+  - "event:2026-10-23-agibot-genie-studio-2-release"
+  - "event:2026-10-16-epoch-cyber-eci-open-closed-gap"
+  - "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+  - "fieldnote:2026-11-agent-side-effect-aware-eval"
+  - "fieldnote:2026-11-agibot-physical-reasoning-data"
+  - "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+  - "fieldnote:2026-11-industrial-ai-three-tier-safety-eval"
+  - "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+  - "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
 ---
 
 # Agent Evaluation：任务结果、过程合规与业务副作用

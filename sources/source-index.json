@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-08",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -256,7 +256,8 @@
         "concept:agent-governance",
         "concept:agent-runtime",
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
-        "fieldnote:2026-11-production-data-agent-evidence-map"
+        "fieldnote:2026-11-production-data-agent-evidence-map",
+        "concept:agent-evaluation"
       ]
     },
     {
@@ -327,6 +328,12 @@
       ]
     },
     {
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
       "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
       "related_ids": [
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
@@ -375,7 +382,8 @@
     {
       "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
       "related_ids": [
-        "fieldnote:2026-11-data-agent-semantic-refinement-loop"
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop",
+        "concept:agent-evaluation"
       ]
     },
     {
@@ -391,7 +399,19 @@
       ]
     },
     {
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
       "url": "https://docs.temporal.io/activity-definition",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
+      "url": "https://docs.temporal.io/activity-definition#idempotency",
       "related_ids": [
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
       ]
@@ -438,6 +458,83 @@
       "related_ids": [
         "event:2026-10-23-agibot-genie-studio-2-release",
         "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "related_ids": [
+        "fieldnote:2026-11-fast-anything-hot-function-rust-verified-port"
+      ]
+    },
+    {
+      "url": "https://github.com/FutureMLS-Lab/FlashStates",
+      "related_ids": [
+        "event:2026-11-10-flashstates-hybrid-prefix-cache",
+        "fieldnote:2026-11-flashstates-checkpoint-benchmark"
+      ]
+    },
+    {
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/HKUDS/CLI-Anything/pulls",
+      "related_ids": [
+        "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/JimLiu/open-artifact",
+      "related_ids": [
+        "fieldnote:2026-11-open-artifact-agent-editable-local-output"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/FlashKDA",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/Kimi-K3",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/MoonshotAI/MoonEP",
+      "related_ids": [
+        "event:2026-07-27-kimi-k3-open-weights-infra",
+        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
+      ]
+    },
+    {
+      "url": "https://github.com/OpenDriveLab/AgiBot-World",
+      "related_ids": [
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
+      "url": "https://github.com/TikHub/TikHub-API-Python-SDK",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
+      "url": "https://github.com/TusharSoni014/clauditor",
+      "related_ids": [
+        "fieldnote:2026-12-clauditor-ocr-video"
+      ]
+    },
+    {
+      "url": "https://github.com/Zyphra/ZONOS3-Mini",
+      "related_ids": [
+        "fieldnote:2026-11-zonos3-mini-tts-runtime"
       ]
     },
     {
@@ -535,19 +632,6 @@
       ]
     },
     {
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "related_ids": [
-        "fieldnote:2026-11-fast-anything-hot-function-rust-verified-port"
-      ]
-    },
-    {
-      "url": "https://github.com/FutureMLS-Lab/FlashStates",
-      "related_ids": [
-        "event:2026-11-10-flashstates-hybrid-prefix-cache",
-        "fieldnote:2026-11-flashstates-checkpoint-benchmark"
-      ]
-    },
-    {
       "url": "https://github.com/heygen-com/hyperframes",
       "related_ids": [
         "fieldnote:2026-11-hyperframes-editable-html-video-pipeline"
@@ -557,24 +641,6 @@
       "url": "https://github.com/hjj194/sabench-artifact",
       "related_ids": [
         "fieldnote:2026-11-agent-side-effect-aware-eval"
-      ]
-    },
-    {
-      "url": "https://github.com/HKUDS/CLI-Anything",
-      "related_ids": [
-        "fieldnote:2026-11-cli-anything-agent-native-cli"
-      ]
-    },
-    {
-      "url": "https://github.com/HKUDS/CLI-Anything/pulls",
-      "related_ids": [
-        "fieldnote:2026-11-cli-anything-agent-native-cli"
-      ]
-    },
-    {
-      "url": "https://github.com/JimLiu/open-artifact",
-      "related_ids": [
-        "fieldnote:2026-11-open-artifact-agent-editable-local-output"
       ]
     },
     {
@@ -589,27 +655,6 @@
       "related_ids": [
         "debate:model-vs-harness-capability",
         "event:2026-12-01-freehand-harness"
-      ]
-    },
-    {
-      "url": "https://github.com/MoonshotAI/FlashKDA",
-      "related_ids": [
-        "event:2026-07-27-kimi-k3-open-weights-infra",
-        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
-      ]
-    },
-    {
-      "url": "https://github.com/MoonshotAI/Kimi-K3",
-      "related_ids": [
-        "event:2026-07-27-kimi-k3-open-weights-infra",
-        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
-      ]
-    },
-    {
-      "url": "https://github.com/MoonshotAI/MoonEP",
-      "related_ids": [
-        "event:2026-07-27-kimi-k3-open-weights-infra",
-        "fieldnote:2026-11-kimi-k3-moe-infra-engineering"
       ]
     },
     {
@@ -675,13 +720,6 @@
       ]
     },
     {
-      "url": "https://github.com/OpenDriveLab/AgiBot-World",
-      "related_ids": [
-        "event:2026-10-22-agibot-world-physical-reasoning",
-        "fieldnote:2026-11-agibot-physical-reasoning-data"
-      ]
-    },
-    {
       "url": "https://github.com/pipelab-org/pipelock",
       "related_ids": [
         "concept:agent-governance",
@@ -744,18 +782,6 @@
       ]
     },
     {
-      "url": "https://github.com/TikHub/TikHub-API-Python-SDK",
-      "related_ids": [
-        "fieldnote:2026-11-public-social-media-ingestion-fallback"
-      ]
-    },
-    {
-      "url": "https://github.com/TusharSoni014/clauditor",
-      "related_ids": [
-        "fieldnote:2026-12-clauditor-ocr-video"
-      ]
-    },
-    {
       "url": "https://github.com/wrong-nebula/forma",
       "related_ids": [
         "fieldnote:2026-12-forma-agent-native-geometry"
@@ -771,12 +797,6 @@
       "url": "https://github.com/zhouxiaoka/autoclip/releases",
       "related_ids": [
         "fieldnote:2026-11-autoclip-plan-render"
-      ]
-    },
-    {
-      "url": "https://github.com/Zyphra/ZONOS3-Mini",
-      "related_ids": [
-        "fieldnote:2026-11-zonos3-mini-tts-runtime"
       ]
     },
     {
@@ -846,16 +866,16 @@
       ]
     },
     {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "related_ids": [
+        "fieldnote:2026-11-zonos3-mini-tts-runtime"
+      ]
+    },
+    {
       "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
       "related_ids": [
         "event:2026-10-22-agibot-world-physical-reasoning",
         "fieldnote:2026-11-agibot-physical-reasoning-data"
-      ]
-    },
-    {
-      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
-      "related_ids": [
-        "fieldnote:2026-11-zonos3-mini-tts-runtime"
       ]
     },
     {
@@ -1165,7 +1185,8 @@
       "related_ids": [
         "concept:world-model",
         "event:2026-10-22-agibot-world-physical-reasoning",
-        "fieldnote:2026-11-agibot-physical-reasoning-data"
+        "fieldnote:2026-11-agibot-physical-reasoning-data",
+        "concept:agent-evaluation"
       ]
     },
     {

@@ -18,14 +18,34 @@
       "title": "Agent Evaluation：任务结果、过程合规与业务副作用",
       "last_reviewed": "2026-11-23",
       "source_urls": [
-        "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+        "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
+        "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
+        "https://www.agibot.com/article/231/detail/129.html",
+        "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026"
       ],
       "related_ids": [
         "debate:model-vs-harness-capability",
         "debate:ai-abstention-threshold",
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
         "fieldnote:2026-11-data-agent-semantic-refinement-loop",
-        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
+        "event:2026-10-29-openai-agent-monitoring",
+        "event:2026-11-04-openai-linux-vuln-pipeline",
+        "event:2026-11-06-biobasicsbench",
+        "event:2026-11-11-databricks-genie-ontology-ga",
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "event:2026-09-23-transluce-agent-urlquery-investigation",
+        "event:2026-06-03-nda-industry-datasets-implementation",
+        "event:2026-10-15-industrial-ai-safety-evaluation-framework",
+        "event:2026-10-23-agibot-genie-studio-2-release",
+        "event:2026-10-16-epoch-cyber-eci-open-closed-gap",
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop",
+        "fieldnote:2026-11-agent-side-effect-aware-eval",
+        "fieldnote:2026-11-agibot-physical-reasoning-data",
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates",
+        "fieldnote:2026-11-industrial-ai-three-tier-safety-eval",
+        "fieldnote:2026-11-agibot-genie-studio-ops-flywheel",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
       ],
       "evidence_status": "source-reviewed;experiment-not-rerun"
     },
@@ -52,20 +72,23 @@
       "path": "field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md",
       "type": "fieldnote",
       "title": "Durable Agent Execution：Replay、幂等写入与崩溃恢复",
-      "last_reviewed": "2026-12-01",
+      "last_reviewed": "2026-12-08",
       "source_urls": [
         "https://docs.temporal.io/workflows",
         "https://docs.temporal.io/activity-definition",
         "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
         "https://docs.langchain.com/oss/python/langgraph/persistence",
-        "https://www.sqlite.org/lang_transaction.html"
+        "https://www.sqlite.org/lang_transaction.html",
+        "https://docs.langchain.com/oss/python/langgraph/interrupts",
+        "https://docs.stripe.com/api/idempotent_requests",
+        "https://docs.temporal.io/activity-definition#idempotency"
       ],
       "related_ids": [
         "concept:agent-runtime",
         "concept:agent-governance",
         "concept:agent-evaluation"
       ],
-      "evidence_status": "documented-local-microtest;production-unverified"
+      "evidence_status": "documented-local-microtests-2026-12-01-and-2026-12-08;not-independently-rerun;production-unverified"
     },
     {
       "id": "concept:world-model",
@@ -2621,5 +2644,6 @@
     "source_url_presence": true,
     "review_dates_present": true,
     "public_notion_urls_excluded": true
-  }
+  },
+  "last_synced_at": "2026-12-08"
 }
