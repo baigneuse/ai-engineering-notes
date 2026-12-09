@@ -2010,14 +2010,18 @@
       "title": "Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-12-03",
+      "last_reviewed": "2026-12-09",
       "source_urls": [
         "https://docs.github.com/en/actions/reference/security/secure-use",
         "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
         "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
         "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
         "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
-        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
+        "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+        "https://github.com/baigneuse/ai-engineering-notes",
+        "https://github.com/baigneuse/ai-engineering-notes/blob/main/manifest.json",
+        "https://github.com/baigneuse/ai-engineering-notes/blob/main/TOPIC_INDEX.md",
+        "https://github.com/baigneuse/ai-engineering-notes/blob/main/PUBLICATION_POLICY.md"
       ],
       "related_ids": [
         "concept:agent-governance",
@@ -2379,7 +2383,7 @@
       "title": "Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-12-06",
+      "last_reviewed": "2026-12-09",
       "source_urls": [
         "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks",
         "https://www.databricks.com/customers/coty/genie",
@@ -2398,7 +2402,10 @@
         "https://docs.getdbt.com/docs/deploy/ci-jobs",
         "https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake-slim-ci-defer-to-prod",
         "https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/",
-        "https://www.sqlite.org/lang_transaction.html"
+        "https://www.sqlite.org/lang_transaction.html",
+        "https://docs.getdbt.com/docs/build/unit-tests",
+        "https://docs.getdbt.com/docs/build/incremental-models",
+        "https://docs.getdbt.com/docs/build/incremental-strategy"
       ],
       "related_ids": [
         "concept:agent-evaluation",
@@ -2645,5 +2652,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-08"
+  "last_synced_at": "2026-12-09"
 }

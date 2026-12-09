@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -270,6 +270,24 @@
       "url": "https://docs.databricks.com/gcp/en/genie-one/external-sources",
       "related_ids": [
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/build/incremental-models",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/build/incremental-strategy",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://docs.getdbt.com/docs/build/unit-tests",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
       ]
     },
     {
@@ -623,6 +641,30 @@
       "related_ids": [
         "fieldnote:2026-11-autoclip-plan-render",
         "fieldnote:2026-11-cli-anything-agent-native-cli"
+      ]
+    },
+    {
+      "url": "https://github.com/baigneuse/ai-engineering-notes",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/baigneuse/ai-engineering-notes/blob/main/PUBLICATION_POLICY.md",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/baigneuse/ai-engineering-notes/blob/main/TOPIC_INDEX.md",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://github.com/baigneuse/ai-engineering-notes/blob/main/manifest.json",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
       ]
     },
     {

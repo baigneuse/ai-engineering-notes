@@ -4,7 +4,7 @@ title: "Field Note — 私有知识库→公开 GitHub：精选发布、授权�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-09
 source_urls:
   - "https://docs.github.com/en/actions/reference/security/secure-use"
   - "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
@@ -12,6 +12,10 @@ source_urls:
   - "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
   - "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
   - "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
+  - "https://github.com/baigneuse/ai-engineering-notes"
+  - "https://github.com/baigneuse/ai-engineering-notes/blob/main/manifest.json"
+  - "https://github.com/baigneuse/ai-engineering-notes/blob/main/TOPIC_INDEX.md"
+  - "https://github.com/baigneuse/ai-engineering-notes/blob/main/PUBLICATION_POLICY.md"
 related_ids:
   - "concept:agent-governance"
   - "concept:evidence-sufficiency"
@@ -26,7 +30,7 @@ evidence_status: "research synthesis; local tests only where explicitly stated"
 
 ## Scope / Provenance
 
-这是基于 2026-11-20 已提出、但尚未最终批准目标公开仓库的 Notion→GitHub 精选公开需求，补录为可复用的工程设计。**仅是设计/研究笔记；没有部署、创建公开仓库、上传任何私人资料，也没有获得自动公开的授权。**
+这是基于 2026-11-20 已提出、但尚未最终批准目标公开仓库的 Notion→GitHub 精选公开需求，补录为可复用的工程设计。**以下为 2026-11-22 的历史设计与授权状态，不是当前部署状态；见 2026-12-09 更正。** 当时未部署或获准自动公开。
 
 - Portable ID: `fieldnote:2026-11-private-to-public-kb-publishing-gates`
 - Related Concept IDs: `concept:agent-governance; concept:evidence-sufficiency`
@@ -40,7 +44,7 @@ Notion 私人知识页可能包含内部项目、个人背景、未经核实的�
 
 目标是在不修改私人 canonical 知识库、且不承诺 GitHub 是完整灾备的前提下，提供一个有门槛的 curated public mirror。与 Field Note — Human-curated AI PRs: concise review surface and trace appendix 的差异：后者控制审查表达，本笔记控制从私人源到公开 Git 历史的发布资格与可恢复性。
 
-## 2. Workflow / Architecture (proposed, not deployed)
+## 2. Workflow / Architecture (historical proposed design)
 
 ```txt
 Approved private Notion scope
@@ -98,7 +102,7 @@ A manual review gate on each **new object / public-scope change / sensitive amen
 - **Try now:** safe local dry run using synthetic notes; no private content sent to public GitHub.
 - **Portfolio asset:** high if demonstrated with before/after manifest, a privacy test suite, PR review and failed-publish cases.
 - **Career relevance:** AI Product Operations, enterprise Agent governance, AI-powered knowledge/data product deployment.
-- **Skip for now:** production sync, public repo creation and scheduled auto-publish until destination and publishing rules are explicitly approved.
+- **Historical recommendation (2026-11-22):** production sync, public repo creation and scheduled auto-publish require explicit destination and publishing rules; see 2026-12-09 status correction.
 
 ## Primary/official references
 
@@ -120,6 +124,18 @@ A manual review gate on each **new object / public-scope change / sensitive amen
 
 **Gates:** 全包而非仅正文 hash；私有源链接和未公开 related IDs 不进入公共 manifest；失败/未知默认隔离；批准撤销、策略升级和目标 repo 变化触发重审；授权读取与最终写入之间的并发竞态需独立控制；实际发布使用固定 commit/artifact digest，不在批准后重抓私人源；记录人工 review 时间、CI minutes、差异构建开销，实验无需付费模型。模型不得决定公开资格。工具专属：GitHub Actions event policies/Policy insights；可迁移：按快照授权、信任域隔离、版本化审批、不可变产物、拒绝未知。
 
-**Practical value:** Learn now — artifact approval / TOCTOU；Try now — synthetic manifest regression；Portfolio asset — curated publishing conformance lab；Career relevance — AI Product Ops / Agent Governance / data release gate；Skip — 未批准实际仓库或自动发布，暂不部署。
+**Practical value:** Learn now — artifact approval / TOCTOU；Try now — synthetic manifest regression；Portfolio asset — curated publishing conformance lab；Career relevance — AI Product Ops / Agent Governance / data release gate；Skip（2026-12-03 历史判断）— 当时未批准的仓库或自动发布不部署；见后续更正。
 
 Evidence status: official policy announcement + local synthetic logic test; no production release or independent GitHub enforcement test. 原来源、Portable ID 和既有设计保留。
+
+## 2026-12-09 状态更正：公开镜像与阅读层的分离
+
+**更正依据（2026-12-08）:** 11-22 和 12-03 的“尚未批准目标仓库、尚未发布”是当时的历史状态，而非当前状态。已实际读取本 [公开仓库](https://github.com/baigneuse/ai-engineering-notes)、[manifest](https://github.com/baigneuse/ai-engineering-notes/blob/main/manifest.json)、[主题目录](https://github.com/baigneuse/ai-engineering-notes/blob/main/TOPIC_INDEX.md) 和 [发布政策](https://github.com/baigneuse/ai-engineering-notes/blob/main/PUBLICATION_POLICY.md)。当时清单记录 114 个公开对象（16 Concepts、45 Events、8 Debates、45 Field Notes），最近同步日期为 2026-12-08。已授权的精选镜像真实存在；它不是完整私人备份，不意味着新对象自动获准公开，也不证明此前提出的完整 CI 安全系统已经部署或通过验收。
+
+**可迁移阅读架构：** canonical storage → approved portable mirror → read-only presentation。静态 HTML 可内嵌目录和少量离线摘要，按 Portable ID 导航；通过只读请求获取公开 Markdown、manifest 和主题目录，区分事件日期与复核日期，并将阅读进度留在浏览器本地而非写回知识库。保留未知主题的 fallback、超时、加载失败提示与离线目录；无需模型调用或 canonical 写权限。
+
+**证据边界：** 研究记录中 2026-12-08 的本地原型于 12-09 经静态源码检查，确认浏览器本地状态的失败处理、12 秒网络超时、会话内刷新及全文索引等设计。实际私人原型及其内容不属于公开发布范围，此处仅保留通用架构。静态检查没有证明移动端预览兼容性、网络端到端可用性、未来任意 Markdown 的安全渲染或生产部署。
+
+**版本一致性与发布门：** 当目录和正文来自可变 main 分支且会话缓存旧正文时，刷新清单不保证正文属于同一版本。建议将 manifest 与正文固定到同一 commit/release；内容版本变化时失效缓存；验证 ID、路径和 URL；安全渲染不可信 Markdown；测试丢失/截断、离线与隐私链接排除。公共站点只以已批准公开镜像为输入，不从混合私人内容的阅读器构建。记录失败率、传输字节、延迟和人工复核成本。上述版本一致性与部署测试尚未执行；无新增公开授权。
+
+原有 Portable ID、来源和关系保留。

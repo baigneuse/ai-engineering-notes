@@ -76,6 +76,8 @@
 
 ### 2026-12 · 15 条
 
+- **2026-12-09** · [Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界](field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md) · fieldnote · Active
+- **2026-12-09** · [Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门](field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md) · fieldnote · Active
 - **2026-12-08** · [Durable Agent Execution：Replay、幂等写入与崩溃恢复](field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md) · fieldnote
 - **2026-12-07** · [Field Note — Clauditor：OCR 锚定的录屏剪辑流水线](field-notes/fieldnote.2026-12-clauditor-ocr-video.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — Maarten Grootendorst：四种 Agent Harness 源码对照](field-notes/fieldnote.2026-12-visual-harness-source-comparison.md) · fieldnote · Active
@@ -83,12 +85,10 @@
 - **2026-12-07** · [Field Note — mcpfs：按需工具发现与 Unix 文件接口](field-notes/fieldnote.2026-12-mcpfs-filesystem-tools.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — Simon Willison：从临时数据问答到可复用的受控分析应用](field-notes/fieldnote.2026-12-datasette-agent-apps.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用计数与成本对账](field-notes/fieldnote.2026-11-otel-agent-telemetry-contract.md) · fieldnote · Active
-- **2026-12-06** · [Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界](field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md) · fieldnote · Active
 - **2026-12-05** · [Field Note — ANOLISA：Tool-output 压缩、运行隔离与可复现成本评价](field-notes/fieldnote.2026-11-anolisa-runtime-tokenless.md) · fieldnote · Active
 - **2026-12-04** · [Retrieval-Augmented Generation (RAG)](concepts/concept.rag.md) · concept · Active
 - **2026-12-04** · [Field Note — 公开视频采集与转写：TikHub Fallback、字幕/ASR 分层及 Provenance](field-notes/fieldnote.2026-11-public-social-media-ingestion-fallback.md) · fieldnote · Active
 - **2026-12-03** · [Agent Governance](concepts/concept.agent-governance.md) · concept · Active
-- **2026-12-03** · [Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门](field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 

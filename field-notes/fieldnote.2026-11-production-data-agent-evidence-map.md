@@ -4,7 +4,7 @@ title: "Field Note — Production Data Agent 证据地图：Ingestion→Governan
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 source_urls:
   - "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks"
   - "https://www.databricks.com/customers/coty/genie"
@@ -24,6 +24,9 @@ source_urls:
   - "https://docs.snowflake.com/en/user-guide/data-engineering/dbt-projects-on-snowflake-slim-ci-defer-to-prod"
   - "https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/"
   - "https://www.sqlite.org/lang_transaction.html"
+  - "https://docs.getdbt.com/docs/build/unit-tests"
+  - "https://docs.getdbt.com/docs/build/incremental-models"
+  - "https://docs.getdbt.com/docs/build/incremental-strategy"
 related_ids:
   - "concept:agent-evaluation"
   - "concept:context-engineering"
@@ -278,3 +281,31 @@ All 9 fixture assertions passed (published generation, net, release log count; w
 **Practical value:** Learn now — multi-flow consistency and business acceptance; Try now — add independent manifests, quarantine retention, concurrent staging mutation and freshness to the local lab; Portfolio asset — Certified Data Product Release Gate with naive vs certified KPI comparison; Career relevance — data product, enterprise AI, BI/ETL governance and business decision assurance; Skip — buying a cloud platform just to demonstrate the acceptance principle.
 
 Portable ID preserved: fieldnote:2026-11-production-data-agent-evidence-map. Related Concept IDs: concept:agent-evaluation; concept:agent-governance; concept:agent-runtime. Related Field Note ID: fieldnote:2026-11-data-agent-semantic-refinement-loop. No new Notion relations or objects.
+
+## 2026-12-09 Historical revalidation — Incremental materialization vs end-state correctness
+
+**Problem:** 增量 SELECT 正确、delta unit test 通过，不等于 MERGE 后的已发布事实表正确。迟到修正、相同事件时间和目标端扫描谓词都可能导致漏计或重复。这是 11-27 结构/语义 CI、12-06 跨流发布验收之外的独立验证层。
+
+**Primary evidence (reviewed 2026-12-09):** [dbt unit tests](https://docs.getdbt.com/docs/build/unit-tests), [incremental models](https://docs.getdbt.com/docs/build/incremental-models), [incremental strategy](https://docs.getdbt.com/docs/build/incremental-strategy). 文档明确：增量模式的 unit test 验证待插入/合并的输出，而非实际最终表。文档示例中的 incremental_predicates 会在 MERGE 匹配条件中增加目标侧谓词；窗口外已有 key 可能变成不匹配项，进而插入或报错，具体取决于 adapter 和约束。这是对示例 SQL 的推导，而非 dbt 已知缺陷或所有 adapter 行为一致的断言。
+
+**Workflow:** 固定源变更游标与不可变目标基线 → 生成确定性 delta、稳定非空业务键及版本排序 → 校验 delta 和目标匹配覆盖 → 隔离 staging 中应用 → 用独立重建或业务 oracle 比较最终 key/revision/value 全集 → 重放并测试过期修改/删除 → owner 批准确定的候选、规则版本、watermark 和 backfill 范围 → 发布认证版本，Data Agent 仅读取该版本。事件时间与源变化序列/采集时间分离；成功应用或取得持久恢复凭证后才提交游标。真实 CDC 需明确 tombstone 与并列版本排序。
+
+### Recorded synthetic counterexample — Python standard library / SQLite 3.46.1
+
+Canonical 研究记录中的基线元组 (id, event day, revision, net): (1,1,1,100),(2,10,1,200)。权威变更批次：(1,1,2,70),(3,10,1,50),(4,11,1,90)。正确终态为 4 个不同 key、净额 410。每组使用独立内存表，不设唯一约束以显露重复插入路径。模拟按 id 查找；受限策略额外要求 day>=4；未匹配则插入，匹配时仅更新更高版本。事件时间策略仅取 day>10；全键策略取完整变更。
+
+| Strategy | Delta rows | Final rows | Net | Exact end state |
+| --- | ---: | ---: | ---: | --- |
+| Event-time high-water mark | 1 | 3 | 390 | Fail |
+| All delta, bounded target lookup | 3 | 5 | 510 | Fail |
+| All delta, unrestricted key lookup | 3 | 4 | 410 | Pass |
+| Full-key lookup, same batch twice | 3 | 4 | 410 | Pass |
+| Bounded lookup, same batch twice | 3 | 6 | 580 | Fail |
+
+研究记录报告 7/7 fixture assertions 通过（上述五组及两项独立检查，包含正确识别预期失败）。受限查找收到完全正确的 delta，最终表却错误。另一个人为构造的反例将正确终态中的 id=4 改为 id=9，金额不变、净额仍为 410，但行集合不相等；这是独立的聚合相等反例，不是 MERGE 模拟输出。本次公开同步未重跑原实验。
+
+**Quality gate:** 分别验证选择、物化与业务输出；unique_key 配置不等于强制唯一约束。比较键、版本与数值，不仅比较总和；覆盖同时间戳、迟到修正、重复/并列变化、空键、删除、历史保留缺口及 replay。目标剪枝无法证明完整匹配覆盖时，扩大查找或对例外走限定 backfill。缺少可靠游标或源历史时拒绝发布。同一错误变换的全量重建不是独立业务 oracle。
+
+**Approval / cost:** Agent 只提出变更，不能自行批准生产刷新或删除。授权绑定 source offset、model version、candidate digest、分区、成本预算和目的地。记录扫描字节、受影响行数、计算费用、重试和对账成本；高风险或未经验证的变更需要完整比较。低风险优化可使用廉价分区/键检查和周期性全量对照。无付费 API 的本地实验不能证明云端节省。
+
+**Evidence boundary:** 单进程 SQLite 模拟匹配语义，非真实 warehouse MERGE；未测试 dbt adapter、真实约束、CDC、并发、生产部署与云端成本。全生命周期自治问题仍开放。可迁移原则适用于 ETL、CRM/BI、RAG index refresh、数据仓库迁移。原有 Portable ID 和相关对象不变。
