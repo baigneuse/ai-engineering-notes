@@ -74,8 +74,9 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 15 条
+### 2026-12 · 16 条
 
+- **2026-12-10** · [Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门](field-notes/fieldnote.2026-11-agent-control-plane-fleet-contract.md) · fieldnote · Active
 - **2026-12-09** · [Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界](field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md) · fieldnote · Active
 - **2026-12-09** · [Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门](field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md) · fieldnote · Active
 - **2026-12-08** · [Durable Agent Execution：Replay、幂等写入与崩溃恢复](field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md) · fieldnote
@@ -92,7 +93,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 54 条
+### 2026-11 · 53 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -102,7 +103,6 @@
 - **2026-11-29** · [AI FinOps](concepts/concept.ai-finops.md) · concept · Active
 - **2026-11-29** · [Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证](field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md) · fieldnote · Active
 - **2026-11-28** · [Will an Agent Control Plane become a standard enterprise layer?](debates/debate.agent-control-plane-standard.md) · debate · Open
-- **2026-11-28** · [Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门](field-notes/fieldnote.2026-11-agent-control-plane-fleet-contract.md) · fieldnote · Active
 - **2026-11-24** · [Agent Control Plane](concepts/concept.agent-control-plane.md) · concept · Active
 - **2026-11-24** · [Agent Observability & Trace](concepts/concept.agent-observability-trace.md) · concept · Active
 - **2026-11-23** · [Agent Evaluation：任务结果、过程合规与业务副作用](concepts/concept.agent-evaluation.md) · concept

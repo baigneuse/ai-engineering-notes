@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-10",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -1427,6 +1427,24 @@
       "url": "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251020_1401085_ext.html",
       "related_ids": [
         "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.openpolicyagent.org/docs/management-bundles",
+      "related_ids": [
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://www.openpolicyagent.org/docs/management-decision-logs",
+      "related_ids": [
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://www.openpolicyagent.org/docs/management-status",
+      "related_ids": [
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
       ]
     },
     {

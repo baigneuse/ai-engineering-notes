@@ -2352,7 +2352,7 @@
       "title": "Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-28",
+      "last_reviewed": "2026-12-10",
       "source_urls": [
         "https://github.com/agentctl-dev/source-code",
         "https://agentctl.dev/",
@@ -2365,7 +2365,10 @@
         "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
         "https://github.com/spiffe/spire/blob/main/doc/spire_agent.md",
         "https://pkg.go.dev/k8s.io/client-go@v0.37.3/tools/leaderelection",
-        "https://etcd.io/docs/v3.6/learning/api_guarantees/"
+        "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+        "https://www.openpolicyagent.org/docs/management-bundles",
+        "https://www.openpolicyagent.org/docs/management-status",
+        "https://www.openpolicyagent.org/docs/management-decision-logs"
       ],
       "related_ids": [
         "concept:agent-control-plane",
@@ -2374,7 +2377,7 @@
         "debate:agent-control-plane-standard",
         "fieldnote:2026-11-orange-agent-soc-gitops-policy"
       ],
-      "evidence_status": "source-based research with scoped experiments"
+      "evidence_status": "source-based research; scoped synthetic experiments recorded, not rerun during sync"
     },
     {
       "id": "fieldnote:2026-11-production-data-agent-evidence-map",
@@ -2652,5 +2655,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-09"
+  "last_synced_at": "2026-12-10"
 }

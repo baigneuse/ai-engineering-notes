@@ -4,7 +4,7 @@ title: "Field Note — Agent Control Plane：声明式 Agent Fleet、身份边�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-10
 source_urls:
   - "https://github.com/agentctl-dev/source-code"
   - "https://agentctl.dev/"
@@ -18,13 +18,16 @@ source_urls:
   - "https://github.com/spiffe/spire/blob/main/doc/spire_agent.md"
   - "https://pkg.go.dev/k8s.io/client-go@v0.37.3/tools/leaderelection"
   - "https://etcd.io/docs/v3.6/learning/api_guarantees/"
+  - "https://www.openpolicyagent.org/docs/management-bundles"
+  - "https://www.openpolicyagent.org/docs/management-status"
+  - "https://www.openpolicyagent.org/docs/management-decision-logs"
 related_ids:
   - "concept:agent-control-plane"
   - "concept:agent-governance"
   - "concept:agent-runtime"
   - "debate:agent-control-plane-standard"
   - "fieldnote:2026-11-orange-agent-soc-gitops-policy"
-evidence_status: "source-based research; tests have individually stated boundaries"
+evidence_status: "source-based research; scoped synthetic experiments recorded, not rerun during sync"
 ---
 
 # Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门
@@ -172,3 +175,30 @@ Portable ID 保持 `fieldnote:2026-11-agent-control-plane-fleet-contract`；Rela
 **验收与成本。** 每个资源的旧 epoch/未签发 epoch 写入为零；唯一 operation ID 且 payload hash 一致；接管后新 worker 可继续执行；已审批的具体 payload 不可在重试时更换；未知结果必须对账。扩展真实实验时记录接管时延、CAS 冲突率、队列积压、每次事务成本、超时重试、人工复核及不可逆副作用。失效模式：时钟漂移、进程暂停、租约提前释放、协调器恢复后 epoch 倒退、检查与写分离、只按 job 去重、外部 API 不支持条件写入。Kubernetes Lease/client-go 和 etcd revision 是具体实现；单调执行世代、资源端原子校验、幂等与对账是可迁移原则。
 
 **Practical value：** Learn now — 分布式协调与业务正确性；Try now — 扩展上述 6 fixture 为双连接/进程、网络延迟及恢复演练；Portfolio asset — Fleet failover conformance suite；Career relevance — 企业 Agent runtime、控制层、AI 平台供应商验收；Skip — 无多实例业务写入需求前不必部署完整 etcd/Kubernetes。关联保持原有 Portable IDs: `fieldnote:2026-11-agent-control-plane-fleet-contract`、`debate:agent-control-plane-standard`、`concept:agent-control-plane`。来源如上；本地结果仅适用该合成实验。
+
+## 2026-12-10 Policy freshness：签名有效不等于权限仍然有效
+
+**问题与证据（官方文档复核，2026-12-10）。** 多 Agent fleet 分批更新授权策略，旧节点可能继续依据已被替换、但签名仍然有效的规则执行写入。OPA 的 [Bundles](https://www.openpolicyagent.org/docs/management-bundles) 采用最终一致的分发方式；新 bundle 验签失败时，原策略仍可继续生效。仅配置顶层 keys 不会强制拒绝无签名 bundle，远端 bundle 需要相应 signing 配置。[Status](https://www.openpolicyagent.org/docs/management-status) 分别报告实际激活版本、请求、下载、激活时间与错误；active_revision 是不透明标识而非单调序号。[Decision Logs](https://www.openpolicyagent.org/docs/management-decision-logs) 可记录决策 ID 和用于评估的 bundle revision。以上是官方文档中的机制，不是实时撤权或端到端业务写入一致性的保证；不据此断言特定版本发布日期。
+
+**可迁移架构（研究设计，未部署）。** 发布方验证并签署不可变策略版本；可信控制层为每个 tenant/action 维护所需的单调 policy generation 与 digest 映射；worker 激活并报告实际版本；PDP 决策绑定 tenant、actor、action、payload digest、策略版本和有效期；资源侧在业务提交边界核对当前有效世代、审批及撤权状态，并产生独立 effect receipt。回滚旧内容也应分配新世代。签名验证内容来源与完整性，freshness 验证当前授权，资源端原子 precondition 防止决策和写入之间的竞态。三者不可替代。高风险新写入遇到权威状态缺失或过期证据时暂停；低风险读取的离线容忍应另行定义。仅靠状态推送、TTL 或网关检查不能保证即时撤权；不具备资源端原子条件时，应明确较弱的保证。
+
+**已执行的 Python 标准库合成实验（canonical 记录，2026-12-10；本次同步未重跑）。** 虚构策略世代 1 允许写、2 撤销写、3 重新允许写，每个 fixture 使用独立 effects 列表。对照组只查本地策略及审批是否存在；严格组核对 freshness、权威世代、local/required/approval 一致性和撤权状态，并在模拟提交前重查世代。
+
+| Fixture | 记录的结果 / effects |
+| --- | --- |
+| 当前策略与审批一致 | commit / 1 |
+| 已撤权后仍使用旧策略 | block / 0 |
+| 仅本地旧策略允许（对照） | commit / 1 |
+| 新策略明确拒绝 | deny / 0 |
+| 权威世代不可用 | block / 0 |
+| freshness evidence 过期 | block / 0 |
+| 新策略重新允许但审批属于旧世代 | block / 0 |
+| 决策后、提交前世代变化 | block / 0 |
+| 当前世代审批已撤销 | block / 0 |
+| 新策略与新审批一致 | commit / 1 |
+
+记录为 **10/10 预期断言通过**，其中对照故意产生一个违规 effect。核心复现逻辑：本地世代属于 {1,3} 且存在审批才允许继续；严格组额外要求 freshness 有效、required 存在、local = required = approval、未撤销；模拟世代变更后再次检查版本，满足才追加 effect。整数世代仅用于模拟，不是 OPA revision。该实验只验证顺序状态机反例，没有测试真实签名、OPA/Rego、网络分区、并发或强一致事务；提交时撤权状态原子检查、主体签名及资源端条件仍待验证。
+
+**验收与迁移。** 以独立业务副作用而非 allow 日志为验收对象，关联 decision ID、observed revision、审批版本与 effect receipt。后续测试乱序状态、验签失败、策略回滚、控制层不可达、跨租户错配、并发撤权和提交原子性；记录 freshness SLO、传播延迟、false deny、授权服务可用性、p95 延迟与每次成功授权操作成本。日志应屏蔽敏感 payload。OPA bundle signing、Status、Rego 和日志格式属于工具特有实现；版本化发布、时效证据、风险分级 fail-closed、资源端条件写入和独立回执才是可迁移原则。下一步可在本地 fleet mock 扩展 Policy Rollout & Revocation Conformance Lab，不必预先部署完整集群。行业 Control Plane 标准化仍待跨平台互操作及生产证据。
+
+Portable ID: `fieldnote:2026-11-agent-control-plane-fleet-contract`；Related Concept IDs: `concept:agent-control-plane; concept:agent-governance; concept:agent-runtime`；Related Debate ID: `debate:agent-control-plane-standard`。原始 Source URL 不变；新增三项官方文档来源如上。
