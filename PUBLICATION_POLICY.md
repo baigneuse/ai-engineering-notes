@@ -19,4 +19,14 @@
 - 不在公开 GitHub Actions 中保存私人 Notion 凭据，不允许未经审批的自动发布或数据写回私有主库。
 - 出现不确定的个人信息、外部权限、版权或材料来源时，暂停对应对象并报告，不能以“全量”作为无条件披露授权。
 
+## Argument-preserving publication standard (2026-12-12)
+
+For research and engineering notes with substantive reasoning, preserve the information that makes the work reusable, not merely its final conclusions. Concise concept summaries remain useful as navigation, but are not substitutes for deeper argument or evidence records.
+
+- Capture the original problem and constraints; initial hypotheses; evidence and inference steps; meaningful objections, alternatives and trade-offs; evidence-driven revisions and rejected paths; conclusions, uncertainty, transfer conditions and failure boundaries.
+- Distinguish source claims, verified facts, interpretations, user-originated insights where safe and authorized, model contributions where relevant, and experiments actually performed versus proposed. Do not fabricate missing reasoning or attribution. If source material is unavailable, mark the gap instead of recreating it from generic knowledge.
+- Preserve stable Portable IDs, public source URLs, review dates, evidence status and safe related IDs. Record revision/supersession history and public evidence anchors where available. Preserve branch and cross-topic relationships without exposing private conversation identifiers, URLs, quotations, personal details or nonpublic artifacts.
+- For already approved objects, prioritize substantive improvements to shallow summaries when the canonical source and publication review support them. Do not copy private reasoning or source anchors indiscriminately; omit or safely abstract private context. All previous approval, copyright and privacy gates remain in effect; new objects still require explicit approval.
+- Acceptance: a reader or another agent should be able to explain why the conclusion follows, what evidence or objections changed it, where it fails, and how to continue testing it. A generic summary alone is not a completed deep research note. Report incomplete or unavailable source material accurately; never imply full historical backfill or cross-model validation has occurred without evidence.
+
 **Canonical:** Private knowledge base remains the source of truth. This repository is a portable, curated public mirror, not a full private backup or a two-way sync.
