@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-12",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -270,6 +270,12 @@
       "url": "https://docs.databricks.com/gcp/en/genie-one/external-sources",
       "related_ids": [
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga"
+      ]
+    },
+    {
+      "url": "https://docs.databricks.com/gcp/en/ldp/developer/ldp-python-ref-apply-changes",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
       ]
     },
     {
@@ -930,6 +936,12 @@
       "url": "https://ifm.ai/k2/",
       "related_ids": [
         "event:2026-11-16-k2-horizon-technical-paper"
+      ]
+    },
+    {
+      "url": "https://kafka.apache.org/43/configuration/topic-configs/",
+      "related_ids": [
+        "fieldnote:2026-11-production-data-agent-evidence-map"
       ]
     },
     {

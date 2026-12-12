@@ -4,7 +4,7 @@ title: "Field Note — Production Data Agent 证据地图：Ingestion→Governan
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-12
 source_urls:
   - "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks"
   - "https://www.databricks.com/customers/coty/genie"
@@ -27,6 +27,8 @@ source_urls:
   - "https://docs.getdbt.com/docs/build/unit-tests"
   - "https://docs.getdbt.com/docs/build/incremental-models"
   - "https://docs.getdbt.com/docs/build/incremental-strategy"
+  - "https://docs.databricks.com/gcp/en/ldp/developer/ldp-python-ref-apply-changes"
+  - "https://kafka.apache.org/43/configuration/topic-configs/"
 related_ids:
   - "concept:agent-evaluation"
   - "concept:context-engineering"
@@ -34,7 +36,7 @@ related_ids:
   - "fieldnote:2026-11-data-agent-semantic-refinement-loop"
   - "event:2026-11-20-databricks-genie-agent-mcp-tools-ga"
   - "concept:agent-runtime"
-evidence_status: "documented research and explicitly scoped experiments"
+evidence_status: "source-reviewed; scoped synthetic experiments; production validation outstanding"
 ---
 
 # Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界
@@ -309,3 +311,46 @@ Canonical 研究记录中的基线元组 (id, event day, revision, net): (1,1,1,
 **Approval / cost:** Agent 只提出变更，不能自行批准生产刷新或删除。授权绑定 source offset、model version、candidate digest、分区、成本预算和目的地。记录扫描字节、受影响行数、计算费用、重试和对账成本；高风险或未经验证的变更需要完整比较。低风险优化可使用廉价分区/键检查和周期性全量对照。无付费 API 的本地实验不能证明云端节省。
 
 **Evidence boundary:** 单进程 SQLite 模拟匹配语义，非真实 warehouse MERGE；未测试 dbt adapter、真实约束、CDC、并发、生产部署与云端成本。全生命周期自治问题仍开放。可迁移原则适用于 ETL、CRM/BI、RAG index refresh、数据仓库迁移。原有 Portable ID 和相关对象不变。
+
+## 2026-12-12 · 论证分支：CDC 删除版本与历史回放边界
+
+### 问题与判断演化
+
+11-14 的企业案例只能说明 Data Agent 部分链路已经应用，并不足以证明自主覆盖全生命周期。11-27 的结构兼容反例、12-06 的跨流发布实验和 12-09 的增量物化实验逐步把验收目标从运行成功收敛为独立可核对的最终状态。12-09 的完整业务键匹配与 revision gate 有一个隐含前提：最后已知版本仍可查询。删除如果同时抹去键和版本，就会使旧事件被误当作新增；即使输入事件本身合法，最终状态仍然错误。
+
+修正路径：物理删除 → 迟到更新复活；保存最小删除状态 (key, revision, deleted) → 拒绝旧版本；过早 GC 删除标记 → 同一反例再次成立。因此不能只要求 tombstone，还要定义可信的历史重放边界：在边界内保存版本证据，超出边界隔离复核或通过权威快照重建；新版本的合法重建也不能被永久删除标记阻断。
+
+### 公共来源与推导（2026-12-12 复核）
+
+- [Databricks create_auto_cdc_flow](https://docs.databricks.com/gcp/en/ldp/developer/ldp-python-ref-apply-changes)（2026-12-03 更新）：sequence_by 指定逻辑排序，可组合字段消歧；删除记录暂存于底层表，消费视图隐藏删除标记。默认保留两天，阈值应覆盖预计处理延迟。
+- [Apache Kafka 4.3 Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) 中 delete.retention.ms：对 compacted topic 的删除标记设置默认一天的保留时间，也约束从 offset 0 开始获取有效快照的扫描时限。
+
+这两种机制分别属于数据物化层和日志压缩层；产品文档不证明任意时间的回放都安全，也不等同于下述实验的独立产品验证。以上可信边界是基于文档与反例的工程推论，而非厂商缺陷报告。
+
+### 已执行的合成反例：9/9 预期断言
+
+研究记录报告 12-12 重新执行了独立等价实验，非恢复 12-11 初次实验的原始代码。后者曾报告同类反例，但精确原始实验材料未取得；此次采用 12-12 记录作为实验依据。公开同步本身未重跑。
+
+Python 标准库内存字典，单键，事件 A=(rev1,100)、B=(rev2,70)、C=(rev3,None，删除)、D=(rev4,90)。状态为 key→(revision,value)。apply 先将不高于可信历史下界的事件送复核；较旧版本标为 stale；同版本同 payload 为 duplicate、同版本不同 payload 为 conflict 并保留原状态；更高版本覆盖。对照组直接移除键；GC 场景再清除删除标记，可选择预置可信下界。
+
+| Fixture | 实验记录结果 |
+| --- | --- |
+| A,C,B；物理删除 | B，净额70，错误复活 |
+| A,C,B；保留版本 | C，净额0 |
+| A,B,C 六种排列 | 均 C |
+| A,B,C 重放两次 | C |
+| A,C,B,D | D，合法重建90 |
+| B 后同 rev2 金额71 | conflict，保留 B |
+| A,C 后 GC，无下界，再接 B | B，错误复活 |
+| A,C 后 GC，预置 floor=3，再接 B | review，无记录 |
+| 同一有下界状态接 D | D，合法新事件 |
+
+9/9 指正确识别预期结果（含故意失败的对照），不表示所有策略成功。
+
+### 取舍、验收与迁移边界
+
+source key + logical revision + operation → 顺序/冲突门 → versioned tombstone → GC/replay 可信边界 → 独立终态 oracle → certified publication。核对完整 key/version/value 及删除事实，不能只核对净额。验证乱序、重复、冲突、合法重建、GC 后回放、cursor 与事务恢复。成本取决于到达延迟、恢复 SLA、存储/扫描以及受控 backfill；仅保留合法且必要的删除元数据，不要求无限保存敏感正文。历史回放、批量删除和快照重建需要 owner 授权，绑定源版本与范围。
+
+可信下界不能从不完整日志猜测；实验的 floor=3 仅为预设条件。下一步：以权威快照与 offset 契约建立分区范围下界，验证多键/分区、并发事务、游标恢复与真实 GC，运行实际 Kafka/Lakeflow 集成测试。未进行上述生产验证，无外部 API 或付费调用；全生命周期自主 Data Agent 的问题仍开放。逻辑版本、历史下界、冲突隔离和终态 oracle 可迁移，具体产品参数不可直接类推。
+
+**证据与归属：** 反例及实验为 AI 辅助工程研究；公开文档为独立来源但不是本实验的独立复现。保留原判断及其修正；早期实验的原始材料缺口不以推测填补。私人研究背景及锚点不公开；未验证跨模型实际复用。

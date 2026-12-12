@@ -2386,7 +2386,7 @@
       "title": "Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2026-12-12",
       "source_urls": [
         "https://www.databricks.com/blog/how-zalando-built-unified-data-foundation-ai-and-analytics-databricks",
         "https://www.databricks.com/customers/coty/genie",
@@ -2408,7 +2408,9 @@
         "https://www.sqlite.org/lang_transaction.html",
         "https://docs.getdbt.com/docs/build/unit-tests",
         "https://docs.getdbt.com/docs/build/incremental-models",
-        "https://docs.getdbt.com/docs/build/incremental-strategy"
+        "https://docs.getdbt.com/docs/build/incremental-strategy",
+        "https://docs.databricks.com/gcp/en/ldp/developer/ldp-python-ref-apply-changes",
+        "https://kafka.apache.org/43/configuration/topic-configs/"
       ],
       "related_ids": [
         "concept:agent-evaluation",
@@ -2418,7 +2420,7 @@
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
         "concept:agent-runtime"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "source-reviewed; scoped synthetic experiments; production validation outstanding"
     },
     {
       "id": "fieldnote:2026-11-agent-side-effect-aware-eval",
@@ -2559,7 +2561,7 @@
       "title": "Field Note — AgentTeams：异构 Agent 协作、人工接管与权限分界",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-11",
+      "last_reviewed": "2026-12-12",
       "source_urls": [
         "https://github.com/agentscope-ai/AgentTeams",
         "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6",
@@ -2571,9 +2573,11 @@
         "concept:agent-runtime",
         "concept:agent-governance",
         "concept:agent-observability-trace",
-        "debate:agent-control-plane-standard"
+        "debate:agent-control-plane-standard",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "source-reviewed; partial argument reconstruction; proposed experiment not run"
     },
     {
       "id": "fieldnote:2026-11-alibaba-agentloop-eval-loop",
@@ -2655,5 +2659,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-10"
+  "last_synced_at": "2026-12-12"
 }

@@ -4,7 +4,7 @@ title: "Field Note — AgentTeams：异构 Agent 协作、人工接管与权限�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-12
 source_urls:
   - "https://github.com/agentscope-ai/AgentTeams"
   - "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6"
@@ -16,7 +16,9 @@ related_ids:
   - "concept:agent-governance"
   - "concept:agent-observability-trace"
   - "debate:agent-control-plane-standard"
-evidence_status: "documented research and explicitly scoped experiments"
+  - "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+  - "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+evidence_status: "source-reviewed; partial argument reconstruction; proposed experiment not run"
 ---
 
 # Field Note — AgentTeams：异构 Agent 协作、人工接管与权限分界
@@ -88,4 +90,43 @@ External systems  →  artifacts / traces / failure events
 - **Portable ID：**`fieldnote:2026-11-agentteams-multi-runtime-collaboration`
 - **Related Concept IDs：**`concept:agent-control-plane`; `concept:agent-runtime`; `concept:agent-governance`; `concept:agent-observability-trace`
 - **Related Debate IDs：**`debate:agent-control-plane-standard`
-- **Last reviewed：**2026-11-11
+- **Initial review：**2026-11-11
+
+## 2026-12-12 · 认知分支：先识别编排机制，再决定是否引入编排平台
+
+### 问题、前提与转折
+
+11-11 初版从异构 runtime 的组织机制出发：既有工具如何协作，是否必须统一框架或自建平台？随后出现一个改变问题前提的洞察：由人分派各 AI 的任务，并以版本化成果物进行交接，本身就构成一种人工多 Agent 编排，而非尚未开始编排。由此应先问哪些协调职责已由人和共享工具承担、哪些责任缺失，再问需不需要机器调度器。
+
+概念区分：Human-orchestrated Multi-Agent Collaboration 由人决定顺序、交接和验收；共享 Git 产物提供工程状态与版本，共享知识层保存决策与证据。与 Blackboard Architecture 有相似处（参与者通过共享成果物协作），但这只是结构类比，不证明既有流程具有形式化黑板系统的控制机制。
+
+这一问题重构来自研究参与者的原创洞察，AI 辅助完成命名与结构化映射；不是 AgentTeams 项目提出的原始结论。历史讨论中已知的重要约束是 API 费用及自建成本。后续关于框架和开发方式的完整答复及反论未取得；本条仅部分恢复论证，不能宣称这些分支已经结案。私人对话原文和锚点不公开。
+
+### 公共证据：机器编排究竟替代什么？
+
+[AgentTeams v1.2.6 发布说明](https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6)（2026-11-08）描述了暂停/恢复任务派发、循环预算、结构化人工处理、条件版本更新、通知送达结果及服务端模型授权。它们分别对应人工协调中的调度、中止、预算、交接竞态、接收确认与权限检查。[Worker Guide](https://github.com/agentscope-ai/AgentTeams/blob/main/docs/usage/worker-guide.md) 描述独立 Worker 通过 Manager/Matrix 通信、共享存储、AI Gateway 和 MCP 接入。后者是可变的 main 文档，不能把今天的 runtime 支持追溯成 v1.2.6 当时的能力。
+
+以上是项目自身公开说明，12-12 已复核；未独立运行或审计，不构成自动编排效率、可靠性或安全性的实测证明。
+
+### 新分析：替代路径与失败条件
+
+- Git commit 可以固定交付物，但不自动成为统一任务状态；共享知识层也不能自动充当执行状态机。
+- 两个 Agent 同时依据旧 commit 修改、通知完成而产物缺失、只看最终 diff 而漏审测试或权限，都可能使协作失败。
+- 人工调度适合低频、角色明确的流程，减少额外基础设施和权限复杂度；反面是注意力、延迟、交接错误与人为协调成本。自动 Manager 只有在可量化的协调负担足以抵消运行时、观测和维护成本时才有明确收益。这个成本阈值是待验证的判断，不是已测定的规律。
+- 自动化同样需要版本检查、人工接管、权限边界及真实产物验收；订阅内交互不代表外部 API 免费，也不保证异构 runtime 互通。
+
+### 下一步：同一组任务的可审计对照（设计，未执行）
+
+用无外部副作用的 mock 项目：人工分派 task_id、base commit、验收条件 → Agent A 独立分支交付 commit、测试结果与已知限制 → 人或 Agent B 按准确版本审查 → 人批准合并 → 知识层仅保存可复用决策与证据。随后加入条件版本更新、幂等交接、失败队列及预算，最终在相同任务集上比较人工串联与自动 Manager。
+
+| 验收场景 | 应观察的证据 |
+| --- | --- |
+| 错误 base commit、并发修改 | 拒绝陈旧状态或显式解决冲突 |
+| 重复交接 | 同一 task_id 不重复提交 |
+| 已通知但缺少 artifact | 不标记验收完成 |
+| 测试失败或未批准写入 | 阻止合并，保留原因 |
+| 成本与质量比较 | 经验收成功数、人工交接分钟、实际模型费用、运维时间 |
+
+最小权限及共享区限制独立于调度方式。未经授权的外部写入不得执行。工具专属：Matrix、TeamHarness 和 runtime adapters；可迁移：任务标识、版本基线、交接证据、审批、成本和验收门。相关延伸：`fieldnote:2026-11-durable-agent-execution-idempotency-replay`（恢复与副作用证据）及 `fieldnote:2026-11-private-to-public-kb-publishing-gates`（发布验收）。
+
+**当前证据边界：** 初版及论证转折保留；新分析与历史已知片段分开，完整历史反论仍缺。实验未执行，未完成跨模型实际复用测试。此处不主张人工或自动编排普遍优越。
