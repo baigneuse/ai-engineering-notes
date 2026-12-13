@@ -2608,7 +2608,7 @@
       "title": "Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-10",
+      "last_reviewed": "2026-12-13",
       "source_urls": [
         "https://github.com/alibaba/loongsuite-pilot",
         "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/overview.md",
@@ -2619,9 +2619,10 @@
       "related_ids": [
         "concept:agent-observability-trace",
         "concept:agent-evaluation",
-        "concept:ai-finops"
+        "concept:ai-finops",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
       ],
-      "evidence_status": "research synthesis and scoped experiments"
+      "evidence_status": "official-document-contract; local synthetic fault injection recorded (5/5); Pilot integration not tested"
     },
     {
       "id": "fieldnote:2026-11-eian-video-workflow",
@@ -2659,5 +2660,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-12"
+  "last_synced_at": "2026-12-13"
 }
