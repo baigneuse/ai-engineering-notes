@@ -74,8 +74,9 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 18 条
+### 2026-12 · 19 条
 
+- **2026-12-14** · [Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate](field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md) · fieldnote · Active
 - **2026-12-13** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
 - **2026-12-12** · [Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界](field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md) · fieldnote · Active
 - **2026-12-12** · [Field Note — AgentTeams：异构 Agent 协作、人工接管与权限分界](field-notes/fieldnote.2026-11-agentteams-multi-runtime-collaboration.md) · fieldnote · Active
@@ -95,7 +96,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 51 条
+### 2026-11 · 50 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -137,7 +138,6 @@
 - **2026-11-12** · [Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍](field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md) · fieldnote · Active
 - **2026-11-12** · [Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门](field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md) · fieldnote · Active
 - **2026-11-11** · [Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门](field-notes/fieldnote.2026-11-alibaba-agent-security-center.md) · fieldnote · Active
-- **2026-11-10** · [Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate](field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md) · fieldnote · Active
 - **2026-11-09** · [Formal Verification / Lean](concepts/concept.formal-verification-lean.md) · concept · Active
 - **2026-11-09** · [Sandbox](concepts/concept.sandbox.md) · concept · Active
 - **2026-11-09** · [Agent Memory](concepts/concept.agent-memory.md) · concept · Active
