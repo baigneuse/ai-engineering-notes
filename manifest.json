@@ -54,7 +54,7 @@
       "path": "field-notes/fieldnote.2026-11-data-agent-semantic-refinement-loop.md",
       "type": "fieldnote",
       "title": "Data Agent：从线上 Trace 到业务语义层的闭环修正",
-      "last_reviewed": "2026-11-13",
+      "last_reviewed": "2026-12-15",
       "source_urls": [
         "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
         "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations",
@@ -65,7 +65,7 @@
         "concept:agent-observability-trace",
         "concept:rag"
       ],
-      "evidence_status": "source-reviewed;experiment-not-rerun"
+      "evidence_status": "official sources reviewed; recorded SQLite synthetic assertions 3/3; not rerun during publication; product integration untested"
     },
     {
       "id": "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
@@ -2451,21 +2451,26 @@
       "title": "Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-29",
+      "last_reviewed": "2026-12-16",
       "source_urls": [
         "https://docs.litellm.ai/docs/proxy/docker_quick_start",
         "https://docs.litellm.ai/docs/proxy/cost_tracking",
         "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution",
         "https://docs.litellm.ai/docs/proxy/users",
         "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
-        "https://www.sqlite.org/lang_transaction.html"
+        "https://www.sqlite.org/lang_transaction.html",
+        "https://docs.litellm.ai/docs/proxy/budget_reservation",
+        "https://docs.litellm.ai/docs/proxy/fail_closed_budgets",
+        "https://docs.litellm.ai/docs/proxy/shared_budgets"
       ],
       "related_ids": [
         "concept:ai-finops",
         "concept:agent-observability-trace",
-        "concept:agent-evaluation"
+        "concept:agent-evaluation",
+        "fieldnote:2026-11-agentteams-multi-runtime-collaboration",
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "official sources reviewed; recorded synthetic tests 4/4 (2026-11-29) and 6/6 (2026-12-16); not rerun; product integration untested"
     },
     {
       "id": "fieldnote:2026-11-kimi-k3-moe-infra-engineering",
@@ -2663,5 +2668,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-14"
+  "last_synced_at": "2026-12-16"
 }

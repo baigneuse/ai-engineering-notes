@@ -4,9 +4,9 @@ title: "Data Agent：从线上 Trace 到业务语义层的闭环修正"
 type: fieldnote
 category: "Data Agent / Semantic Layer"
 status: "selected-public-mirror"
-last_reviewed: 2026-11-13
+last_reviewed: 2026-12-15
 published_mirror: 2026-12-07
-evidence_status: "Source-reviewed; proposed experiments not independently executed"
+evidence_status: "official sources reviewed; recorded SQLite synthetic assertions 3/3; not rerun during publication; product integration untested"
 source_urls:
   - "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs"
   - "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations"
@@ -18,6 +18,59 @@ related_ids:
 ---
 
 # Data Agent：从线上 Trace 到业务语义层的闭环修正
+
+## 为什么答对数字仍可能不懂业务？（2026-12-15 阅读版）
+
+客服主管问还有多少工单处于升级处理状态，但数据库只保存优先级和状态，没有名为升级的枚举值。模型即使会写 SQL，也不能从字段名独立确定部门的业务制度。另一个难以察觉的问题是分母：如果仅已解决工单拥有耗时，AVG 会忽略 NULL；一个准确的平均值配上错误的样本范围，仍然可能误导决策。
+
+[Snowflake 的工单 Cookbook](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs) 报告了这种差异：升级工单问题在初稿中未能正确回答，而 Billing 的平均耗时 19.25 小时虽正确，解释却把全部 42 张工单当成分母，实际只有 20 张已解决工单参与计算。这是厂商演示的结果，不是独立租户实测。它说明评测至少应分开检查业务定义、执行结果和自然语言解释。
+
+### 从修一句提示词到修业务接口
+
+为一个客户端加入“升级意味着高优先级且未关闭”的提示可能暂时有效，却不保证另一报表、应用或 Agent 使用同一口径。语义层（semantic layer）把维度、指标、计算规则与数据关系定义为共享接口。枚举与别名可以帮助找到字段；具有明确条件的业务概念需要可执行的定义；指标还需要固定粒度、分母、时间有效性与访问范围。
+
+例如两个部门都说“有效客户”，应先确认定义及适用范围，再决定统一指标或使用各自命名空间，而不是直接增加全局同义词。业务负责人确认含义，工程师负责可执行实现和数据权限。如果负责人尚未达成一致，请求澄清比猜测常见口径更可靠。
+
+运行轨迹（trace）把实际问题、查询、回答、执行路径与版本连接起来。对明显异常和随机正常回答分别抽样，让业务专家核验，再把正确规则落实到版本化语义视图。出现多对多连接导致重复计算时，需要修数据关系；数据缺失时应限制回答范围；授权错误需要真实权限控制，而不是语义描述。修订后重新测试并审批发布。这正是原有 Trace → Triage → SME → Semantic View → Regression Gate 路线的细化：不是所有答错都由同一层负责。
+
+### 为什么一个正确数字不足以构成 Ground Truth
+
+2026-12-15 研究记录中执行了一个 SQLite 合成实验。以下为独立于产品示例的虚构测试数据：
+
+| 工单 | 优先级 | 状态 | 解决小时 |
+| --- | --- | --- | ---: |
+| 1 | P1 | OPEN | NULL |
+| 2 | P2 | OPEN | NULL |
+| 3 | P1 | RESOLVED | 10 |
+| 4 | P3 | RESOLVED | 30 |
+| 5 | P3 | OPEN | NULL |
+
+设业务规则是 P1 或 P2 且 OPEN。错误查询只筛选 P1，选择工单 1、3；正确查询选择 1、2。两者 COUNT 都等于 2，聚合结果的相等掩盖了成员集合不同。将工单 2 改为 RESOLVED 后，错误查询仍是 2，正确查询变成 1。改变决定业务含义的条件，是识别错误逻辑的反事实测试。另一个基于初始数据的查询验证 AVG(hours)=20、COUNT(*)=5、COUNT(hours)=2。
+
+三项预期断言已记录通过，本次公开同步不重新执行。它们证明单快照的聚合评测存在盲点，而不是证明任何特定产品发生了错误。实际验收应保存独立业务定义、关键实体集合、数据版本与必要反例；实体明细只能在批准的访问范围内使用。
+
+### 评测样例的隔离及下一步
+
+[Snowflake Cortex Analyst evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations) 描述的评测临时移除当轮选中的 verified queries，但其他已验证问题仍可能提供指导。这避免直接命中相同样例，并不等于语义相近意图完全隔离。可比较按自然语言句子随机留出与按业务意图分组留出两种方法。
+
+[Databricks Genie 监控文档](https://docs.databricks.com/gcp/en/genie-agents/monitor) 的 2026-12-10 更新版说明反馈不会自动改变 Agent，benchmark 可借助 SQL 参考答案或评价说明对回答评分；评测结果明细只显示一周，生成 SQL 和参考 SQL 仍保留。不能把这种模型裁判机制等同于确定性 SQL 检查，也不能假设两个产品具有相同的样例隔离策略。
+
+实践可从普通 SQL 开始：构造同名不同口径的两个部门指标，维护定义责任、版本、分母与访问规则；分别测试同一数字不同成员、NULL、时间边界、重复连接及未见意图。变更前后记录评测结果、权限错误、成本与延迟。值得进一步研究的是如何沿指标依赖发现受影响的报表和 Agent 问答，并区分真实回归和经批准的定义改变。30–50 问法测试及真实平台集成仍未执行。
+
+### 论证档案与归属
+
+2026-11-13 原笔记已提出业务语义修正闭环、随机正常回答抽样及在线样例与评测分离；2026-12-15 新增上述连贯机制解释和独立反事实实验，归本轮研究分析，产品示例归相应官方来源。原历史讨论及完整反论未取得，不能重建其贡献归属。后续历史实验的原代码亦未取得，不计作本轮验证。以下保留原公开研究档案，旧日期不代表当前功能版本。两道静态质量门与真实读者、跨模型验收不同；后者尚未执行。
+
+### 便携索引
+
+- Portable ID: `fieldnote:2026-11-data-agent-semantic-refinement-loop`
+- Last reviewed: 2026-12-15
+- Related IDs: `concept:agent-evaluation`; `concept:agent-observability-trace`; `concept:rag`
+- Public sources: <https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs> · <https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations> · <https://docs.databricks.com/gcp/en/genie-agents/monitor>
+
+---
+
+## 历史公开档案（保留原复核时间）
 
 > 公开精选研究笔记。保留可迁移方法与证据边界；不包含私人知识库链接。该公开版是研究摘要/整理，不代表对原始文档涉及的产品或实验进行了独立复现。
 
@@ -83,7 +136,6 @@ Databricks [Genie 监控与评测文档](https://docs.databricks.com/gcp/en/geni
 - **Learn now：** 业务定义、mixed grain / fan trap、verified query 与 holdout 隔离；它们比换模型更能决定 Data Agent 的真实可靠性。
 - **Try now：** 用一套自建的 `Customer/Order/Campaign` mock 数据建立 30 条真实问法、10 条 holdout、2 种部门术语；先用普通 SQL + 人工审核跑通，无须采购 Snowflake 或 Genie。
 - **Portfolio asset：** `Business Semantic Layer & Data Agent Regression Lab`：口径版本、问题-预期 SQL 对照、错误分类、修正前后 Eval Dashboard。清楚标记为个人验证，不称客户交付。
-- **Career relevance：** Data Product / AI活用企画 / 数据资产治理与 Enterprise AI Solution；把“正确的判断前提是谁负责定义和维持”转化为可展示的工程证据。
 - **Skip：** 尚无访问权限、业务 owner 或测试数据时，暂不搭建完整商业 Agent control plane。
 
 ## 原始来源、时间与关系

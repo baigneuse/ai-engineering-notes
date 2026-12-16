@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-12",
+  "generated_at": "2026-12-16",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -364,6 +364,12 @@
       ]
     },
     {
+      "url": "https://docs.litellm.ai/docs/proxy/budget_reservation",
+      "related_ids": [
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
       "url": "https://docs.litellm.ai/docs/proxy/cost_tracking",
       "related_ids": [
         "fieldnote:2026-11-ai-finops-budget-enforcement"
@@ -377,9 +383,21 @@
       ]
     },
     {
+      "url": "https://docs.litellm.ai/docs/proxy/fail_closed_budgets",
+      "related_ids": [
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
       "url": "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10",
       "related_ids": [
         "concept:ai-finops",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/shared_budgets",
+      "related_ids": [
         "fieldnote:2026-11-ai-finops-budget-enforcement"
       ]
     },

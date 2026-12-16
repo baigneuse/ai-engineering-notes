@@ -74,7 +74,10 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 19 条
+### 2026-12 · 21 条
+
+- **2026-12-16** · [Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证](field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md) · fieldnote · Active
+- **2026-12-15** · [Data Agent：从线上 Trace 到业务语义层的闭环修正](field-notes/fieldnote.2026-11-data-agent-semantic-refinement-loop.md) · fieldnote
 
 - **2026-12-14** · [Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate](field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md) · fieldnote · Active
 - **2026-12-13** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
@@ -96,7 +99,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 50 条
+### 2026-11 · 48 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -104,7 +107,6 @@
 - **2026-11-30** · [Field Note — CLI-Anything：将 GUI 软件转换为 Agent-native CLI](field-notes/fieldnote.2026-11-cli-anything-agent-native-cli.md) · fieldnote · Active
 - **2026-11-30** · [Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排与舰队运维的实际验收门](field-notes/fieldnote.2026-11-agibot-genie-studio-ops-flywheel.md) · fieldnote · Active
 - **2026-11-29** · [AI FinOps](concepts/concept.ai-finops.md) · concept · Active
-- **2026-11-29** · [Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证](field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md) · fieldnote · Active
 - **2026-11-28** · [Will an Agent Control Plane become a standard enterprise layer?](debates/debate.agent-control-plane-standard.md) · debate · Open
 - **2026-11-24** · [Agent Control Plane](concepts/concept.agent-control-plane.md) · concept · Active
 - **2026-11-24** · [Agent Observability & Trace](concepts/concept.agent-observability-trace.md) · concept · Active
@@ -133,7 +135,6 @@
 - **2026-11-16** · [Field Note — FlashStates: checkpoint placement and repeatable inference benchmark](field-notes/fieldnote.2026-11-flashstates-checkpoint-benchmark.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — Simon Willison Beep Locator: sensing agent with real-world validation](field-notes/fieldnote.2026-11-simon-beep-locator-agent-loop.md) · fieldnote · Active
 - **2026-11-15** · [Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计](field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md) · fieldnote · Active
-- **2026-11-13** · [Data Agent：从线上 Trace 到业务语义层的闭环修正](field-notes/fieldnote.2026-11-data-agent-semantic-refinement-loop.md) · fieldnote
 - **2026-11-12** · [Agentic RL](concepts/concept.agentic-rl.md) · concept · Active
 - **2026-11-12** · [Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍](field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md) · fieldnote · Active
 - **2026-11-12** · [Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门](field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md) · fieldnote · Active

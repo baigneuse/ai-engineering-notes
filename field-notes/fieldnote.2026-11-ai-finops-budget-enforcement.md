@@ -4,7 +4,7 @@ title: "Field Note — AI FinOps：Token 计价、真实账单对账与 Budget H
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-16
 source_urls:
   - "https://docs.litellm.ai/docs/proxy/docker_quick_start"
   - "https://docs.litellm.ai/docs/proxy/cost_tracking"
@@ -12,14 +12,77 @@ source_urls:
   - "https://docs.litellm.ai/docs/proxy/users"
   - "https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10"
   - "https://www.sqlite.org/lang_transaction.html"
+  - "https://docs.litellm.ai/docs/proxy/budget_reservation"
+  - "https://docs.litellm.ai/docs/proxy/fail_closed_budgets"
+  - "https://docs.litellm.ai/docs/proxy/shared_budgets"
 related_ids:
   - "concept:ai-finops"
   - "concept:agent-observability-trace"
   - "concept:agent-evaluation"
-evidence_status: "documented research and explicitly scoped experiments"
+  - "fieldnote:2026-11-agentteams-multi-runtime-collaboration"
+  - "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+evidence_status: "official sources reviewed; recorded synthetic tests 4/4 (2026-11-29) and 6/6 (2026-12-16); not rerun; product integration untested"
 ---
 
 # Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证
+
+## 给多个 Agent 一笔预算，为什么设了上限仍可能超支？（2026-12-16 阅读版）
+
+把研究、实现、审查分配给不同 Agent 时，系统控制的不是单次推理价格，而是整个任务可承诺的支出。重试、并行工作和工具调用都会产生费用；单次低价模型若导致更多失败，也不必然降低成果成本。需要分开三项职能：使用量与费用归因、请求发出前的准入、供应商真实账单的对账。
+
+### 在途费用为何必须先占用
+
+设项目预算为 100 个合成费用单位（非真实货币）。两个并发任务均预计最多花费 70。如果都只检查已经结算的费用，两者都可能观察到余额 100 并获准，最终支出 140。账本事后算得再准确，也已经无法阻止支出。
+
+Reservation 是事前占用。第一笔预留 70 后，可用额度剩 30；第二笔 70 不应通过。第一笔结算实际 50 时释放未使用的 20。余额检查与占用应当原子化，否则并发 worker 仍会各自通过。账本需要任务 ID、独立 attempt ID、预算范围、价格版本、占用金额、结算回执和状态。网络超时不证明外部请求未收费；结果未知要保留负担，先查询或对账。这与 Durable Agent Execution 的未知副作用问题同构。
+
+### 反论一：预留不等于严格上限
+
+[LiteLLM Budget reservation](https://docs.litellm.ai/docs/proxy/budget_reservation) 当前契约明确说明默认预留只能降低并发超支：余额小于估价但大于零时，可能缩减占用后放行；不可预估请求可能不占用额度。[Fail-closed budget enforcement](https://docs.litellm.ai/docs/proxy/fail_closed_budgets) 说明自 v1.101.0 起严格模式会拒绝预计费用不能完全容纳的请求，默认不开启。产品覆盖范围随预算类型而异，且多个 worker 的共享占用依赖基础设施。
+
+例如已花 95、估价 10，缩减占用模式可能只占用 5，实际花 10 后达到 105；严格模式拒绝，仍为 95。但如果实际只需 4，严格模式也可能拒绝一个本来可完成的任务。因此应通过限制输出规模、拆分任务或选择经批准的低成本路由来降低真实上界，而不是简单扩大估价。若费用实际高于可信估价，例如已花 90、预留 10、实际 12，严格准入也无法避免总额达到 102。应冻结新增支出并对账，不能假装已经发生的费用可被回滚。
+
+此前对预留的描述容易让读者理解为默认严格拒绝；本次依当前更细的官方契约修正该判断。精确的历史文档变更时间未确定。严格硬上限需要可信价格上界、覆盖全部付费路径、一致的占用与可核验的结算，不能仅依赖一个配置项。
+
+### 反论二：共享配置不等于共享资金池
+
+[LiteLLM Shared budgets](https://docs.litellm.ai/docs/proxy/shared_budgets) 说明共享预算配置行可复用限制，但各对象分别累计支出；合并支出需要适当配置共同预算域（例如 team）。两个分别有 100 限额的 Agent 各花 70 均合法，总额 140；一个共同 100 预算域才会限制第二笔。独立上限仍能限制单一 Agent 独占额度，但不能替代项目总额。层级约束应同时满足，且调额需要责任人授权。
+
+类似机制可以应用于按时长收费的云渲染：单片段有上限不代表全项目受控，需要对在途任务共同占用。若计费时长上界无法确定，则应拆成有界单元或取得独立批准。这里是迁移思想实验，并未运行云渲染。
+
+### 预算之外：如何解释任务成本
+
+[Snowflake 成本归因 Cookbook](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution) 提供将不同 AI 服务的使用量映射至计费服务并同总账核对的参考架构，Agent 引发的 SQL warehouse 费用应独立归因。周期预算动作与特定产品的 quota 不是同一保障。实际效率应以含失败、重试及工具支出的全流程费用为分子，以通过质量门且获准的成果数量为分母；还应单独记录人工复核成本。
+
+可先以模拟账单和普通数据库实现 task ledger，记录使用量、版本化价格、估计、结算及未对账差额，未知金额不能默认归零。下一步应在相同任务合同与质量门下比较人工协调和自动编排：验收结果、交接时间、失败支出、占用时长、拒绝率及复核成本，而非只比较 token。此对照尚未执行。
+
+### 论证与实验档案
+
+2026-11-13 的原研究区分了成本估算、真实账单与阻断；11-29 记录了 SQLite 双线程原子预留及 unknown hold 实验。12-16 研究在上述基础上提出默认缩减占用、共享配置不池化及费用上界误差三个反例。人工组织 Agent 并以成果物交接的思路在已公开 AgentTeams 条目中已有讨论；本篇具体技术推演为新增研究分析，原 FinOps 历史对话及完整反论未取得，不将新推演归为历史原创观点。
+
+| 2026-12-16 Python 合成 fixture | 记录结果 |
+| --- | --- |
+| 已花 95，估 10，缩减占用至 5，实花 10 | 105，超支 |
+| 同条件严格准入 | 拒绝，95 |
+| 严格估 10，反事实实际 4 | 拒绝，体现机会成本 |
+| 独立两个 100 上限，各花 70 | 140 |
+| 共用 100 上限，先后各申请 70 | 第二笔拒绝，结算 70 |
+| 已花 90，严格占用 10，实花 12 | 102，随后拒绝新请求 |
+
+复现方法：每个 fixture 初始化 Ledger(cap, spent, holds)，reserve 计算 cap - spent - sum(holds)；严格模式在额度不足时拒绝，缩减模式记录 min(estimate, room)；settle 删除对应 hold 并加入实际费用。独立预算使用两个 ledger，共同预算使用同一个。原记录为 6/6 预期断言通过，第三项是反事实假设；本次同步未重跑。它是单进程顺序模拟，不是实际 LiteLLM、Redis 或供应商账单测试。旧 11-29 的四项双线程断言独立保留。下一层验收须覆盖重复结算、跨预算域原子性、预算周期、网络未知结果以及不可估价路由。
+
+以下保留历史公开档案，历史文档描述按其复核日期理解。本文通过静态阅读与论证核对；真实读者验收及跨模型复用未执行。
+
+### 便携索引
+
+- Portable ID: `fieldnote:2026-11-ai-finops-budget-enforcement`
+- Last reviewed: 2026-12-16
+- Related IDs: `concept:ai-finops`; `concept:agent-observability-trace`; `concept:agent-evaluation`; `fieldnote:2026-11-agentteams-multi-runtime-collaboration`; `fieldnote:2026-11-durable-agent-execution-idempotency-replay`
+- Public sources: <https://docs.litellm.ai/docs/proxy/docker_quick_start> · <https://docs.litellm.ai/docs/proxy/cost_tracking> · <https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/ai-usage-cost-attribution> · <https://docs.litellm.ai/docs/proxy/users> · <https://docs.litellm.ai/docs/proxy/security_owasp_llm_top10> · <https://www.sqlite.org/lang_transaction.html> · <https://docs.litellm.ai/docs/proxy/budget_reservation> · <https://docs.litellm.ai/docs/proxy/fail_closed_budgets> · <https://docs.litellm.ai/docs/proxy/shared_budgets>
+
+---
+
+## 历史公开档案（保留原复核时间）
 
 > 精选公开工程研究。原始来源、可迁移架构、测试设计和实际执行结果分别保留证据边界。
 
@@ -81,7 +144,6 @@ request(task_id, tenant, agent, workflow, model, provider, user)
 - **Learn now：** 缓存 token 计费分母、预算观察 vs 真正阻断、AI/warehouse/tool 的分摊。
 - **Try now：** 用 mock usage CSV 构建不同模型和工作流的 task-level 账本，绘制估算 vs provider invoice reconciliation；先别配置真实高额 API 预算。
 - **Portfolio asset：** `AI Workflow Cost & Quality Control Lab`：模拟 3 provider × 3 workflow，验证限额和每成功任务的成本。
-- **Career relevance：** AI Product Ops、经营分析、Data/AI 平台治理；从“Token 单价比较”升级到“成本可归因、可对账、可阻断”。
 - **Skip：** 当前不需要生产流量和组织分账时，暂不部署全套企业 Gateway、Prometheus 或 chargeback 平台。
 
 ## Sources & relation portability
@@ -123,6 +185,6 @@ request ID + task/tenant + approved cap + versioned price/upper-bound → atomic
 - Approval gate：仅业务 owner 允许调整额度，额度变化版本化并审计，过期批准不可重复使用。
 - Failure modes：过高预留降低吞吐，过低预留可超支；未知结果提前释放、批处理迟到结算、多个 worker 使用不一致的本地缓存、未计价工具、绕过普通 key 都可能破坏硬上限；故障恢复宁可拒绝新请求，也不把无法核实的金额视作零。
 - Tool-specific：LiteLLM reservation/fail-closed 开关与预算覆盖范围；SQLite BEGIN IMMEDIATE。Transferable：在一致性边界内 admission + reservation + settlement + reconciliation，单独验证费用上界与旁路。
-- Learn now：并发准入与实际账单的区别。Try now：将 4 项 fixture 扩展至重复结算、双租户、超时及跨周期。Portfolio asset：AI Workflow Budget Reservation & Reconciliation Lab。Career relevance：AI Product Ops / 数据产品 / 经营分析 / 企业 AI 平台。Skip：现阶段不为此购买商业网关或搭建 Redis 集群。
+- Learn now：并发准入与实际账单的区别。Try now：将 4 项 fixture 扩展至重复结算、双租户、超时及跨周期。Portfolio asset：AI Workflow Budget Reservation & Reconciliation Lab。Skip：现阶段不为此购买商业网关或搭建 Redis 集群。
 
 Related Concept IDs: `concept:ai-finops`; `concept:agent-observability-trace`; `concept:agent-evaluation`。Portable ID 保持 `fieldnote:2026-11-ai-finops-budget-enforcement`。Last reviewed: 2026-11-29。
