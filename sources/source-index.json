@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-17",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -27,6 +27,12 @@
       "url": "https://agentctl.dev/",
       "related_ids": [
         "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://agentic-os.sh/docs/user-guide/tokenless/",
+      "related_ids": [
+        "fieldnote:2026-11-anolisa-runtime-tokenless"
       ]
     },
     {
