@@ -4,9 +4,9 @@ title: "Durable Agent Execution：Replay、幂等写入与崩溃恢复"
 type: fieldnote
 category: "Agent / Runtime"
 status: "selected-public-mirror"
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 published_mirror: 2026-12-07
-evidence_status: "Source-reviewed; two partial local experiments documented, not independently re-run; production unverified"
+evidence_status: "Source-reviewed; three partial local experiments documented, not independently re-run; production unverified"
 source_urls:
   - "https://docs.temporal.io/workflows"
   - "https://docs.temporal.io/activity-definition"
@@ -16,6 +16,8 @@ source_urls:
   - "https://docs.langchain.com/oss/python/langgraph/interrupts"
   - "https://docs.stripe.com/api/idempotent_requests"
   - "https://docs.temporal.io/activity-definition#idempotency"
+  - "https://docs.temporal.io/encyclopedia/detecting-activity-failures#what-happens-to-an-attempt-that-times-out"
+  - "https://etcd.io/docs/v3.6/learning/api/#transaction"
 related_ids:
   - "concept:agent-runtime"
   - "concept:agent-governance"
@@ -24,10 +26,53 @@ related_ids:
 
 # Durable Agent Execution：Replay、幂等写入与崩溃恢复
 
-> 公开精选研究笔记。保留可迁移方法与证据边界；不包含私人知识库链接。该公开版是研究摘要/整理，不代表对原始文档涉及的产品或实验进行了独立复现。
 
-> 
-**Evidence boundary:** This is a sourced architecture note plus two documented local experiments: 2026-12-01 SQLite/subprocess (8/8 fixtures) and 2026-12-08 sequential in-memory simulation (13/13 fixtures). Neither was independently rerun for publication; no real provider, Temporal/LangGraph deployment, or full 20-job lab was validated.
+## 导读：超时之后，旧执行者为什么仍能改变业务状态？
+
+2026-12-18 研究重构。假设某个 Agent 获批向客户发放一次价值 100 单位的虚构优惠。它需要记住自己走到了哪一步，还需要保证优惠不会被重复发放，并且只有仍被授权的执行者才能发放。三个要求分别针对工作流进度、业务副作用和执行权，不能用同一个成功标志替代。本文保留 11 月 20 日原方案及 12 月 1 日、8 日实验档案，并新增接管与撤权的反例。
+
+### 从重试安全走向执行权安全
+
+最简单的写入流程在远端接口提交之后、本地记录完成之前存在故障窗口。即使 checkpoint 持久化得很好，恢复时也可能不知道远端是否已成功。12 月 1 日的两库实验说明，必须在拥有最终副作用的资源端识别稳定业务操作 ID，才能让重复调用返回同一效果。12 月 8 日又说明，去重窗口并非无限，长暂停还会使先前的审批失效。相同 ID 若对应不同批准内容，应视为冲突；结果未知时先对账，而不是重跑。Stripe API v1 的[幂等契约](https://docs.stripe.com/api/idempotent_requests)提供了有限保留期的具体例子；它不是永久业务唯一性保证。
+
+但即使现在权威查询返回没有优惠记录，也不能证明另一个执行者不会在稍后提交。以 A 已读取无记录后停顿为例：系统认为 A 超时，令 B 接管，A 此时恢复。无去重时两次请求都可能生效；有稳定 key 时只会生效一次，但如果 A 抢先，B 会被去重拒绝。假如接管意味着旧执行权已撤销，这个唯一结果依然不合规。若业务明确允许仍持同一有效审批的多个尝试代表同一操作，则单纯接管未必要求执行者隔离；引入 fencing 的理由来自实际业务授权契约，而非框架名称。
+
+[Temporal Activity failures](https://docs.temporal.io/encyclopedia/detecting-activity-failures#what-happens-to-an-attempt-that-times-out) 明确区分服务端的超时状态与 worker 实际停止：重试可能与旧尝试重叠，迟到的完成上报可能被丢弃。各 SDK 的取消处理有所不同；heartbeat 和下游调用超时有助于控制旧任务，却不能撤销已发生的外部写入。[LangGraph Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) 描述的节点恢复也会重新运行暂停点之前的代码。以上是文档契约，非产品实测。
+
+### 将执行资格判断放在最终提交边界
+
+若接管必须撤销旧执行资格，可由可信控制层分配递增的 epoch（执行世代）。A 持 epoch 1，接管后 B 持 epoch 2。请求携带租户、稳定操作 ID、批准内容及执行世代。在资源端同一个受保护的事务内，校验当前授权状态、epoch、批准内容与业务条件，然后才进行唯一性写入。
+
+只在调用侧先检查权限再调用一个不验证该权限的 API，仍然存在检查与使用之间的竞态（TOCTOU）。[SQLite 事务](https://www.sqlite.org/lang_transaction.html)允许在单数据库内串行化写事务；[etcd v3.6 Transaction](https://etcd.io/docs/v3.6/learning/api/#transaction)也支持在其键值存储内原子比较条件并执行操作。但在 etcd 中更新 epoch 并不自动约束另一个 SaaS 的 HTTP 写入。外部服务若不支持条件提交或可信执行权校验，就不能声称严格即时撤权；需结合其实际幂等契约、等待在途请求收敛、独立对账与必要的人工作业。补偿本身是新的副作用，需要独立授权。模型不得自行提高 epoch。
+
+换成内容发布任务，文章 ID 可以防止重复发布，却不一定能阻止撤回批准后旧 worker 抢先发布。只有最终发布端能核验有效批准版本时，才具备相同的 fencing 迁移条件。这是理论示例，不是实际部署记录。对没有副作用的短任务，通常没有必要引入完整分布式协调系统。
+
+### 2026-12-18 反例实验：唯一性与授权合规分离
+
+原研究记录报告已运行 Python threading.Event、独立 SQLite 3.46.1 连接的确定性调度实验；主线程承担 B 及权威状态更新，A 在线程中执行。每个 fixture 建立独立数据库，初始 authority(epoch=1, allowed=1)，effects 包含 attempt、op、payload；固定虚构 tenant t1、op1、payload=100。A 先读取无记录及旧授权，通知主线程后等待。主线程修改 epoch 为 2，并按场景决定 allowed 与 A/B 顺序。除无去重对照外，effects 使用 UNIQUE(op)。每次提交开启 BEGIN IMMEDIATE；严格组在事务内重新读取并校验 allowed 与 epoch，非严格组使用缓存授权。使用 INSERT ... ON CONFLICT(op) DO NOTHING 识别重复；检查返回状态和最终写入者，而不仅是记录数量。
+
+| 策略与调度 | A / B 返回 | 最终效果的执行者 |
+| --- | --- | --- |
+| 无去重，B 先提交 | committed / committed | B、A |
+| 稳定 key，B 先提交 | duplicate / committed | B |
+| 稳定 key，已被接管的 A 抢先 | committed / duplicate | A（按实验规则违规） |
+| 同库原子授权与 epoch 检查，A 抢先 | blocked / committed | B |
+| 稳定 key，撤销审批后 A 恢复 | committed / 未执行 | A（按实验规则违规） |
+| 同库原子授权与 epoch 检查，撤权后 A 恢复 | blocked / 未执行 | 无 |
+
+记录为 6/6 项预期断言通过，包括对照组中的错误行为；公开同步未独立重跑。超时由显式调度模拟，而非 SDK 定时器实测。固定 payload，因此没有验证不同 payload 冲突；也没有测试网络、分布式签名、独立审批服务同步、并发压力、真实 Temporal/LangGraph 或供应商幂等缓存。
+
+### 判断修正、验收与后续
+
+先前的权威 absent 查询是判断是否需要继续处理的依据，但不能单独证明新提交获准或排除在途写入。本轮的关键修正是：独立业务终态验收要同时检查数量、操作身份、批准内容、提交时执行资格和回执。在结果 unknown 时，找到匹配的既有回执则只对账；无充分证据时保留 unknown 并升级处理。费用边界应覆盖在途调用、重试、对账及人工处置，而不是只统计成功。
+
+下一步验证同 key 不同 payload、跨租户、假 absent、事务失败及真实 SDK 的取消传播。完整 20-job × 2 operations 矩阵仍未执行，三次局部实验不能相加冒充该矩阵。
+
+证据与归属：本轮新增追问、接管模型、反例和迁移示例属于研究分析；产品机制来自上述公开官方文档，6 项结果来自既有本地实验记录。原历史讨论及完整实验脚本未取得，不重建虚构的原始反论或归属。公开来源复核日 2026-12-18，文档首发日期未断言。研究门部分满足；阅读门仅静态检查，未进行读者反馈或跨模型复用验证。
+
+## 历史研究档案（2026-11-20 至 2026-12-08）
+
+以下为此前已公开的历史版本内容；以日期识别证据边界，不将早期“未执行”状态视为本日状态。历史关于恢复审批与权威 absent 的说明，须结合上文新增的实时授权与在途执行者边界理解。
 
 
 ## Portable object
@@ -94,7 +139,6 @@ For each boundary, restart the worker and replay twice. Assert: each approved op
 - **Learn now:** yes — core Agent runtime / distributed-systems difference between retry safety and durable progress.
 - **Try now:** yes — 20-job local fault-injection lab.
 - **Portfolio asset:** strong — include trace dashboard, effect-ledger schema, replay test suite and demo of preserved approval after a crash, not only a nice front-end.
-- **Career relevance:** strong for AI Product, AI BizOps, FDE, production AI architecture and agent governance interviews.
 - **Skip:** Temporal deployment on day one for a tiny prototype without long-running writes; focus on transferable correctness principles first.
 
 ## Primary evidence
@@ -141,7 +185,7 @@ crash_if("after_checkpoint")
 
 质量门：独立查 provider effects 而非仅查任务成功；审批门：当前实验固定 payload，并未测试变更、撤权、审批到期；上线前必须补足。成本门：限制重试/超时/费用；本次零付费 API，未测网络、真实计费或供应商幂等窗口。SQLite UNIQUE 是模拟机制；可迁移的是资源侧操作身份、独立结果核验、崩溃注入和 unknown 状态处理。尚未测并发、跨节点、HTTP 超时、真实 Temporal/LangGraph、原 20-job 全矩阵；不宣称 exactly-once 生产保证。
 
-Learn now：业务提交与本地 checkpoint 的间隙；Try now：扩展 payload 冲突/过期审批/无幂等供应商；Portfolio asset：可复现 crash-recovery regression；Career relevance：企业 AI、Agent Runtime、数据产品交付；Skip：暂不为小型只读项目部署完整编排平台。
+Learn now：业务提交与本地 checkpoint 的间隙；Try now：扩展 payload 冲突/过期审批/无幂等供应商；Skip：暂不为小型只读项目部署完整编排平台。
 
 Related Concept IDs（保留）：concept:agent-runtime; concept:agent-governance; concept:agent-evaluation. Portable ID（不变）：fieldnote:2026-11-durable-agent-execution-idempotency-replay.
 

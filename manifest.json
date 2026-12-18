@@ -72,7 +72,7 @@
       "path": "field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md",
       "type": "fieldnote",
       "title": "Durable Agent Execution：Replay、幂等写入与崩溃恢复",
-      "last_reviewed": "2026-12-08",
+      "last_reviewed": "2026-12-18",
       "source_urls": [
         "https://docs.temporal.io/workflows",
         "https://docs.temporal.io/activity-definition",
@@ -81,14 +81,16 @@
         "https://www.sqlite.org/lang_transaction.html",
         "https://docs.langchain.com/oss/python/langgraph/interrupts",
         "https://docs.stripe.com/api/idempotent_requests",
-        "https://docs.temporal.io/activity-definition#idempotency"
+        "https://docs.temporal.io/activity-definition#idempotency",
+        "https://docs.temporal.io/encyclopedia/detecting-activity-failures#what-happens-to-an-attempt-that-times-out",
+        "https://etcd.io/docs/v3.6/learning/api/#transaction"
       ],
       "related_ids": [
         "concept:agent-runtime",
         "concept:agent-governance",
         "concept:agent-evaluation"
       ],
-      "evidence_status": "documented-local-microtests-2026-12-01-and-2026-12-08;not-independently-rerun;production-unverified"
+      "evidence_status": "documented-local-microtests-2026-12-01-2026-12-08-2026-12-18;not-independently-rerun;production-unverified"
     },
     {
       "id": "concept:world-model",
@@ -2669,5 +2671,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-17"
+  "last_synced_at": "2026-12-18"
 }

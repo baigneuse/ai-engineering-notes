@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-18",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -465,6 +465,12 @@
       ]
     },
     {
+      "url": "https://docs.temporal.io/encyclopedia/detecting-activity-failures#what-happens-to-an-attempt-that-times-out",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
+      ]
+    },
+    {
       "url": "https://docs.temporal.io/workflows",
       "related_ids": [
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
@@ -486,6 +492,12 @@
       "url": "https://epoch.ai/publications/eci-bayesian-methodology",
       "related_ids": [
         "event:2026-10-16-epoch-cyber-eci-open-closed-gap"
+      ]
+    },
+    {
+      "url": "https://etcd.io/docs/v3.6/learning/api/#transaction",
+      "related_ids": [
+        "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
       ]
     },
     {
