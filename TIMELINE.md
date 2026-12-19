@@ -76,6 +76,7 @@
 
 ### 2026-12 · 21 条
 
+- **2026-12-19** · [Field Note — 公开视频采集与转写：TikHub Fallback、字幕/ASR 分层及 Provenance](field-notes/fieldnote.2026-11-public-social-media-ingestion-fallback.md) · fieldnote · Active
 - **2026-12-18** · [Durable Agent Execution：Replay、幂等写入与崩溃恢复](field-notes/fieldnote.2026-11-durable-agent-execution-idempotency-replay.md) · fieldnote
 - **2026-12-17** · [Field Note — ANOLISA：Tool-output 压缩、运行隔离与可复现成本评价](field-notes/fieldnote.2026-11-anolisa-runtime-tokenless.md) · fieldnote · Active
 - **2026-12-16** · [Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证](field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md) · fieldnote · Active
@@ -94,7 +95,6 @@
 - **2026-12-07** · [Field Note — Simon Willison：从临时数据问答到可复用的受控分析应用](field-notes/fieldnote.2026-12-datasette-agent-apps.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用计数与成本对账](field-notes/fieldnote.2026-11-otel-agent-telemetry-contract.md) · fieldnote · Active
 - **2026-12-04** · [Retrieval-Augmented Generation (RAG)](concepts/concept.rag.md) · concept · Active
-- **2026-12-04** · [Field Note — 公开视频采集与转写：TikHub Fallback、字幕/ASR 分层及 Provenance](field-notes/fieldnote.2026-11-public-social-media-ingestion-fallback.md) · fieldnote · Active
 - **2026-12-03** · [Agent Governance](concepts/concept.agent-governance.md) · concept · Active
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active

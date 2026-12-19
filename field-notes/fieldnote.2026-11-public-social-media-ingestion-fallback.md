@@ -4,28 +4,104 @@ title: "Field Note — 公开视频采集与转写：TikHub Fallback、字幕/AS
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-19
 source_urls:
   - "https://github.com/risingjerry/social-media-toolkit"
   - "https://github.com/TikHub/TikHub-API-Python-SDK"
   - "https://learn.microsoft.com/en-us/graph/delta-query-overview"
   - "https://developers.llamaindex.ai/python/examples/ingestion/document_management_pipeline/"
   - "https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/ingestion/pipeline.py"
+  - "https://github.com/risingjerry/social-media-toolkit/blob/main/docs/architecture.md"
+  - "https://www.w3.org/TR/media-frags/#naming-time"
 related_ids:
   - "concept:agent-runtime"
   - "concept:context-engineering"
   - "concept:agent-evaluation"
   - "fieldnote:2026-11-eian-video-workflow"
   - "concept:rag"
-evidence_status: "research synthesis; experiments clearly scoped in article"
+evidence_status: "2026-12-19 public documentation reviewed; recorded Python synthetic assertions 7/7 and 2026-12-04 SQLite assertions 7/7; not rerun for publication; real media and platform integration untested"
 ---
 
-# Field Note — 公开视频采集与转写：TikHub Fallback、字幕/ASR 分层及 Provenance
+# 从视频到可引用的知识：为什么有逐字稿还不够？
+
+> 2026-12-19 阅读版修订。原研究 2026-11-17，增量索引研究 2026-12-04。这里保留独立技术分析、反例和已记录实验；历史资料缺口另行标示。
+
+## 从素材获取到证据生产
+
+想象一个长期研究库需要保存公开技术视频中的论证。只处理一条视频，手工复制字幕再总结可能已足够；几百条记录却会暴露来源不统一、分享 URL 不等于媒体文件、字幕缺失、引用难以复查的问题。最小需求不是让模型写出一段更漂亮的摘要，而是让后来的人能知道某个判断来自哪个片段。
+
+获取、转写、引用定位是不同职责。一个能够取得媒体地址的工具，并不因此具备语音识别能力；一份可搜索的逐字稿，也不因此拥有可靠的时间锚点。
+
+[Social Media Toolkit](https://github.com/risingjerry/social-media-toolkit) 提供一个公开、仍处 alpha 阶段的对照案例。复核其[架构说明](https://github.com/risingjerry/social-media-toolkit/blob/main/docs/architecture.md)和 README 后，需要修正旧档案中把字幕优先描述成统一路径的说法。项目作者当前描述两种模式：
+
+- 普通可读文本：优先 GetNote，缺少可用文本再解析平台；抖音公开解析失败且配置授权凭证时可使用付费 TikHub 获取元数据与临时媒体地址；随后按平台取得正文或字幕，最后才尝试云端 ASR（自动语音识别）。
+- YouTube 精确时间轴：独立的证据模式，按人工字幕、自动字幕、带时码 ASR 的顺序处理，不使用无法保证时码的 GetNote 文本。
+
+SDK、CLI 和 MCP 共用核心编排及返回契约，并不是三个各有额外数据能力的实现。TikHub 只解决部分获取环节，不做转写。本地 Whisper 是可以另行研究的替换 adapter，不是项目现成功能。上述均为作者公开设计说明，非本研究实测；main 文档是可变引用，未固定 commit。
+
+可读文本与证据是两种不同的产品。例如原音说的是“No increase”，若摘要误写为“有所提高”，回到源片段可能纠正结论。然而 ASR 也可能漏掉否定词，即使时间位置正确，文字仍可能不忠实。定位、文字忠实与覆盖率必须各自验收。
+
+这类只读工具也可能产生费用或外部留存。作者文档指出 inspect 在配置 TikHub 时可能付费；普通文本路径使用 GetNote 时可能在外部账户保存 URL。授权应以实际供应商、费用、外部存储和数据传输为依据，而不是以命令名称判断。路线记录有助于事后审计，但不替代调用前的审批。
+
+## 时间戳为什么会漂移？
+
+一个自然假设是，只要保存 URL 与时间范围，就能永久定位原文。[W3C Media Fragments URI 1.0 §4.2.1](https://www.w3.org/TR/media-frags/#naming-time)（2012-09-25 Recommendation）定义媒体时间范围为包含起点、不包含终点的区间。这说明如何定位所指媒体，却不保证远程资源永远保持同一版本，也不保证任一平台播放器都实现该语法。
+
+构造一个合成反例：
+
+| 片段 | 媒体 A | 媒体 B（插入 5 秒） |
+| --- | --- | --- |
+| 新增开头 | 无 | 0–5 s |
+| Intro | 0–10 s | 5–15 s |
+| No increase | 10–20 s | 15–25 s |
+| Conclusion | 20–30 s | 25–35 s |
+
+旧引用 10–20 秒在 A 中指向 No increase；在 B 中则跨越 Intro 和 No increase。链接仍能访问并不证明引用仍准确。这是抽象的版本变化情境，不是对某个平台原地修改功能的实测。
+
+因此不能把 source ID、media revision 和 transcript revision 混为一谈。第一个回答“这是哪个来源”，第二个回答“基于哪一版媒体”，第三个回答“使用哪一版转写”。媒体不变、字幕修正也可能改变论证；在有权获得媒体时可用字节摘要辅助版本判断，但重新编码会改变摘要，不能仅由 hash 不同认定语义被篡改。
+
+引用契约应同时保存稳定来源身份、媒体版本证据、转写版本、时间范围、文本、处理路线及验证状态。无法取得充分版本证据时，应降级为待核查，而不是让模型猜测偏移量。
+
+## 让证据库能够增量更新
+
+2026-12-04 的研究已经分离 source ID 与处理 fingerprint。[LlamaIndex 文档管理示例](https://developers.llamaindex.ai/python/examples/ingestion/document_management_pipeline/)说明 ID 和内容摘要可用于避免重复处理；[Microsoft Graph delta query](https://learn.microsoft.com/en-us/graph/delta-query-overview)展示了游标追踪变化的机制。它们是跨场景参照，不是 Social Media Toolkit 已实现的完整功能。
+
+对于有授权的来源，先确定版本，再暂存带时间的转写、验证覆盖与引用，最后更新当前可检索代次和游标。旧引用不能因为新版本发布而静默指向不同片段。发现版本变化时标记 stale，待获得旧版或独立确认重新定位后再更新。分页中断或暂时不可见不等于删除；权限撤销时必须停止检索和引用，即使内容 hash 不变，物理留存则依授权另行处理。
+
+这一设计也适用于 PDF 页码、网页段落或代码行号。例如新版 PDF 在前面插入一页，原页码可能已经指向另一段话。稳定文档 ID、版本与局部锚点配套才有意义；此处是理论迁移，未测试实际 PDF。
+
+下一步可尝试用文本匹配和时间对齐提出候选新锚点，再由独立验证确认。需要测试重复句子、片段删除、转写修正、旧媒体不可得和访问权限变化；相似度高不代表引用恢复成功。也没有必要为这一目标长期存储全部原始媒体或自动批量下载。
+
+## 2026-12-19 实验与论证档案
+
+记录中的实际实验使用 Python 标准库、合成时间片段数组和 SHA-256（对序列化数组取摘要），另设独立的 transcript revision。按区间重叠取整段文本，不是逐词或逐帧定位。以下为既有实验记录，公开同步未重跑。
+
+| Fixture | 记录结果 |
+| --- | --- |
+| 原媒体 10–20 s | No increase |
+| 新媒体仍使用旧区间（对照） | Intro No increase |
+| 媒体版本不一致 | stale |
+| 媒体相同但转写版本改变 | stale |
+| 权限撤销 | blocked |
+| 时间超出模拟时长 | invalid |
+| 已知新范围 15–25 s 重建引用 | located |
+
+7/7 项预期断言通过，包括识别故意构造的失败。校验顺序：访问资格 → 媒体与转写版本 → 合法时间范围 → 取得片段核对；无法通过时返回 blocked、stale、invalid 或 review。located 仅表示合成模型中定位符合预期，不证明识别准确或真实媒体权限检查成功。自动重定位、实际解码、平台接入、原 12 视频实验、跨模型知识复用均未执行。与 12-04 SQLite 实验分别计数。
+
+论证演化：初始需求是将公开素材整理为可检索、有证据链的知识；旧研究重点是获取与转写解耦，12-04 扩展到增量索引；本轮以新构造的时间漂移反例修正“URL + 时间就足够”的模拟假设，而非声称这是历史用户反论。两种文本路线来自项目作者文档；版本锚点设计与合成反例属于新增研究分析。原始需求贡献与后续 AI 工程综合应区分，完整历史论证及精确锚点未取得；私人原文、身份及关联项目背景不进入公开档案。
+
+公共来源：上述项目 README、架构说明与 W3C 标准于 2026-12-19 复核；历史 Graph 与 LlamaIndex 来源及原实验见下方档案。阅读门静态检查覆盖机制、反例、证据意义与后续问题；研究门部分满足，缺失历史原文及真实媒体验证。
+
+---
+
+# 历史研究档案（2026-11-17 / 2026-12-04，公开安全修订）
+
+> 旧文的统一字幕优先路线及“inspect 不写入”措辞由上面的 2026-12-19 复核更正；旧判断仍保留为历史记录，不作为当前产品契约。私人项目和个人应用信息已删节。
 
 > 已整理成可公开的技术研究笔记。厂商主张、试验方案和已完成的合成实验分开标注。
 
 > 
-Practical field-note backfill · 2026-11-17. 对照此前公开视频下载、登录凭证、原生字幕缺失和 ASR 衔接的工程难题，研究一个独立开源实现及 TikHub 官方 SDK。该 GitHub 项目自称 alpha，不能当成已通过本地验收的产品；也不将其混同为个人 douyinmind Fork 的已实现功能。
+Practical field-note backfill · 2026-11-17. 对照此前公开视频下载、登录凭证、原生字幕缺失和 ASR 衔接的工程难题，研究一个独立开源实现及 TikHub 官方 SDK。该 GitHub 项目自称 alpha，不能当成已通过本地验收的产品。
 
 
 ## Problem / 真正的困难是 Source Acquisition，不只是转写模型
@@ -77,16 +153,14 @@ Public share URL
 
 ## Reproducible pilot (not yet run)
 
-准备 12 个有公开授权的测试视频（四平台 × native caption / absent / low-volume），分别跑只读 metadata、媒体获取和逐段 ASR。保存每次 provider route、原始错误、audio preprocessing 与结果对齐。与现有 douyinmind Fork 的本地视频导入 / ASR 路径并排测：能否无需登录凭证拿到素材、错词率、未转出区间、总费用、每视频人工介入时间。只记录非敏感结构化结果，不自动获取私密或受限账户内容。
+准备 12 个有公开授权的测试视频（四平台 × native caption / absent / low-volume），分别跑只读 metadata、媒体获取和逐段 ASR。保存每次 provider route、原始错误、audio preprocessing 与结果对齐。与独立的本地视频导入 / ASR 基线并排测：能否无需登录凭证拿到素材、错词率、未转出区间、总费用、每视频人工介入时间。只记录非敏感结构化结果，不自动获取私密或受限账户内容。
 
-## Transferable and personal value
+## Transferable value
 
 - **Transferable：**adapter + route provenance + explicit fallback + schema version + quality/cost gate + partial-success reporting.
 - **Tool-specific：**TikHub API 路径、GetNote、Volcengine ASR/TOS、CLI 参数、MCP v1 依赖版本。
 - **Learn now：**source acquisition / transcription / evidence anchoring 的三层接口。
 - **Try now：**用几条合法公开视频验证 TikHub 只负责获取、字幕优先、ASR 最后兜底。
-- **Portfolio asset：**Video-to-Evidence Pipeline：可回链逐段引用的 ingest + transcript + provenance。
-- **Career relevance：**Agent connector / API integration、数据质量与可审计的多供应商 AI 工作流。
 - **Skip：**暂不做全平台爬虫、批量评论采集、复杂登录态接管与超大媒体存储。
 
 ## Sources & portability
@@ -144,5 +218,6 @@ Approved source adapter -> scoped change feed + cursor
 
 - Tool-specific：Graph deltaLink/410、LlamaIndex docstore strategy、Social Media Toolkit PostBundle 与 TikHub fallback。
 - Transferable：source ID、version-aware fingerprint、delta vs snapshot、stage→publish pointer、checkpoint、tombstone 与物理清理区分。
-- Learn now：增量同步与版本生命周期；Try now：先实现 SQLite manifest + fixture regression，再接真实授权来源；Portfolio asset：Incremental Evidence Index Acceptance Lab；Career relevance：RAG 数据管道、数据产品、连接器治理；Skip：无需先购买向量库/ASR 或批量导入历史聊天。
-- 关联 Retrieval-Augmented Generation (RAG)；Related Concept ID: concept:rag（既有 concept IDs 保留）；Field Note Portable ID: fieldnote:2026-11-public-social-media-ingestion-fallback。此增量是独立工程综合，不是原工具新增功能或个人项目现状。
+- Learn now：增量同步与版本生命周期；Try now：先实现 SQLite manifest + fixture regression，再接真实授权来源；Skip：无需先购买向量库/ASR 或批量导入历史聊天。
+- 关联 Retrieval-Augmented Generation (RAG)；Related Concept ID: concept:rag（既有 concept IDs 保留）；Field Note Portable ID: fieldnote:2026-11-public-social-media-ingestion-fallback。此增量是独立工程综合，不是原工具新增功能。
+

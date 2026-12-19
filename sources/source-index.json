@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-19",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -847,6 +847,12 @@
       ]
     },
     {
+      "url": "https://github.com/risingjerry/social-media-toolkit/blob/main/docs/architecture.md",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
+      ]
+    },
+    {
       "url": "https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/ingestion/pipeline.py",
       "related_ids": [
         "fieldnote:2026-11-public-social-media-ingestion-fallback"
@@ -1514,6 +1520,12 @@
         "fieldnote:2026-11-ai-finops-budget-enforcement",
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
         "fieldnote:2026-11-production-data-agent-evidence-map"
+      ]
+    },
+    {
+      "url": "https://www.w3.org/TR/media-frags/#naming-time",
+      "related_ids": [
+        "fieldnote:2026-11-public-social-media-ingestion-fallback"
       ]
     },
     {

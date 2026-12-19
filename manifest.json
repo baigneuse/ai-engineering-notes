@@ -2193,13 +2193,15 @@
       "title": "Field Note — 公开视频采集与转写：TikHub Fallback、字幕/ASR 分层及 Provenance",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-12-04",
+      "last_reviewed": "2026-12-19",
       "source_urls": [
         "https://github.com/risingjerry/social-media-toolkit",
         "https://github.com/TikHub/TikHub-API-Python-SDK",
         "https://learn.microsoft.com/en-us/graph/delta-query-overview",
         "https://developers.llamaindex.ai/python/examples/ingestion/document_management_pipeline/",
-        "https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/ingestion/pipeline.py"
+        "https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/ingestion/pipeline.py",
+        "https://github.com/risingjerry/social-media-toolkit/blob/main/docs/architecture.md",
+        "https://www.w3.org/TR/media-frags/#naming-time"
       ],
       "related_ids": [
         "concept:agent-runtime",
@@ -2208,7 +2210,7 @@
         "fieldnote:2026-11-eian-video-workflow",
         "concept:rag"
       ],
-      "evidence_status": "research synthesis with scoped experiments"
+      "evidence_status": "2026-12-19 public documentation reviewed; recorded Python synthetic assertions 7/7 and 2026-12-04 SQLite assertions 7/7; not rerun for publication; real media and platform integration untested"
     },
     {
       "id": "fieldnote:2026-11-enterprise-agent-roi-evidence-gates",
@@ -2671,5 +2673,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-18"
+  "last_synced_at": "2026-12-19"
 }
