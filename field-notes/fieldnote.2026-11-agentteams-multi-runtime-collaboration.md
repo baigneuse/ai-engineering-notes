@@ -4,7 +4,7 @@ title: "Field Note — AgentTeams：异构 Agent 协作、人工接管与权限�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-20
 source_urls:
   - "https://github.com/agentscope-ai/AgentTeams"
   - "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6"
@@ -18,15 +18,43 @@ related_ids:
   - "debate:agent-control-plane-standard"
   - "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
   - "fieldnote:2026-11-private-to-public-kb-publishing-gates"
-evidence_status: "source-reviewed; partial argument reconstruction; proposed experiment not run"
+evidence_status: "public source reviewed; partial argument reconstruction; handoff design abstracted; concurrency and end-to-end tests not run"
 ---
 
 # Field Note — AgentTeams：异构 Agent 协作、人工接管与权限分界
 
+## 阅读正文 · 2026-12-20：从共享交付物到可审计的任务交接
+
+12-12 的研究转折是先辨认人工协调已经承担哪些编排职责，再决定是否引入平台。共享 Git 产物提供版本与交付证据，但不能自动管理任务状态。进一步的设计问题是：不同助手在独立会话或运行时工作时，如何交接任务而不传输完整上下文？
+
+一种低成本设计是分离消息通道和持久任务账本。任务合同包含目标、获准材料范围、当前进度与验收条件；执行者按任务编号读取并记录状态、成果版本、摘要、已知限制和下一步；审查者读取相同版本后形成验收回执。任务编号标识工作，消息编号标识一次传输。重发沿用同一 task ID；续做使用新 task ID 并指向父任务。这是通用工程抽象，不是对特定私有系统的披露。
+
+为什么两种身份都要保存？只按消息编号去重，重复派发同一任务可能被当成新任务；只按任务编号去重，无法追查每次投递是否成功。类似地，artifact version 用来定位交付物，acceptance receipt 用来证明已完成规定验收；通知“完成”不能代替成果存在和质量证据。
+
+### 反例：稳定 ID 不提供排他执行权
+
+两个 worker 同时读取同一 task ID 的 pending 状态，并分别开始执行。即使任务编号唯一，仍可能双重执行。需要有单一受控执行者或具备原子条件的认领机制，并在必要时处理过期认领与旧执行者；外部副作用还需独立授权及回执。这与此前关于幂等与执行权的研究相连：`fieldnote:2026-11-durable-agent-execution-idempotency-replay`。任务交接的授权不能自动扩大为外部操作授权。
+
+| 对象 | 职责 |
+| --- | --- |
+| task ID | 稳定业务任务身份 |
+| message ID | 某一次传输和重试的证据 |
+| artifact version | 精确交付版本 |
+| acceptance receipt | 独立验收状态 |
+| claim/version | 认领及状态更新的并发控制 |
+
+已有 [AgentTeams v1.2.6 发布说明](https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.6) 提供条件版本更新和人工介入等产品机制的公开依据；此处的任务合同及并发反例是后续 AI 辅助工程分析，而非该项目已验证的行为。原研究包含非公开实施与手动记录，公开版不披露这些材料或将其用作可独立验证的证据，也不推断自动收发和长期可靠性已通过。原“人工编排”洞察的匿名归属与完整历史反论缺口保留在后文。
+
+下一步用无外部副作用的文稿审查 mock 测试重复投递、双认领、失效成果、续做父子关系、缺回执、取消及超时。比较人工交接分钟、重复执行率、经验收成果数量、实际费用及维护开销。尚未运行该矩阵；若人工协调没有成为瓶颈，不必先引入重型调度器。预算、认领、授权、成果版本和验收是各自独立的约束，不能用单一 task ID 代替。
+
+
+---
+
+## 历史公开研究档案（截至 2026-12-12；其中的状态以当时为准）
 > 精选公开工程研究。原始来源、可迁移架构、测试设计和实际执行结果分别保留证据边界。
 
 > 
-**证据状态：**官方开源仓库、Worker 指南和 2026-11-08 v1.2.6 Release Notes 已复核；功能属于项目发布说明，未在用户环境独立运行或审计。
+**证据状态：**官方开源仓库、Worker 指南和 2026-11-08 v1.2.6 Release Notes 已复核；功能属于项目发布说明，未独立运行或审计。
 
 
 ## 问题与为什么值得研究
@@ -74,12 +102,10 @@ External systems  →  artifacts / traces / failure events
 - **专属：**Matrix 房间、TeamHarness、QwenPaw/Hermes adapter、AgentTeams Controller 的 CLI/CRD、Dashboard 版本组合。
 - **可迁移：**角色边界、版本化 task state、credential boundary、human interrupt、artifact provenance、trace correlation、budget+approval gate。
 
-## 对用户的实际价值
+## 工程学习价值
 
 - **Learn now：**研究 manager/worker 权责分离、任务状态机、Matrix 消息故障、E2E 授权。
 - **Try now：**仅在隔离 sandbox 用两个 mock workers 测试“任务分派→失败→人工批准→重试”，不需要先搭完整生产集群。
-- **Portfolio asset：**可用现有 AI/CRM 作品做 *auditable workflow* 演示，展示状态和授权证明；未实测前不得表述为已交付方案。
-- **Career relevance：**Agent Platform、AI Product Ops、AI governance、产品化平台设计。
 - **Skip：**短期不追多运行时兼容细节和未经验证的吞吐/安全宣传。
 
 ## 来源与可迁移关系

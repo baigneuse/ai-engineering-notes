@@ -4,7 +4,7 @@ title: "Field Note — 私有知识库→公开 GitHub：精选发布、授权�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-21
 source_urls:
   - "https://docs.github.com/en/actions/reference/security/secure-use"
   - "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
@@ -16,16 +16,58 @@ source_urls:
   - "https://github.com/baigneuse/ai-engineering-notes/blob/main/manifest.json"
   - "https://github.com/baigneuse/ai-engineering-notes/blob/main/TOPIC_INDEX.md"
   - "https://github.com/baigneuse/ai-engineering-notes/blob/main/PUBLICATION_POLICY.md"
+  - "https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files"
+  - "https://docs.github.com/en/rest/git/trees"
 related_ids:
   - "concept:agent-governance"
   - "concept:evidence-sufficiency"
   - "fieldnote:2026-11-simon-human-curated-ai-pr"
   - "event:2026-12-02-github-public-pr-target-default-block"
-evidence_status: "research synthesis; local tests only where explicitly stated"
+evidence_status: "public source review; local Git synthetic test recorded; browser/CI deployment not validated; partial argument reconstruction"
 ---
 
 # Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门
 
+## 阅读正文 · 2026-12-21：为什么目录与正文不能随意读取最新版本？
+
+一个可独立阅读的知识产品通常有三层：canonical 母本、经批准的便携发布镜像，以及只读呈现层。阅读器先取得 manifest（目录），显示文章的复核日期，再在点击时获取正文。如果目录下载后恰好有新提交改变正文，继续向可变 main 请求就可能显示旧目录与新正文；只以 Portable ID 缓存又可能出现新目录与旧正文。链接可用、ID 一致，却读到了不属于该版本的证据。
+
+Portable ID 解决跨修订的对象身份；Git commit 则确定一棵特定文件树。[GitHub 固定文件链接文档](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files) 和 [Git trees API](https://docs.github.com/en/rest/git/trees) 支持按提交引用具体版本与读取文件对象。先解析一次发布 commit，然后所有目录和正文从该 commit 读取，能避免分支更新造成的混合快照。它不能保证文件永远可访问、内容真实或获准发布。12-21 读取的旧公开快照为 commit 8c09cdfce83d2401dd9a630e6dba175ba22630ef；其目录有 114 个不同 ID 和路径，抽查一篇媒体证据笔记的元数据一致；对象未设置独立内容摘要字段。以下 SHA-256 门是研究设计，不是生产已部署能力。未全面审查当时的所有文件。
+
+### 原子切换与按需加载的取舍
+
+固定 commit 后，仍要决定切换时机。如果新版目录已下载而某篇正文失败，不能把旧正文静默放进标记为新版的视图。可以先完成所需文件校验再整体切换；也可以立即显示新目录、按需加载正文，对失败项标记不可用，并清楚区分旧快照。前者增加带宽、延迟和存储，后者适合大目录和慢网络，但需要明确的状态及失败处理。
+
+只以 commit 作缓存键会使未修改正文也失效。可以用可信发布目录中的内容摘要或固定 Git tree 的对象标识验证字节一致后复用缓存。Hash 只证明一致性，不证明真实性、版权或批准；不能信任下载正文自报的摘要。审批仍需绑定批准的内容、目的地及策略版本；私有提取与公开构建分离，最小权限可参照 [GitHub Actions 安全指南](https://docs.github.com/en/actions/reference/security/secure-use)。
+
+同样的问题会出现在文档 RAG：新版索引指向旧版 PDF 段落时，引用看似可打开却可能不再支持结论。这里是理论迁移，不是实测。将来源身份、文档修订和证据锚点分开，才能判断何时拒绝旧缓存。
+
+### 实验档案：12-21 真实本地 Git + 合成文档
+
+原研究使用 Python 标准库、临时目录和本地 Git CLI，创建两个真实 commit。两篇虚拟文档 a.md、b.md 只有 a 的正文发生变化，每个提交的合成 manifest 含 ID、路径、SHA-256。没有更改实际公开仓库，也没有网络或付费 API。本次同步未重跑；记录 7/7 预期断言通过。
+
+| 检查 | 结果 |
+| --- | --- |
+| 旧目录读当前 main 的新 a | 摘要不符 |
+| 旧目录读固定旧 commit 的 a | 匹配 |
+| 新目录使用仅按 ID 缓存的旧 a | 拒绝 |
+| 新目录复用未变化 b | 匹配，可复用 |
+| 人为损坏正文 | 摘要不符 |
+| 候选新版缺 b | 不切换，保留旧快照 |
+| 候选新版完整 | 校验通过 |
+
+复现核心：对文件字节计算 hashlib.sha256(...).hexdigest() 后写入合成 manifest；git add、git commit、git rev-parse HEAD 固定版本；git show REF:PATH 读取；stage 遇缺失或不匹配返回失败，否则返回完整候选映射。这验证本地 Git 读取与合成校验逻辑，不验证浏览器并发、CDN、离线缓存、实际阅读器修改或生产 CI。旧 12-page 测试方案、12-03 批准绑定实验以及 12-09 状态更正保留在后文；后文“尚未执行”指当时历史状态或未完成的真实部署验证。
+
+### 后续研究
+
+大型目录如何在不全量下载的情况下按需提供可验证一致性？版本撤销或访问权变化时如何区分本地已有旧副本和当前有权展示？先做两版本、缺页、错误回退的本地回归，再测请求数、字节数、加载延迟、缓存命中和审查成本；不要将私人阅读器或未批准的内容用于公开构建。
+
+原始研究需求是建立可独立导航的阅读入口；新质疑、实验及缓存判据为 AI 辅助研究。私人材料、原文与身份不进入发布，完整历史反论和精确锚点仍缺失；静态阅读门不等于用户阅读反馈或跨模型验证。
+
+
+---
+
+## 历史公开研究档案（截至 2026-12-09；其中的状态以当时为准）
 > 公开的技术研究记录。来源主张、可迁移方法、待执行实验及已执行实验的边界以正文为准。
 
 ## Scope / Provenance
@@ -100,8 +142,6 @@ A manual review gate on each **new object / public-scope change / sensitive amen
 
 - **Learn now:** yes — provenance-aware publishing, Git/CI trust boundaries and privacy-by-default.
 - **Try now:** safe local dry run using synthetic notes; no private content sent to public GitHub.
-- **Portfolio asset:** high if demonstrated with before/after manifest, a privacy test suite, PR review and failed-publish cases.
-- **Career relevance:** AI Product Operations, enterprise Agent governance, AI-powered knowledge/data product deployment.
 - **Historical recommendation (2026-11-22):** production sync, public repo creation and scheduled auto-publish require explicit destination and publishing rules; see 2026-12-09 status correction.
 
 ## Primary/official references
@@ -124,7 +164,7 @@ A manual review gate on each **new object / public-scope change / sensitive amen
 
 **Gates:** 全包而非仅正文 hash；私有源链接和未公开 related IDs 不进入公共 manifest；失败/未知默认隔离；批准撤销、策略升级和目标 repo 变化触发重审；授权读取与最终写入之间的并发竞态需独立控制；实际发布使用固定 commit/artifact digest，不在批准后重抓私人源；记录人工 review 时间、CI minutes、差异构建开销，实验无需付费模型。模型不得决定公开资格。工具专属：GitHub Actions event policies/Policy insights；可迁移：按快照授权、信任域隔离、版本化审批、不可变产物、拒绝未知。
 
-**Practical value:** Learn now — artifact approval / TOCTOU；Try now — synthetic manifest regression；Portfolio asset — curated publishing conformance lab；Career relevance — AI Product Ops / Agent Governance / data release gate；Skip（2026-12-03 历史判断）— 当时未批准的仓库或自动发布不部署；见后续更正。
+**Practical value:** Learn now — artifact approval / TOCTOU；Try now — synthetic manifest regression；Skip（2026-12-03 历史判断）— 当时未批准的仓库或自动发布不部署；见后续更正。
 
 Evidence status: official policy announcement + local synthetic logic test; no production release or independent GitHub enforcement test. 原来源、Portable ID 和既有设计保留。
 

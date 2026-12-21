@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-21",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -45,11 +45,11 @@
     {
       "url": "https://aliyun.github.io/ai-agent-handbook/en/",
       "related_ids": [
+        "concept:ai-finops",
         "concept:agent-control-plane",
+        "concept:agent-runtime",
         "concept:agent-harness",
         "concept:agent-memory",
-        "concept:agent-runtime",
-        "concept:ai-finops",
         "concept:context-engineering",
         "debate:agent-control-plane-standard",
         "event:2026-09-22-alibaba-ai-agent-handbook"
@@ -259,11 +259,11 @@
     {
       "url": "https://docs.databricks.com/gcp/en/ai-bi/release-notes/2026",
       "related_ids": [
+        "concept:agent-evaluation",
         "concept:agent-governance",
         "concept:agent-runtime",
         "event:2026-11-20-databricks-genie-agent-mcp-tools-ga",
-        "fieldnote:2026-11-production-data-agent-evidence-map",
-        "concept:agent-evaluation"
+        "fieldnote:2026-11-production-data-agent-evidence-map"
       ]
     },
     {
@@ -352,6 +352,18 @@
       ]
     },
     {
+      "url": "https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/rest/git/trees",
+      "related_ids": [
+        "fieldnote:2026-11-private-to-public-kb-publishing-gates"
+      ]
+    },
+    {
       "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
       "related_ids": [
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
@@ -430,8 +442,8 @@
     {
       "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/refinement-loop-from-agent-logs",
       "related_ids": [
-        "fieldnote:2026-11-data-agent-semantic-refinement-loop",
-        "concept:agent-evaluation"
+        "concept:agent-evaluation",
+        "fieldnote:2026-11-data-agent-semantic-refinement-loop"
       ]
     },
     {
@@ -768,8 +780,8 @@
     {
       "url": "https://github.com/open-compass/AgentCompass/releases/tag/v1.1.2",
       "related_ids": [
-        "fieldnote:2026-11-agent-side-effect-aware-eval",
-        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
+        "fieldnote:2026-11-agent-side-effect-aware-eval"
       ]
     },
     {
@@ -1066,8 +1078,8 @@
       "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
       "related_ids": [
         "concept:agent-evaluation",
-        "concept:agent-observability-trace",
         "concept:sandbox",
+        "concept:agent-observability-trace",
         "debate:cot-as-safety-signal",
         "event:2026-10-29-openai-agent-monitoring"
       ]
@@ -1130,7 +1142,25 @@
       ]
     },
     {
+      "url": "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://opentelemetry.io/docs/concepts/instrumentation/telemetry-completeness/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
       "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "related_ids": [
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
+      ]
+    },
+    {
+      "url": "https://opentelemetry.io/docs/specs/otel/metrics/data-model/",
       "related_ids": [
         "fieldnote:2026-11-otel-agent-telemetry-contract"
       ]
@@ -1279,10 +1309,10 @@
     {
       "url": "https://www.agibot.com/article/231/detail/129.html",
       "related_ids": [
+        "concept:agent-evaluation",
         "concept:world-model",
         "event:2026-10-22-agibot-world-physical-reasoning",
-        "fieldnote:2026-11-agibot-physical-reasoning-data",
-        "concept:agent-evaluation"
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
       ]
     },
     {
@@ -1349,8 +1379,8 @@
       "related_ids": [
         "concept:agent-control-plane",
         "concept:agent-observability-trace",
-        "fieldnote:2026-11-agent-control-plane-fleet-contract",
-        "fieldnote:2026-11-orange-agent-soc-gitops-policy"
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy",
+        "fieldnote:2026-11-agent-control-plane-fleet-contract"
       ]
     },
     {
@@ -1517,9 +1547,9 @@
     {
       "url": "https://www.sqlite.org/lang_transaction.html",
       "related_ids": [
-        "fieldnote:2026-11-ai-finops-budget-enforcement",
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
-        "fieldnote:2026-11-production-data-agent-evidence-map"
+        "fieldnote:2026-11-production-data-agent-evidence-map",
+        "fieldnote:2026-11-ai-finops-budget-enforcement"
       ]
     },
     {

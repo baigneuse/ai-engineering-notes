@@ -4,7 +4,7 @@ title: "Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-20
 source_urls:
   - "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md"
   - "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md"
@@ -12,17 +12,62 @@ source_urls:
   - "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/"
   - "https://opentelemetry.io/docs/specs/semconv/gen-ai/openai/"
   - "https://opentelemetry.io/docs/concepts/sampling/"
+  - "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/"
+  - "https://opentelemetry.io/docs/concepts/instrumentation/telemetry-completeness/"
+  - "https://opentelemetry.io/docs/specs/otel/metrics/data-model/"
 related_ids:
   - "concept:agent-observability-trace"
   - "concept:agent-control-plane"
   - "debate:agent-control-plane-standard"
   - "fieldnote:2026-11-agent-control-plane-fleet-contract"
   - "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
-evidence_status: "research synthesis; local tests only where explicitly stated"
+evidence_status: "public source review; historical and 2026-12-20 synthetic Python tests recorded; full runtime lab not run; partial argument reconstruction"
 ---
 
 # Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用计数与成本对账
 
+## 阅读正文 · 2026-12-20：日志合规为什么不能证明任务完成？
+
+设一个研究 Agent 接受任务，模型调用失败后重试，再把成果交给审查 Agent。只要人工查看几个日志就能处理低频流程；然而当运行时不同，success 可能分别指执行返回、产物写入或消息送达。可共享的事件契约首先要解决的不是画图，而是明确每一个观察对象和业务边界。
+
+OpenTelemetry（OTel）用 trace 表示执行路径，span 表示路径中的操作，metrics 用于测量与聚合。GenAI semantic conventions 约束信号的结构与语义，而不会自动理解业务。12-07 的研究已区分逻辑推理操作、物理请求和副作用：两个逻辑操作可以产生三次计费请求；子 Agent 的独占调用不能再计入父级独占指标。未知不等于零。
+
+[2026-11-12 OTel 工程文章](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/) 的作者报告，多 Agent 可先定位框架扩展点，由工程师审查映射计划，再实现、测试并运行场景。其早期模型审查漏放违规信号，后来用 Weaver 对实际输出的 OTLP 数据进行规范校验，把失败反馈给实现角色；覆盖率报告和硬门分开。优先使用公开生命周期钩子，必要时才包装内部方法。该案例为作者实施报告；公开 runner 示例使用 OpenInference，不是 LoongSuite 插件的独立复现。封闭运行时内部没有暴露的事件，也不会因为更强的 Agent 而变得可观测。
+
+### 合规、完整性、业务结果是三种独立判断
+
+两项任务 J1、J2 被接受，J1 重试后完成，J2 等待。若完成记录丢失，剩余事件仍可符合规范。初始的“规范通过即可统一验收”推断应缩小：结构校验只评估收到的信号，不能证明应有信号齐备，更不能证明产物可读或外部写入获准。
+
+[OTel 遥测完整性指南](https://opentelemetry.io/docs/concepts/instrumentation/telemetry-completeness/)（2026-12-14 修订）给出工作量守恒的诊断思路。对同一批任务、同一窗口，设 R = 期初未完成 + 新接受 - 成功 - 最终失败 - 期末未完成。重试仍是同一任务；取消和过期应有明确的终态定义；业务完成期限与遥测到达期限分别设定。正常例 R=0+2−1−0−1=0。漏记成功得到 1；两个 worker 重复报告共享队列得到 −1。更重要的是，同时漏记 J1 的接受及完成，R 仍为零。因此守恒式只用于发现异常，任务 ID 集合与独立业务回执才提供另一条证据链。
+
+[OTel Metrics Data Model](https://opentelemetry.io/docs/specs/otel/metrics/data-model/) 区分累计和区间测量，要求每条 OTLP 指标流有一个逻辑写入者。合成累计序列 10、13、重启后 2，简单跨重启相减为 −8；已知新起点时可计算已观察的 3+2=5。未观察到的活动不能靠重启识别补造；多个写入者、未知起点或时间窗不一致仍须隔离。此前 12-07 对逻辑调用的具体定义保留为当时文档快照；本次发布复核直接打开 GenAI metrics 页面未成功，搜索索引可见调用归属说明，但不据此断言最新完整口径。
+
+### 论证档案：已记录的 12-20 Python 合成实验
+
+独立账本为 J1 成功、J2 等待；输入有两条 accepted、J1 两次 attempt 及一条 success。原研究记录七项预期断言通过，本次同步未重跑。
+
+| 情形 | 记录结果 |
+| --- | --- |
+| 正常事件类型和尝试计数 | 合法，2 次尝试 |
+| 漏成功事件 | 其余类型合法，R=1 |
+| 完整状态 | R=0 |
+| 共享队列重复汇总 | R=−1 |
+| 成对漏接受及成功 | R=0，ID 集合不符 |
+| 已知累计计数器重启 | 朴素差分 −8，观察增量 5 |
+| 延迟完成信号到达 | R 从 1 变为 0 |
+
+复现：用集合比较 accepted job IDs 与独立账本；按 R 公式检查区间；累计点 (epoch,value) 为 (0,10),(0,13),(20,2)，同一 epoch 做差、已知新 epoch 取新值。格式检查只针对合成事件类型，并非 Weaver/OTLP 验证。历史 9 项断言与本次 7 项是不同局部实验，不代表真实 SDK、Collector、双运行时、账单、业务审批或 16-fixture 完整实验已通过。
+
+### 可迁移的验证方式
+
+先记录稳定 job ID、attempt ID 和验收条件，再用版本化 adapters 映射观测事件。诊断 trace 可抽样；任务状态、审批、业务回执及实际费用由独立权威记录支持。用 mock 任务对漏记、重复、延迟、重启和无权副作用做故障注入；检查成果可读、信号可查及结构合规。任务 ID 放在受控 trace 或账本，避免高基数指标与敏感内容默认采集。监控链本身也需独立健康检查。成本以实际尝试、存储和人审为准，避免仅凭观测量判断效率。
+
+下一步：如何以最小独立证据集验证两个运行时的任务边界、调用归属和真实成本相同？这属于待执行验证。新论证及合成实验来自 12-20 的 AI 辅助研究；历史完整反论、原始实验脚本及精确历史锚点未取得，不虚构。阅读门静态检查与真实跨模型复用分开。
+
+
+---
+
+## 历史公开研究档案（截至 2026-12-07；其中的状态以当时为准）
 > 公开的技术研究记录。来源主张、可迁移方法、待执行实验及已执行实验的边界以正文为准。
 
 > 
@@ -95,8 +140,6 @@ Task + application-level job identity
 
 - Learn now：trace 与 metrics 的分母、parent/child 调用归属、采样与审计的区别。
 - Try now：本地 16-fixture lab，用 mock 两个 runtime 跑通调用计数、授权与账单对账。
-- Portfolio asset：可导出的 trace schema、版本化 adapter、独立 cost/effect ledger 及回归报告；实验执行后才可展示成绩。
-- Career relevance：AI Product / Data Product / FDE / Enterprise AI 的供应商可移植性、成本归因与生产质量验收。
 - Skip：没有真实吞吐需求先不部署复杂集中监控平台；不把 OTel 支持等同于统一治理或合规认证。
 
 ## Primary sources / reviewed 2026-11-24
@@ -133,4 +176,4 @@ Task + application-level job identity
 
 工程价值：把 logical operation、physical attempt、exported span、committed effect 四个 ID/分母分开；用独立账单和效果账本对账，而非由采样 trace 推算真实成本。质量门：稳定 operation identity、归属完整、重复 instrumentation 去重、失败逻辑调用保留；成本门：物理请求和实际结算独立归因，未知计费不填 0；审批门：独立授权记录与事务回执，诊断采样不能替代审计。失效模式：ID 冲突、重试漏计费用、跨进程丢 context、provider 内部工具不可见、采样偏差。参照 [OTel Sampling](https://opentelemetry.io/docs/concepts/sampling/)：head sampling 无法保证保留所有错误 trace，tail sampling 需要状态与资源；仍不能替代审计。
 
-Tool-specific: OTel metric names / omission rules. Transferable: 逻辑与物理身份分离、missingness、独立对账。Learn now：指标分母；Try now：真实 SDK 双 adapter 及 exporter 故障测试；Portfolio asset：Agent telemetry conformance suite；Career relevance：AI 平台/FinOps/数据产品；Skip：暂不购买监控平台。此次仅运行内存 Python 合成测试，未安装 SDK/Collector、未运行两种真实 runtime，未验证远端 propagation、审批或真实账单，原16-fixture计划尚未完成。保留历史设计和所有 Portable ID/关联。
+Tool-specific: OTel metric names / omission rules. Transferable: 逻辑与物理身份分离、missingness、独立对账。Learn now：指标分母；Try now：真实 SDK 双 adapter 及 exporter 故障测试；Skip：暂不购买监控平台。此次仅运行内存 Python 合成测试，未安装 SDK/Collector、未运行两种真实 runtime，未验证远端 propagation、审批或真实账单，原16-fixture计划尚未完成。保留历史设计和所有 Portable ID/关联。
