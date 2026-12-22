@@ -2045,11 +2045,14 @@
       "title": "Field Note — Agent Egress：Pipelock 的出口覆盖、策略执行与签名证据验收",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-21",
+      "last_reviewed": "2026-12-22",
       "source_urls": [
         "https://github.com/pipelab-org/pipelock",
         "https://github.com/pipelab-org/pipelock/releases/tag/v3.8.0",
-        "https://github.com/pipelab-org/pipelock/blob/main/docs/bypass-resistance.md"
+        "https://github.com/pipelab-org/pipelock/blob/main/docs/bypass-resistance.md",
+        "https://github.com/pipelab-org/pipelock/blob/main/docs/guides/receipt-verification.md",
+        "https://github.com/pipelab-org/pipelock/blob/main/docs/security/audit-packet-threat-model.md",
+        "https://pipelab.org/verify/"
       ],
       "related_ids": [
         "concept:agent-governance",
@@ -2058,7 +2061,7 @@
         "fieldnote:2026-11-agent-external-boundary-incident-analysis",
         "fieldnote:2026-11-agent-side-effect-aware-eval"
       ],
-      "evidence_status": "research synthesis with scoped experiments"
+      "evidence_status": "public implementation documentation reviewed; recorded local Ed25519/SHA-256 synthetic assertions 8/8 (2026-12-22), not rerun during publication; Pipelock integration and 24-fixture network matrix untested; historical argument anchors incomplete"
     },
     {
       "id": "fieldnote:2026-11-national-compute-dispatch-observability",
@@ -2678,5 +2681,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-21"
+  "last_synced_at": "2026-12-22"
 }
