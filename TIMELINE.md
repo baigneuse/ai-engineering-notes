@@ -74,8 +74,9 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 22 条
+### 2026-12 · 23 条
 
+- **2026-12-23** · [Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门](field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md) · fieldnote · Active
 - **2026-12-22** · [Field Note — Agent Egress：Pipelock 的出口覆盖、策略执行与签名证据验收](field-notes/fieldnote.2026-11-agent-egress-enforcement-receipt-gates.md) · fieldnote · Active
 - **2026-12-21** · [Field Note — 私有知识库→公开 GitHub：精选发布、授权与 CI 安全门](field-notes/fieldnote.2026-11-private-to-public-kb-publishing-gates.md) · fieldnote · Active
 - **2026-12-20** · [Field Note — OpenTelemetry GenAI：异构 Agent Trace、独占调用计数与成本对账](field-notes/fieldnote.2026-11-otel-agent-telemetry-contract.md) · fieldnote · Active
@@ -100,7 +101,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 47 条
+### 2026-11 · 46 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -137,7 +138,6 @@
 - **2026-11-15** · [Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计](field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md) · fieldnote · Active
 - **2026-11-12** · [Agentic RL](concepts/concept.agentic-rl.md) · concept · Active
 - **2026-11-12** · [Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍](field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md) · fieldnote · Active
-- **2026-11-12** · [Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门](field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md) · fieldnote · Active
 - **2026-11-11** · [Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门](field-notes/fieldnote.2026-11-alibaba-agent-security-center.md) · fieldnote · Active
 - **2026-11-09** · [Formal Verification / Lean](concepts/concept.formal-verification-lean.md) · concept · Active
 - **2026-11-09** · [Sandbox](concepts/concept.sandbox.md) · concept · Active

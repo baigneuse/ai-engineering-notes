@@ -2514,19 +2514,21 @@
       "title": "Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-12",
+      "last_reviewed": "2026-12-23",
       "source_urls": [
         "https://docs.qwenwork.cn/features/connectors",
         "https://www.aliyun.com/product/qwenwork",
         "https://qwenwork.cn/docs/features/extensions",
-        "https://learn.qwenwork.cn/docs/features/skills.html"
+        "https://learn.qwenwork.cn/docs/features/skills.html",
+        "https://docs.qwenwork.cn/features/skills",
+        "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
       ],
       "related_ids": [
         "concept:agent-control-plane",
         "concept:agent-governance",
         "concept:agent-evaluation"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "official source claims reviewed; recorded Python synthetic checks 8/8; product integration not tested"
     },
     {
       "id": "fieldnote:2026-11-alibaba-agent-security-center",
@@ -2681,5 +2683,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-22"
+  "last_synced_at": "2026-12-23"
 }

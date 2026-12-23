@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -428,6 +428,12 @@
     },
     {
       "url": "https://docs.qwenwork.cn/features/connectors",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
+      ]
+    },
+    {
+      "url": "https://docs.qwenwork.cn/features/skills",
       "related_ids": [
         "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
       ]
@@ -1042,6 +1048,12 @@
       "related_ids": [
         "debate:agent-control-plane-standard",
         "fieldnote:2026-11-agent-control-plane-fleet-contract"
+      ]
+    },
+    {
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+      "related_ids": [
+        "fieldnote:2026-11-qwenwork-skills-connectors-workflow"
       ]
     },
     {
