@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -796,7 +796,8 @@
         "concept:agent-control-plane",
         "concept:agent-observability-trace",
         "debate:agent-control-plane-standard",
-        "fieldnote:2026-11-otel-agent-telemetry-contract"
+        "fieldnote:2026-11-otel-agent-telemetry-contract",
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
       ]
     },
     {
@@ -945,6 +946,12 @@
     },
     {
       "url": "https://help.aliyun.com/zh/agentloop/support/faqs",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/agentloop/user-guide/code-evaluator",
       "related_ids": [
         "fieldnote:2026-11-alibaba-agentloop-eval-loop"
       ]
@@ -1350,6 +1357,12 @@
       "related_ids": [
         "event:2026-10-23-agibot-genie-studio-2-release",
         "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://www.alibabacloud.com/blog/deepseek-harness-evaluation-practice-based-on-alibaba-cloud-agentloop_603790",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
       ]
     },
     {

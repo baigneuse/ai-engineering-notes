@@ -2606,13 +2606,16 @@
       "title": "Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-12-14",
+      "last_reviewed": "2026-12-24",
       "source_urls": [
         "https://help.aliyun.com/en/agentloop/product-overview/what-is-agentloop",
         "https://help.aliyun.com/zh/agentloop/user-guide/evaluator/",
         "https://help.aliyun.com/zh/agentloop/support/faqs",
         "https://developer.aliyun.com/article/1758156",
-        "https://developer.aliyun.com/article/1751530"
+        "https://developer.aliyun.com/article/1751530",
+        "https://www.alibabacloud.com/blog/deepseek-harness-evaluation-practice-based-on-alibaba-cloud-agentloop_603790",
+        "https://help.aliyun.com/zh/agentloop/user-guide/code-evaluator",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md"
       ],
       "related_ids": [
         "concept:agent-observability-trace",
@@ -2622,7 +2625,7 @@
         "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
         "fieldnote:2026-11-agent-side-effect-aware-eval"
       ],
-      "evidence_status": "source-reviewed; synthetic Python experiment recorded (8/8); product integration and independent replication not performed"
+      "evidence_status": "official sources reviewed (original Chinese case inaccessible; English case accessible); recorded synthetic Python assertions 8/8 (2026-12-14) and 9/9 (2026-12-24); not rerun during publication; product integration and independent replication not performed"
     },
     {
       "id": "fieldnote:2026-11-loongsuite-pilot-agent-telemetry",
@@ -2683,5 +2686,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-23"
+  "last_synced_at": "2026-12-24"
 }
