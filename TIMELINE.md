@@ -76,6 +76,7 @@
 
 ### 2026-12 · 23 条
 
+- **2026-12-25** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
 - **2026-12-24** · [Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate](field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md) · fieldnote · Active
 - **2026-12-23** · [Field Note — QwenWork：Skills × Connectors 的企业办公 Agent 闭环与权限门](field-notes/fieldnote.2026-11-qwenwork-skills-connectors-workflow.md) · fieldnote · Active
 - **2026-12-22** · [Field Note — Agent Egress：Pipelock 的出口覆盖、策略执行与签名证据验收](field-notes/fieldnote.2026-11-agent-egress-enforcement-receipt-gates.md) · fieldnote · Active
@@ -88,7 +89,6 @@
 - **2026-12-16** · [Field Note — AI FinOps：Token 计价、真实账单对账与 Budget Hard-stop 验证](field-notes/fieldnote.2026-11-ai-finops-budget-enforcement.md) · fieldnote · Active
 - **2026-12-15** · [Data Agent：从线上 Trace 到业务语义层的闭环修正](field-notes/fieldnote.2026-11-data-agent-semantic-refinement-loop.md) · fieldnote
 
-- **2026-12-13** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
 - **2026-12-12** · [Field Note — Production Data Agent 证据地图：Ingestion→Governance→Metric Views→Genie 的采用边界](field-notes/fieldnote.2026-11-production-data-agent-evidence-map.md) · fieldnote · Active
 - **2026-12-10** · [Field Note — Agent Control Plane：声明式 Agent Fleet、身份边界与真实治理门](field-notes/fieldnote.2026-11-agent-control-plane-fleet-contract.md) · fieldnote · Active
 - **2026-12-07** · [Field Note — Clauditor：OCR 锚定的录屏剪辑流水线](field-notes/fieldnote.2026-12-clauditor-ocr-video.md) · fieldnote · Active

@@ -4,7 +4,7 @@ title: "Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-25
 source_urls:
   - "https://github.com/alibaba/loongsuite-pilot"
   - "https://github.com/alibaba/loongsuite-pilot/blob/main/docs/overview.md"
@@ -16,12 +16,76 @@ related_ids:
   - "concept:agent-evaluation"
   - "concept:ai-finops"
   - "fieldnote:2026-11-durable-agent-execution-idempotency-replay"
-evidence_status: "official-document-contract; local synthetic fault injection recorded (5/5); Pilot integration not tested"
+  - "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+evidence_status: "official-document-contract; local synthetic fault injection (5/5) and identity/counting (7/7) recorded; Pilot integration not tested"
 ---
 
 # Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门
 
 > 工程笔记精选公开。资料引用、厂商声明、建议实验与实际实测均保持来源与边界区分。
+
+## 2026-12-25 · 研究正文：事件有唯一 ID，为什么还会重复计数和串错任务？
+
+两个编码助手分别处理一个合成订单任务时，如果要比较每项任务的模型请求、工具执行和费用，原始日志格式不同只是第一层困难。LoongSuite Pilot 通过 hook、插件或增量日志读取将异构事件投影为统一观测结构。事件发生时间与采集时间必须分开，缺失 usage 不能解释成零费用。归一化不证明业务终态正确，也不等于安全拦截覆盖。
+
+### 从持久化交付到逻辑事件
+
+12 月 13 日的故障实验（下方历史档案）已经说明，游标、队列接收和 sink 持久化不是同一状态。2026-12-25 再核查 [Agent Onboarding](https://github.com/alibaba/loongsuite-pilot/blob/main/docs/agent-onboarding.md)（文档 blob `8762f32ffb5543a665122ea6b088e841da1fcedb`），项目仍将入队与持久化读取状态衔接，而不等待输出端确认；这是允许有限损失或重放的设计取舍，不是产品故障实测。低风险调试可接受明示的损失窗口，成本核算及审计则需要独立的持久化和对账合同。
+
+但即使所有记录都成功交付、每个记录 ID 都唯一，仍不能直接汇总为逻辑动作数。
+
+[Output Event Schema](https://github.com/alibaba/loongsuite-pilot/blob/main/docs/output-event-schema.md)（2026-12-25 复核，文档 blob `5b77a551f2f3297884dba9caf2e5b527d40bf005`）描述了一种向后兼容的输入事件投影。一个含输入消息的旧 `other` 记录可派生一个 `agent.input` 记录：两者 ID 不同，但属于同一输入；turn 边界仍由旧记录承载，trace 转换不计入兼容副本。不能把这类多重表示误判为同 ID 的传输重试。
+
+| 指标 | 合成情形的结果 | 粒度 |
+| --- | ---: | --- |
+| 不同物理 event ID | 2 | 记录 |
+| 规范逻辑输入 | 1 | 输入 |
+| turn start | 1 | turn 边界 |
+
+因此，保留原始记录，在版本化语义视图中明确哪种表示计入哪一指标。兼容期可以选择带输入的旧 other 作为计数视图，但需验证版本覆盖，不能推断所有未来输入都采用该表示。按文本 hash 合并不是安全替代：用户连续发送相同文本也可能是两个真实动作。按事件 ID 去重仍是交付层必要机制，只是不解决语义层问题。
+
+### 并发身份绑定
+
+另一种失效不改变总计数，却改变归属。设 A、B、C 请求交叠写入：
+
+| 请求 | session | turn | request |
+| --- | --- | --- | --- |
+| A | s1 | t1 | r1 |
+| B | s1 | t2 | r2 |
+| C | s2 | t1 | r1 |
+
+在 A 发送网络请求之前，若读取全局最后一条记录，就会把 C 的 span 关联到 A。即使 trace 结构合法、总费用不变，按任务汇总的成本、延迟与错误归因也会失真。官方 schema 对 Hermes / OpenClaw 描述的是逐请求匹配 session、turn 与相应 request/model-call ID，而不是读取最后一行；并行工具也需要稳定调用身份。委派任务在同一 worker session 中重用时，新的工作仍需独立 invocation ID。
+
+工程推导是将物理事件身份、逻辑操作身份与业务任务身份分别建模；匹配零条或多条时返回未匹配或冲突，而不是凭位置、时间近似或默认成功填值。具体字段随宿主和版本而变，示例元组不是所有系统的通用唯一键。工具执行语义与业务终态还需分别验证，参见 `fieldnote:2026-11-alibaba-agentloop-eval-loop`。
+
+### 已记录局部合成实验（7/7）
+
+2026-12-25 的研究记录中，AI 使用 Python 标准库构造上述三个请求，故意让不同 session 重用 turn/request ID；另构造两个不同 ID 的兼容输入记录，仅 other 带 start 标记。本轮公开同步没有重新运行实验。
+
+| 预期断言 | 记录观察 |
+| --- | --- |
+| 全局最后一条 vs 目标 A | 最后一条 C；完整匹配 A |
+| 同 session 的交叠 B | 匹配 B |
+| 不存在的 session | 0 个候选 |
+| 同身份存在两个不同 span | 2 个候选，不能唯一归属 |
+| 兼容输入按物理 ID 去重 | 2 |
+| canonical other 输入数 | 1 |
+| turn 起始标记数 | 1 |
+
+复现逻辑：对 A/B/C 逐条按 (session, turn, request) 过滤；插入第四条与 A 同元组而 span 不同的记录，检查候选数而非任取首条。对另一个 fixture 构造两个不同物理 ID、kind 分别为 other 和 agent.input，后者不带 start；分别检查 distinct ID、带输入的 canonical other 和 start 数量。七项断言包含预期冲突的正确识别。这不是 Pilot 转换器、真实 hook、collector、并行网络、隐私遮蔽或付费 API 的测试。原三任务集成方案仍未执行，12 月 13 日的 5/5 实验独立保留。
+
+### 迁移与下一问题
+
+工单系统也可能同时输出原始反馈和规范化消息，两个物理 ID 并不代表两次投诉。反之，直接以文本相同为去重条件也会吞掉真实重复投诉。可先以合成事件和本地文件构建 Trace Inspector：保留原始事件及版本、验证对应关系，单独报告逻辑计数、匹配率、冲突、观测缺失及已确认失败。真实账单和业务终态另行对账；采集资源和留存开销另行测量，hook 安装、历史正文读取和远端导出分别授权，默认最小化敏感内容。
+
+**下一步研究问题：** Agent 升级后一个逻辑动作有多种表示，怎样维护版本化语义映射，让原始证据、业务计数和真实账单都可独立对账？
+
+**证据及归属：** 项目行为为作者文档所述合同；合成反例与迁移推导来自 AI 研究记录，不代表用户完成过产品部署。历史原始材料、精确锚点和用户反论缺失，不补造；当前文档主分支可变，保留本轮读到的 blob SHA，不将复核日当作功能发行日期。真实跨模型复用仍未验证。
+
+---
+
+## 历史档案：2026-11-10 与 2026-12-13
+
 
 > 
 **历史队列复核：2026-11-10｜证据：官方开源仓库与技术文档（A，项目能力声明；未独立实测）**
@@ -95,7 +159,7 @@ Pilot 可将 local-first 采集与远端观察后台拆开；HTTP/SLS/OTLP 是�
 
 - **Learn now：高。**先学 telemetry schema、span 关联和缺失值语义。
 - **Try now：低至中。**资源受限时，不建议常驻更多进程；在隔离环境试验更合理。
-- **Portfolio asset：中高。**可做 Agent Trace Inspector，比较多种编码助手的工具轨迹、重试与成本覆盖率。
+- **可迁移实践：**可做 Agent Trace Inspector，比较多种编码助手的工具轨迹、重试与成本覆盖率。
 - **工程关联：**连接 AI 运维、评测、治理与成本管理。
 - **Skip：跳过盲目全量记录私有 Prompt、把 Star/营销表述当性能证据、急于连接 SLS 收费服务。**
 
