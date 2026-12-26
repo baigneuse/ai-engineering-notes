@@ -2537,19 +2537,21 @@
       "title": "Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-11",
+      "last_reviewed": "2026-12-26",
       "source_urls": [
         "https://help.aliyun.com/zh/asc/user-guide/agent-oop",
         "https://help.aliyun.com/zh/asc/user-guide/skills-detection-1",
         "https://help.aliyun.com/zh/asc/product-overview/billing-overview",
-        "https://help.aliyun.com/zh/security-center/user-guide/buy-agentic-soc"
+        "https://help.aliyun.com/zh/security-center/user-guide/buy-agentic-soc",
+        "https://help.aliyun.com/zh/asc/agent-oop"
       ],
       "related_ids": [
         "concept:agent-governance",
         "concept:agent-observability-trace",
-        "concept:ai-finops"
+        "concept:ai-finops",
+        "fieldnote:2026-11-agent-egress-enforcement-receipt-gates"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "official documentation reviewed; recorded Decimal and set-based synthetic assertions 7/7 on 2026-12-26, not rerun during publication; billing and product integration unverified; historical anchors missing"
     },
     {
       "id": "fieldnote:2026-11-anolisa-runtime-tokenless",
@@ -2687,5 +2689,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-25"
+  "last_synced_at": "2026-12-26"
 }

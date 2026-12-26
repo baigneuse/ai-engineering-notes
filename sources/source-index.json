@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-26",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -960,6 +960,12 @@
       "url": "https://help.aliyun.com/zh/agentloop/user-guide/evaluator/",
       "related_ids": [
         "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/asc/agent-oop",
+      "related_ids": [
+        "fieldnote:2026-11-alibaba-agent-security-center"
       ]
     },
     {
