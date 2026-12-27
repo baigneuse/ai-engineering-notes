@@ -74,8 +74,9 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 24 条
+### 2026-12 · 25 条
 
+- **2026-12-27** · [Field Note — AI-Ready 行业数据集：质量、授权、模型反馈与订阅化价值门](field-notes/fieldnote.2026-11-ai-ready-dataset-quality-value-gates.md) · fieldnote · Active
 - **2026-12-26** · [Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门](field-notes/fieldnote.2026-11-alibaba-agent-security-center.md) · fieldnote · Active
 - **2026-12-25** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
 - **2026-12-24** · [Field Note — Alibaba AgentLoop：Trace→Dataset→Evaluator→Regression Gate](field-notes/fieldnote.2026-11-alibaba-agentloop-eval-loop.md) · fieldnote · Active
@@ -102,7 +103,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 45 条
+### 2026-11 · 44 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -126,7 +127,6 @@
 - **2026-11-19** · [Field Note — 全国一体化算力网：监测、调度、结算与算电协同的验证边界](field-notes/fieldnote.2026-11-national-compute-dispatch-observability.md) · fieldnote · Active
 - **2026-11-18** · [Evidence Sufficiency](concepts/concept.evidence-sufficiency.md) · concept · Active
 - **2026-11-18** · [Context Engineering](concepts/concept.context-engineering.md) · concept · Active
-- **2026-11-18** · [Field Note — AI-Ready 行业数据集：质量、授权、模型反馈与订阅化价值门](field-notes/fieldnote.2026-11-ai-ready-dataset-quality-value-gates.md) · fieldnote · Active
 - **2026-11-18** · [Field Note — 工业 AI 安全三层评测：模型×应用×业务与复测闭环](field-notes/fieldnote.2026-11-industrial-ai-three-tier-safety-eval.md) · fieldnote · Active
 - **2026-11-17** · [Field Note — Orange Innovation：Agent SOC 的 Policy-as-Code、GitOps 与 Human-in-the-Loop](field-notes/fieldnote.2026-11-orange-agent-soc-gitops-policy.md) · fieldnote · Active
 - **2026-11-16** · [When does model-tiered agent orchestration outperform a single-model workflow?](debates/debate.agent-swarm-vs-single-model-economics.md) · debate · Open

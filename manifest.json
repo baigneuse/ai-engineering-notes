@@ -2138,10 +2138,12 @@
       "title": "Field Note — AI-Ready 行业数据集：质量、授权、模型反馈与订阅化价值门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-18",
+      "last_reviewed": "2026-12-27",
       "source_urls": [
         "https://www.nda.gov.cn/sjj/zwgk/zcfb/0608/20260608172117399715004_pc.html",
-        "https://www.nda.gov.cn/sjj/zwgk/tzgg/0402/20260402185936591334673_pc.html"
+        "https://www.nda.gov.cn/sjj/zwgk/tzgg/0402/20260402185936591334673_pc.html",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+        "https://scikit-learn.org/stable/modules/cross_validation.html"
       ],
       "related_ids": [
         "concept:evidence-sufficiency",
@@ -2149,7 +2151,7 @@
         "concept:agent-evaluation",
         "event:2026-06-03-nda-industry-datasets-implementation"
       ],
-      "evidence_status": "research synthesis with scoped experiments"
+      "evidence_status": "official policy and technical documentation reviewed; Python synthetic assertions 6/6 rerun 2026-12-27; no real model training or production validation; historical argument backfill partial"
     },
     {
       "id": "fieldnote:2026-11-industrial-ai-three-tier-safety-eval",
@@ -2689,5 +2691,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-26"
+  "last_synced_at": "2026-12-27"
 }

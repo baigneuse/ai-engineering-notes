@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -1268,6 +1268,18 @@
       "url": "https://safeguards.anthropic.com/2026/siren/",
       "related_ids": [
         "event:2026-11-24-anthropic-siren"
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "related_ids": [
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+      "related_ids": [
+        "fieldnote:2026-11-ai-ready-dataset-quality-value-gates"
       ]
     },
     {
