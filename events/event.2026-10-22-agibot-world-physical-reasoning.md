@@ -5,19 +5,36 @@ type: event
 category: ["World Models / Robotics"]
 status: "Confirmed"
 event_date: 2026-10-22
-last_reviewed: 2026-11-15
+last_reviewed: 2026-12-28
 source_urls:
   - "https://www.agibot.com/article/231/detail/129.html"
   - "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026"
   - "https://github.com/OpenDriveLab/AgiBot-World"
+  - "https://www.agibot.com/news/newsroom/post-129"
+  - "https://www.agibot.com.cn/article/315/detail/253.html"
 related_ids:
   - "concept:world-model"
   - "concept:agent-evaluation"
   - "fieldnote:2026-11-agibot-physical-reasoning-data"
+  - "debate:world-model-vs-physical-simulator"
 evidence_strength: "A — Primary / formal"
 evidence_type: "Verified fact"
 source_type: "Official"
 ---
+
+# AGIBOT WORLD 2026 Release 4 opens Physical Reasoning dataset
+
+## 来源更正｜2026-12-28
+
+旧公告链接本轮主库记录无法访问；现行[英文新闻室](https://www.agibot.com/news/newsroom/post-129) 已独立复核。网页发布时间为 2026-10-23，正文宣布日期为 2026-10-22，因此 Event Date 保持 10-22。[中文说明](https://www.agibot.com.cn/article/315/detail/253.html) 为主库记录的补充来源，本轮公开复核直开失败，不能视为独立确认。
+
+英文公告详细列出九项核心推理能力，并在导语中另提十余类推理情景；二者分类口径不同，不作为实测覆盖率。其设计同时记录目标、任务进度、操作和结果，成功及错误片段的权重安排为发布方说明，不是模型成功率。[数据卡](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026) 仍标示 CC BY-NC-SA 4.0；通用结构和许可不能证明每个 Release 4 文件的实际标注质量或商用权利。
+
+合读：`fieldnote:2026-11-agibot-physical-reasoning-data` 区分运行时观察、历史与独立真值；`debate:world-model-vs-physical-simulator` 讨论物理隐藏参数和决策误差。此页仅作为发布证据入口，未下载 Release 4 样本、独立核验训练表现或运行真实机器人。
+
+---
+
+## 历史公开档案（保留原判断）
 
 # AGIBOT WORLD 2026 Release 4 opens Physical Reasoning dataset
 

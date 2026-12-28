@@ -348,14 +348,17 @@
       "title": "Agent Memory",
       "category": "Context / Memory / RAG",
       "status": "Active",
-      "last_reviewed": "2026-11-09",
+      "last_reviewed": "2026-12-27",
       "source_urls": [
-        "https://aliyun.github.io/ai-agent-handbook/en/"
+        "https://aliyun.github.io/ai-agent-handbook/en/",
+        "https://aliyun.github.io/ai-agent-handbook/en/cases/chapter-25/agent-memory.html",
+        "https://arxiv.org/abs/2410.10813",
+        "https://github.com/xiaowu0162/LongMemEval"
       ],
       "related_ids": [
         "event:2026-09-22-alibaba-ai-agent-handbook"
       ],
-      "evidence_status": "source-based research"
+      "evidence_status": "source-reviewed; synthetic temporal and authority microtest rerun 2026-12-28; natural-language extraction not tested"
     },
     {
       "id": "concept:agent-loop",
@@ -550,15 +553,19 @@
       "title": "Can generative world models replace physical simulators?",
       "category": "World Models / Robotics",
       "status": "Open",
-      "last_reviewed": "2026-11-09",
+      "last_reviewed": "2026-12-28",
       "source_urls": [
-        "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+        "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+        "https://arxiv.org/html/2601.21282v2"
       ],
       "related_ids": [
-        "concept:world-model"
+        "concept:world-model",
+        "event:2026-10-27-genie-4",
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
       ],
       "evidence_strength": "B — Strong but incomplete",
-      "evidence_status": "open methodological debate"
+      "evidence_status": "open methodological debate; idealized friction calculation rerun 2026-12-28; no product or robot validation"
     },
     {
       "id": "debate:model-vs-harness-capability",
@@ -1375,16 +1382,19 @@
       ],
       "status": "Confirmed",
       "event_date": "2026-10-22",
-      "last_reviewed": "2026-11-15",
+      "last_reviewed": "2026-12-28",
       "source_urls": [
         "https://www.agibot.com/article/231/detail/129.html",
         "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
-        "https://github.com/OpenDriveLab/AgiBot-World"
+        "https://github.com/OpenDriveLab/AgiBot-World",
+        "https://www.agibot.com/news/newsroom/post-129",
+        "https://www.agibot.com.cn/article/315/detail/253.html"
       ],
       "related_ids": [
         "concept:world-model",
         "concept:agent-evaluation",
-        "fieldnote:2026-11-agibot-physical-reasoning-data"
+        "fieldnote:2026-11-agibot-physical-reasoning-data",
+        "debate:world-model-vs-physical-simulator"
       ],
       "evidence_strength": "A — Primary / formal",
       "evidence_type": "Verified fact",
@@ -2327,17 +2337,19 @@
       "title": "Field Note — Simon Willison Beep Locator: sensing agent with real-world validation",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-27",
       "source_urls": [
         "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
-        "https://github.com/simonw/beep-locator"
+        "https://github.com/simonw/beep-locator",
+        "https://www.cs.purdue.edu/homes/chunyi/pubs/sensys106-beepbeep.pdf",
+        "https://www.microsoft.com/en-us/research/publication/beepbeep-a-high-accuracy-acoustic-ranging-system-using-cots-mobile-devices/?lang=zh-cn"
       ],
       "related_ids": [
         "concept:agent-harness",
         "concept:agent-evaluation",
         "concept:agent-observability-trace"
       ],
-      "evidence_status": "source-based research with scoped experiments"
+      "evidence_status": "first-person public case; synthetic geometric counterexample rerun 2026-12-28; no audio or hardware reproduction"
     },
     {
       "id": "fieldnote:2026-11-agibot-physical-reasoning-data",
@@ -2346,18 +2358,21 @@
       "title": "Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-15",
+      "last_reviewed": "2026-12-28",
       "source_urls": [
         "https://www.agibot.com/article/231/detail/129.html",
         "https://github.com/OpenDriveLab/AgiBot-World",
-        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026"
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+        "https://www.agibot.com/news/newsroom/post-129",
+        "https://www.agibot.com.cn/article/315/detail/253.html"
       ],
       "related_ids": [
         "concept:world-model",
         "concept:agent-evaluation",
-        "event:2026-10-22-agibot-world-physical-reasoning"
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "debate:world-model-vs-physical-simulator"
       ],
-      "evidence_status": "source-based research with scoped experiments"
+      "evidence_status": "source-reviewed design; synthetic example only; Release 4 sample audit and policy evaluation not run"
     },
     {
       "id": "fieldnote:2026-11-agent-control-plane-fleet-contract",
@@ -2691,5 +2706,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-27"
+  "last_synced_at": "2026-12-28"
 }

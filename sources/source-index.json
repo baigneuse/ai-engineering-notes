@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -45,14 +45,20 @@
     {
       "url": "https://aliyun.github.io/ai-agent-handbook/en/",
       "related_ids": [
-        "concept:ai-finops",
         "concept:agent-control-plane",
-        "concept:agent-runtime",
         "concept:agent-harness",
         "concept:agent-memory",
+        "concept:agent-runtime",
+        "concept:ai-finops",
         "concept:context-engineering",
         "debate:agent-control-plane-standard",
         "event:2026-09-22-alibaba-ai-agent-handbook"
+      ]
+    },
+    {
+      "url": "https://aliyun.github.io/ai-agent-handbook/en/cases/chapter-25/agent-memory.html",
+      "related_ids": [
+        "concept:agent-memory"
       ]
     },
     {
@@ -65,6 +71,12 @@
       "url": "https://allenai.org/blog/molmo3",
       "related_ids": [
         "event:2026-12-03-molmo3-spatial-grounding"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2410.10813",
+      "related_ids": [
+        "concept:agent-memory"
       ]
     },
     {
@@ -127,6 +139,12 @@
       "url": "https://arxiv.org/html/2503.24278v2",
       "related_ids": [
         "fieldnote:2026-11-agibot-genie-studio-ops-flywheel"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2601.21282v2",
+      "related_ids": [
+        "debate:world-model-vs-physical-simulator"
       ]
     },
     {
@@ -786,8 +804,8 @@
     {
       "url": "https://github.com/open-compass/AgentCompass/releases/tag/v1.1.2",
       "related_ids": [
-        "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
-        "fieldnote:2026-11-agent-side-effect-aware-eval"
+        "fieldnote:2026-11-agent-side-effect-aware-eval",
+        "fieldnote:2026-11-agentcompass-reproducible-agent-eval"
       ]
     },
     {
@@ -796,8 +814,8 @@
         "concept:agent-control-plane",
         "concept:agent-observability-trace",
         "debate:agent-control-plane-standard",
-        "fieldnote:2026-11-otel-agent-telemetry-contract",
-        "fieldnote:2026-11-alibaba-agentloop-eval-loop"
+        "fieldnote:2026-11-alibaba-agentloop-eval-loop",
+        "fieldnote:2026-11-otel-agent-telemetry-contract"
       ]
     },
     {
@@ -906,6 +924,12 @@
       "url": "https://github.com/wrong-nebula/forma",
       "related_ids": [
         "fieldnote:2026-12-forma-agent-native-geometry"
+      ]
+    },
+    {
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "related_ids": [
+        "concept:agent-memory"
       ]
     },
     {
@@ -1115,8 +1139,8 @@
       "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
       "related_ids": [
         "concept:agent-evaluation",
-        "concept:sandbox",
         "concept:agent-observability-trace",
+        "concept:sandbox",
         "debate:cot-as-safety-signal",
         "event:2026-10-29-openai-agent-monitoring"
       ]
@@ -1355,6 +1379,13 @@
       ]
     },
     {
+      "url": "https://www.agibot.com.cn/article/315/detail/253.html",
+      "related_ids": [
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
       "url": "https://www.agibot.com.cn/article/315/detail/254.html",
       "related_ids": [
         "event:2026-10-23-agibot-genie-studio-2-release",
@@ -1366,6 +1397,13 @@
       "related_ids": [
         "concept:agent-evaluation",
         "concept:world-model",
+        "event:2026-10-22-agibot-world-physical-reasoning",
+        "fieldnote:2026-11-agibot-physical-reasoning-data"
+      ]
+    },
+    {
+      "url": "https://www.agibot.com/news/newsroom/post-129",
+      "related_ids": [
         "event:2026-10-22-agibot-world-physical-reasoning",
         "fieldnote:2026-11-agibot-physical-reasoning-data"
       ]
@@ -1440,8 +1478,14 @@
       "related_ids": [
         "concept:agent-control-plane",
         "concept:agent-observability-trace",
-        "fieldnote:2026-11-orange-agent-soc-gitops-policy",
-        "fieldnote:2026-11-agent-control-plane-fleet-contract"
+        "fieldnote:2026-11-agent-control-plane-fleet-contract",
+        "fieldnote:2026-11-orange-agent-soc-gitops-policy"
+      ]
+    },
+    {
+      "url": "https://www.cs.purdue.edu/homes/chunyi/pubs/sensys106-beepbeep.pdf",
+      "related_ids": [
+        "fieldnote:2026-11-simon-beep-locator-agent-loop"
       ]
     },
     {
@@ -1520,6 +1564,12 @@
       "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
       "related_ids": [
         "fieldnote:2026-11-enterprise-agent-roi-evidence-gates"
+      ]
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/beepbeep-a-high-accuracy-acoustic-ranging-system-using-cots-mobile-devices/?lang=zh-cn",
+      "related_ids": [
+        "fieldnote:2026-11-simon-beep-locator-agent-loop"
       ]
     },
     {
@@ -1608,9 +1658,9 @@
     {
       "url": "https://www.sqlite.org/lang_transaction.html",
       "related_ids": [
+        "fieldnote:2026-11-ai-finops-budget-enforcement",
         "fieldnote:2026-11-durable-agent-execution-idempotency-replay",
-        "fieldnote:2026-11-production-data-agent-evidence-map",
-        "fieldnote:2026-11-ai-finops-budget-enforcement"
+        "fieldnote:2026-11-production-data-agent-evidence-map"
       ]
     },
     {

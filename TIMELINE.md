@@ -74,8 +74,12 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 25 条
+### 2026-12 · 29 条
 
+- **2026-12-28** · [Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计](field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md) · fieldnote · Active
+- **2026-12-28** · [Can generative world models replace physical simulators?](debates/debate.world-model-vs-physical-simulator.md) · debate · Open
+- **2026-12-27** · [Field Note — Simon Willison Beep Locator: sensing agent with real-world validation](field-notes/fieldnote.2026-11-simon-beep-locator-agent-loop.md) · fieldnote · Active
+- **2026-12-27** · [Agent Memory](concepts/concept.agent-memory.md) · concept · Active
 - **2026-12-27** · [Field Note — AI-Ready 行业数据集：质量、授权、模型反馈与订阅化价值门](field-notes/fieldnote.2026-11-ai-ready-dataset-quality-value-gates.md) · fieldnote · Active
 - **2026-12-26** · [Field Note — 阿里云 Agent 安全中心：多层审计、执行保护与真实成本门](field-notes/fieldnote.2026-11-alibaba-agent-security-center.md) · fieldnote · Active
 - **2026-12-25** · [Field Note — LoongSuite Pilot：跨 Coding Agent 采集、隐私与追踪质量门](field-notes/fieldnote.2026-11-loongsuite-pilot-agent-telemetry.md) · fieldnote · Active
@@ -103,7 +107,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 44 条
+### 2026-11 · 40 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -135,17 +139,13 @@
 - **2026-11-16** · [Field Note — Human-curated AI PRs: concise review surface and trace appendix](field-notes/fieldnote.2026-11-simon-human-curated-ai-pr.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — ZONOS3-Mini: local multilingual TTS and voice QA protocol](field-notes/fieldnote.2026-11-zonos3-mini-tts-runtime.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — FlashStates: checkpoint placement and repeatable inference benchmark](field-notes/fieldnote.2026-11-flashstates-checkpoint-benchmark.md) · fieldnote · Active
-- **2026-11-16** · [Field Note — Simon Willison Beep Locator: sensing agent with real-world validation](field-notes/fieldnote.2026-11-simon-beep-locator-agent-loop.md) · fieldnote · Active
-- **2026-11-15** · [Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计](field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md) · fieldnote · Active
 - **2026-11-12** · [Agentic RL](concepts/concept.agentic-rl.md) · concept · Active
 - **2026-11-12** · [Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍](field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md) · fieldnote · Active
 - **2026-11-09** · [Formal Verification / Lean](concepts/concept.formal-verification-lean.md) · concept · Active
 - **2026-11-09** · [Sandbox](concepts/concept.sandbox.md) · concept · Active
-- **2026-11-09** · [Agent Memory](concepts/concept.agent-memory.md) · concept · Active
 - **2026-11-09** · [Agent Loop](concepts/concept.agent-loop.md) · concept · Active
 - **2026-11-09** · [Does formal verification equal scientific acceptance?](debates/debate.formal-verification-vs-scientific-acceptance.md) · debate · Open
 - **2026-11-09** · [Can chain-of-thought be trusted as a safety signal?](debates/debate.cot-as-safety-signal.md) · debate · Open
-- **2026-11-09** · [Can generative world models replace physical simulators?](debates/debate.world-model-vs-physical-simulator.md) · debate · Open
 - **2026-11-09** · [How much Agent capability comes from the model versus the harness?](debates/debate.model-vs-harness-capability.md) · debate · Open
 - **2026-11-09** · [When should an AI abstain instead of answering?](debates/debate.ai-abstention-threshold.md) · debate · Open
 - **2026-11-09** · [Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流](field-notes/fieldnote.2026-11-eian-video-workflow.md) · fieldnote · Active
