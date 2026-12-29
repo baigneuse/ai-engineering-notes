@@ -2508,7 +2508,7 @@
       "title": "Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-12",
+      "last_reviewed": "2026-12-29",
       "source_urls": [
         "https://www.kimi.com/news/kimi-k3-open-source",
         "https://github.com/MoonshotAI/Kimi-K3",
@@ -2522,7 +2522,7 @@
         "concept:ai-finops",
         "concept:agent-evaluation"
       ],
-      "evidence_status": "documented research with scoped validation"
+      "evidence_status": "source-reviewed; 6 synthetic Python assertions rerun; GPU and environment integration untested"
     },
     {
       "id": "fieldnote:2026-11-qwenwork-skills-connectors-workflow",
@@ -2677,13 +2677,18 @@
       "title": "Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-09",
+      "last_reviewed": "2026-12-29",
       "source_urls": [
         "https://xarticles.io/articles/claude-code-codex-seedance-ai",
-        "https://chunduai.com/tutorials/claude-code-seedance-video"
+        "https://chunduai.com/tutorials/claude-code-seedance-video",
+        "https://x.com/EianLu/status/2118317430665613741",
+        "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
       ],
-      "related_ids": [],
-      "evidence_status": "public-source workflow synthesis"
+      "related_ids": [
+        "concept:ai-finops",
+        "concept:agent-evaluation"
+      ],
+      "evidence_status": "third-party single-shot report; 5 synthetic cost assertions rerun; original full text and actual video workflow unverified"
     }
   ],
   "public_snapshot": {
@@ -2706,5 +2711,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-28"
+  "last_synced_at": "2026-12-29"
 }

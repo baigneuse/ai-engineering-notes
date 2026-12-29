@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -241,6 +241,12 @@
       "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
       "related_ids": [
         "fieldnote:2026-11-anolisa-runtime-tokenless"
+      ]
+    },
+    {
+      "url": "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api",
+      "related_ids": [
+        "fieldnote:2026-11-eian-video-workflow"
       ]
     },
     {
@@ -1679,6 +1685,12 @@
       "url": "https://www.zyphra.com/our-work/zonos3-mini",
       "related_ids": [
         "fieldnote:2026-11-zonos3-mini-tts-runtime"
+      ]
+    },
+    {
+      "url": "https://x.com/EianLu/status/2118317430665613741",
+      "related_ids": [
+        "fieldnote:2026-11-eian-video-workflow"
       ]
     },
     {

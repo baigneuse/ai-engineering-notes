@@ -4,14 +4,74 @@ title: "Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-11-09
+last_reviewed: 2026-12-29
 source_urls:
   - "https://xarticles.io/articles/claude-code-codex-seedance-ai"
   - "https://chunduai.com/tutorials/claude-code-seedance-video"
+  - "https://x.com/EianLu/status/2118317430665613741"
+  - "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
 related_ids:
-  []
-evidence_status: "public-source workflow synthesis; cost and quality not independently benchmarked"
+  - "concept:ai-finops"
+  - "concept:agent-evaluation"
+evidence_status: "third-party single-shot report; 5 synthetic cost assertions rerun; original full text and actual video workflow unverified"
 ---
+
+# 审核比重拍还贵：多模型视频工作流究竟在优化什么？
+
+2026-12-29 · 研究深化；原 2026-11-09 公开笔记保留于文末。
+
+设想一段五秒海边动画：猫在台阶上听到海鸥叫声，耳朵动一下，镜头缓慢推近。角色是否一致可以在静帧阶段发现，但动作自然程度、镜头节奏与音画同步要等视频生成后才能判断。问题不是增加多少个审核 Agent，而是哪一种错误能在哪个阶段被可靠地发现。
+
+## 从提示词转向制作合同
+
+Eian 2026-11-05 分享了 Claude Code、Codex、Seedance 与代码后期的分工（[文章索引](https://xarticles.io/articles/claude-code-codex-seedance-ai)，[原帖](https://x.com/EianLu/status/2118317430665613741)；本轮索引仅可见引言，原帖无法直接读取）。其流程细节主要由 [11-06 的第三方单镜头复现](https://chunduai.com/tutorials/claude-code-seedance-video) 支持。分镜明确角色、视角与动作，首尾帧固定可见状态，文字约束中间过程，成片才是最终验收对象。
+
+两幅各自正确的图片也可能对应不同的运动解释：角色移动与摄影机变焦有时会产生相似的位置变化。复现者报告，审核 Agent 对镜头推近方向曾作出相反判断；使用本地测量工具之后才解决该问题。复现者还遇到原定图像工具不可用的情况，改用图像 API。这既是评审证据不足的例子，也是工具可用性与宿主配置不同的反例，不是全部工作流的独立实证。
+
+可计算的命题应该由确定性测量支持，风格与叙事仍需要判断。审核角色默认只读已批准素材，必要时在隔离位置运行计算；制作角色另行获得生成与写入授权。成片由独立视角观看、试听，抽帧不能验证全部运动和声音。
+
+## 什么时候前置审核反而不划算？
+
+旧笔记强调把错误留在便宜的阶段修正。但第三方报告的一次实验中，四轮审核估算为 1.37 美元，Seedance 2.5 单次生成约 1.17 美元。这是特定历史实验的估算和报告，非当前报价或本研究实付账单。它显示前置审核本身也可能是昂贵的工作。
+
+构造一个简化模型。单次生成成本 c；未审核的每次失败概率 p；一次性审核费用 a；审核后失败概率 q。假定独立重试直至成功、单次价格固定，且失败只产生重新生成成本：
+
+- 不审核：c / (1-p)。
+- 审核：a + c / (1-q)。
+
+取报告中的 a=1.37、c=1.17，并**假设** q=0.2，则审核路线期望费用为 2.8325 美元。若 p=0.5，不审核只需期望 2.34 美元；若 p=0.7，则需 3.90 美元。由两式相等可解得临界 p 约 58.7%。失败概率完全是假设，不是视频实验测得的成功率。
+
+因此，“更早检查”只是候选策略，审核要减少足够多的返工才有成本收益。若重试相关、审核每次都收费、质量标准变化、有重试上限或时间损失显著，上式不再足够；应按实际条件重新建模。
+
+可以先检查尺寸、素材版本、可测的帧对齐和明确约束，再将剩余问题交给主观审核。审稿循环要有预算、轮次上限和独立的付费批准。记录实际支出与素材版本，才能判断审核是否在改善生产而非制造额外工作。
+
+## 从视频迁移到其他工程
+
+例如数据库发布前，重复阅读 SQL 并不能替代固定输入的查询回归测试；需求中不明确的业务口径又不能只靠测试解决。应按错误类型选择证据：可测的实现错误、需要领域判断的规格错误和只有运行后才能观察的结果错误。下一次研究应估计各类审核能减少多少返工，而非单纯统计审核通过次数。
+
+## 论证演化与复现
+
+旧 11-09 笔记提出分阶段质检与独立终审。原作者的工作流、第三方的单镜头报告、本次 AI 提出的费用反例与概率模型是不同证据层。历史精确锚点及原始作者全文未恢复，不将新增推导归给原作者或读者。旧档案中“越早越省”是需要限定的经验法则，不是普适定理。
+
+本次公开同步独立复跑 Python Decimal 算例，5/5 断言通过：
+
+```python
+from decimal import Decimal as D
+c, a = D('1.17'), D('1.37')
+cost = lambda p, g: g + c / (1 - p)
+assert a > c
+assert cost(D('.2'), a) > cost(D('.5'), D(0))
+assert cost(D('.2'), a) < cost(D('.7'), D(0))
+assert cost(D('.2'), a) == D('2.8325')
+assert a / c > D(1)
+print(1 - c / cost(D('.2'), a))
+```
+
+未生成视频、调用模型 API 或检查真实账单，未复现整片、多 Agent 协作或进行独立观众验收。[BytePlus API 文档](https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api) 本次仅能确认页面及更新日期，不能核对当前参数及价格。原文索引、第三方报告及未能打开的历史原帖均保留来源状态。
+
+## 历史档案｜2026-11-09（旧公开版保留）
+
+以下为原有研究记录，其中关于越早检查越节约的论断由上文补充成本反例。
 
 # Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流
 
@@ -104,13 +164,13 @@ $$
 
 ### Try now — 中高
 
-如果以后做作品集演示、创作项目或产品介绍视频，可以直接借用“脚本 → 静帧 → 视频 → 代码后期”的方法，不需要一开始就投入大量视频抽卡成本。
+制作通用演示或产品介绍视频时，可以直接借用“脚本 → 静帧 → 视频 → 代码后期”的方法，不需要一开始就投入大量视频抽卡成本。
 
-### Portfolio / 个人资产 — 高
+### 可复用工程模式
 
 可以把这套模式迁移成一个更通用的 **Cost-aware Agent Workflow Pattern**，加入现有 Agent Eval / Governance 研究：每个 stage 设置质量门、成本门和人工审批。
 
-### Career relevance — 高
+### 系统设计价值
 
 它非常适合解释 **AI 企画不等于选一个模型**：真正产生 ROI 的 often 是任务拆解、模型路由、质量门、成本控制和 human approval 的组合。
 
