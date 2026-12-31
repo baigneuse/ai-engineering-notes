@@ -1,6 +1,6 @@
 {
   "schema_version": "portable-source-index-v1",
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-31",
   "sources": [
     {
       "url": "http://urlquery.net",
@@ -1579,6 +1579,12 @@
       ]
     },
     {
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_1e5f954ec70a44499acf63655c34b35e.html",
+      "related_ids": [
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
       "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_a4acff07e134447fbe7bbeb486df3ea6.html",
       "related_ids": [
         "event:2026-10-16-china-ai-technology-export-draft-registration"
@@ -1597,6 +1603,12 @@
       ]
     },
     {
+      "url": "https://www.nber.org/papers/w33795",
+      "related_ids": [
+        "fieldnote:2026-11-enterprise-agent-roi-evidence-gates"
+      ]
+    },
+    {
       "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/0828/20260828204453751416091_pc.html",
       "related_ids": [
         "event:2026-08-28-national-compute-dispatch-platform",
@@ -1604,9 +1616,21 @@
       ]
     },
     {
+      "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1229/20261229211208326345812_pc.html",
+      "related_ids": [
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
       "url": "https://www.nda.gov.cn/sjj/swdt/xwfb/0912/20260912153754624614528_pc.html",
       "related_ids": [
         "event:2026-08-28-national-compute-dispatch-platform",
+        "fieldnote:2026-11-national-compute-dispatch-observability"
+      ]
+    },
+    {
+      "url": "https://www.nda.gov.cn/sjj/swdt/xwfb/1225/20261225215628469257796_mobile.html",
+      "related_ids": [
         "fieldnote:2026-11-national-compute-dispatch-observability"
       ]
     },

@@ -74,8 +74,10 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
-### 2026-12 · 31 条
+### 2026-12 · 33 条
 
+- **2026-12-31** · [Field Note — Enterprise Agent ROI：Production Adoption、真实分母与验收门](field-notes/fieldnote.2026-11-enterprise-agent-roi-evidence-gates.md) · fieldnote · Active
+- **2026-12-30** · [Field Note — 全国一体化算力网：监测、调度、结算与算电协同的验证边界](field-notes/fieldnote.2026-11-national-compute-dispatch-observability.md) · fieldnote · Active
 - **2026-12-29** · [Field Note — Kimi K3：MoE 通信负载、Kernel 与 AgentEnv 基础设施的工程取舍](field-notes/fieldnote.2026-11-kimi-k3-moe-infra-engineering.md) · fieldnote · Active
 - **2026-12-29** · [Field Note — Eian: Claude Code × Codex × Seedance AI 视频工作流](field-notes/fieldnote.2026-11-eian-video-workflow.md) · fieldnote · Active
 - **2026-12-28** · [Field Note — AgiBot Physical Reasoning：Goal×State→Decision→Action 的数据与评测设计](field-notes/fieldnote.2026-11-agibot-physical-reasoning-data.md) · fieldnote · Active
@@ -109,7 +111,7 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 38 条
+### 2026-11 · 36 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
@@ -130,13 +132,11 @@
 - **2026-11-23** · [Field Note — AG-UI：Event Stream、HITL 与前端状态一致性](field-notes/fieldnote.2026-11-agui-agent-to-frontend-protocol.md) · fieldnote · Active
 - **2026-11-19** · [World Model](concepts/concept.world-model.md) · concept · Active
 - **2026-11-19** · [Agent Harness](concepts/concept.agent-harness.md) · concept · Active
-- **2026-11-19** · [Field Note — 全国一体化算力网：监测、调度、结算与算电协同的验证边界](field-notes/fieldnote.2026-11-national-compute-dispatch-observability.md) · fieldnote · Active
 - **2026-11-18** · [Evidence Sufficiency](concepts/concept.evidence-sufficiency.md) · concept · Active
 - **2026-11-18** · [Context Engineering](concepts/concept.context-engineering.md) · concept · Active
 - **2026-11-18** · [Field Note — 工业 AI 安全三层评测：模型×应用×业务与复测闭环](field-notes/fieldnote.2026-11-industrial-ai-three-tier-safety-eval.md) · fieldnote · Active
 - **2026-11-17** · [Field Note — Orange Innovation：Agent SOC 的 Policy-as-Code、GitOps 与 Human-in-the-Loop](field-notes/fieldnote.2026-11-orange-agent-soc-gitops-policy.md) · fieldnote · Active
 - **2026-11-16** · [When does model-tiered agent orchestration outperform a single-model workflow?](debates/debate.agent-swarm-vs-single-model-economics.md) · debate · Open
-- **2026-11-16** · [Field Note — Enterprise Agent ROI：Production Adoption、真实分母与验收门](field-notes/fieldnote.2026-11-enterprise-agent-roi-evidence-gates.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — Agent External Boundary：正常任务中的替代出口、权限与副作用评测](field-notes/fieldnote.2026-11-agent-external-boundary-incident-analysis.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — Human-curated AI PRs: concise review surface and trace appendix](field-notes/fieldnote.2026-11-simon-human-curated-ai-pr.md) · fieldnote · Active
 - **2026-11-16** · [Field Note — ZONOS3-Mini: local multilingual TTS and voice QA protocol](field-notes/fieldnote.2026-11-zonos3-mini-tts-runtime.md) · fieldnote · Active

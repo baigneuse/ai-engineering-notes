@@ -2080,18 +2080,21 @@
       "title": "Field Note — 全国一体化算力网：监测、调度、结算与算电协同的验证边界",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-19",
+      "last_reviewed": "2026-12-30",
       "source_urls": [
         "https://www.nda.gov.cn/sjj/swdt/mtsy/0828/20260828204453751416091_pc.html",
         "https://wap.miit.gov.cn/jgsj/xgj/yjtxyhlht/art/2026/art_9005d2a4f273477497b42ac760cf9e54.html",
         "https://www.nda.gov.cn/sjj/swdt/xwfb/0912/20260912153754624614528_pc.html",
-        "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251020_1401085_ext.html"
+        "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251020_1401085_ext.html",
+        "https://www.nda.gov.cn/sjj/swdt/xwfb/1225/20261225215628469257796_mobile.html",
+        "https://www.nda.gov.cn/sjj/swdt/mtsy/1229/20261229211208326345812_pc.html",
+        "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_1e5f954ec70a44499acf63655c34b35e.html"
       ],
       "related_ids": [
         "concept:ai-finops",
         "event:2026-08-28-national-compute-dispatch-platform"
       ],
-      "evidence_status": "research synthesis with scoped experiments"
+      "evidence_status": "source-reviewed; synthetic microexperiment rerun 2026-12-31 (8/8); production validation not performed; historical argument partial"
     },
     {
       "id": "fieldnote:2026-11-agentcompass-reproducible-agent-eval",
@@ -2239,10 +2242,11 @@
       "title": "Field Note — Enterprise Agent ROI：Production Adoption、真实分母与验收门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-31",
       "source_urls": [
         "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
-        "https://www.snowflake.com/en/lp/radical-roi-generative-ai-short-form/"
+        "https://www.snowflake.com/en/lp/radical-roi-generative-ai-short-form/",
+        "https://www.nber.org/papers/w33795"
       ],
       "related_ids": [
         "concept:agent-evaluation",
@@ -2250,7 +2254,7 @@
         "concept:agent-governance",
         "fieldnote:2026-11-production-data-agent-evidence-map"
       ],
-      "evidence_status": "source-based research with scoped experiments"
+      "evidence_status": "source-reviewed; synthetic microexperiment rerun 2026-12-31 (9/9); production validation not performed; historical argument partial"
     },
     {
       "id": "fieldnote:2026-11-agent-external-boundary-incident-analysis",
@@ -2711,5 +2715,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-29"
+  "last_synced_at": "2026-12-31"
 }
