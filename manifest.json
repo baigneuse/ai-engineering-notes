@@ -2128,7 +2128,7 @@
       "title": "Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排与舰队运维的实际验收门",
       "category": "AI Knowledge Base / Research Field Notes",
       "status": "Active",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2027-01-01",
       "source_urls": [
         "https://www.agibot.com.cn/article/315/detail/254.html",
         "https://www.agibot.com/news/newsroom/post-130",
@@ -2142,7 +2142,7 @@
         "concept:world-model",
         "event:2026-10-23-agibot-genie-studio-2-release"
       ],
-      "evidence_status": "research synthesis with scoped experiments"
+      "evidence_status": "official announcement and AutoEval paper reviewed; synthetic Python 6/6 rerun 2027-01-01; historical SQLite result recorded; real robot integration untested"
     },
     {
       "id": "fieldnote:2026-11-ai-ready-dataset-quality-value-gates",
@@ -2715,5 +2715,5 @@
     "review_dates_present": true,
     "public_notion_urls_excluded": true
   },
-  "last_synced_at": "2026-12-31"
+  "last_synced_at": "2027-01-01"
 }

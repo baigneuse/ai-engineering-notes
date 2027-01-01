@@ -74,6 +74,10 @@
 
 ## B. Research updates · 研究内容最后复核时间（69）
 
+### 2027-01 · 1 条
+
+- **2027-01-01** · [Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排与舰队运维的实际验收门](field-notes/fieldnote.2026-11-agibot-genie-studio-ops-flywheel.md) · fieldnote · Active
+
 ### 2026-12 · 33 条
 
 - **2026-12-31** · [Field Note — Enterprise Agent ROI：Production Adoption、真实分母与验收门](field-notes/fieldnote.2026-11-enterprise-agent-roi-evidence-gates.md) · fieldnote · Active
@@ -111,13 +115,12 @@
 - **2026-12-02** · [Field Note — AgentCompass：Model × Benchmark × Harness × Environment 的可复现 Agent Eval 工程](field-notes/fieldnote.2026-11-agentcompass-reproducible-agent-eval.md) · fieldnote · Active
 - **2026-12-02** · [Field Note — Agent 任务成功≠授权合规：SABench 的 Side-effect Oracle 与 Regression Gate](field-notes/fieldnote.2026-11-agent-side-effect-aware-eval.md) · fieldnote · Active
 
-### 2026-11 · 36 条
+### 2026-11 · 35 条
 
 - **2026-11-30** · [Program synthesis vs generative visual models：任务如何选择表示与验证方式？](debates/debate.programmatic-vs-generative-visual-reasoning.md) · debate · Open
 - **2026-11-30** · [Field Note — Simon Willison：可编辑的代码驱动视觉资产与渲染反馈](field-notes/fieldnote.2026-11-code-driven-visuals.md) · fieldnote · Active
 - **2026-11-30** · [Field Note — AutoClip：语义切片、编辑计划与本地渲染分层](field-notes/fieldnote.2026-11-autoclip-plan-render.md) · fieldnote · Active
 - **2026-11-30** · [Field Note — CLI-Anything：将 GUI 软件转换为 Agent-native CLI](field-notes/fieldnote.2026-11-cli-anything-agent-native-cli.md) · fieldnote · Active
-- **2026-11-30** · [Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排与舰队运维的实际验收门](field-notes/fieldnote.2026-11-agibot-genie-studio-ops-flywheel.md) · fieldnote · Active
 - **2026-11-29** · [AI FinOps](concepts/concept.ai-finops.md) · concept · Active
 - **2026-11-28** · [Will an Agent Control Plane become a standard enterprise layer?](debates/debate.agent-control-plane-standard.md) · debate · Open
 - **2026-11-24** · [Agent Control Plane](concepts/concept.agent-control-plane.md) · concept · Active

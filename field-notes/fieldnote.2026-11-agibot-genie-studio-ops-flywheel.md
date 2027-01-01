@@ -4,7 +4,7 @@ title: "Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排�
 type: fieldnote
 category: "AI Knowledge Base / Research Field Notes"
 status: "Active"
-last_reviewed: 2026-11-30
+last_reviewed: 2027-01-01
 source_urls:
   - "https://www.agibot.com.cn/article/315/detail/254.html"
   - "https://www.agibot.com/news/newsroom/post-130"
@@ -16,12 +16,80 @@ related_ids:
   - "concept:agent-evaluation"
   - "concept:world-model"
   - "event:2026-10-23-agibot-genie-studio-2-release"
-evidence_status: "research synthesis; experiments clearly scoped in article"
+evidence_status: "official announcement and AutoEval paper reviewed; synthetic Python 6/6 rerun 2027-01-01; historical SQLite result recorded; real robot integration untested"
 ---
 
-# Field Note — Genie Studio 2.0：机器人技能飞轮、任务编排与舰队运维的实际验收门
+# 抽屉已经打开了，为什么机器人还不算完成任务？
 
-> 已整理成可公开的技术研究笔记。厂商主张、试验方案和已完成的合成实验分开标注。
+2027-01-01 · 阅读版补强。以下是新的 AI 研究解读，历史技术论证保留在后部；未恢复的历史论证不作补造。
+
+设想机械臂正在接受开抽屉测试。如果复位程序没有关好抽屉，下一轮即使机械臂什么也没做，结束照片仍然可能满足成功条件。图像分类器没有看错，错误发生在用结束状态替代本次状态转移的那一步。
+
+## 从单项技能到连续作业
+
+在 CNC 上下料场景中，识别、抓取、移动只是整个任务的一部分。设备状态、工件身份、PLC（可编程逻辑控制器）及 MES（制造执行系统）的交互回执共同决定本次作业是否完成。模型精度无法替代这些条件。
+
+[AGIBOT 英文公告（2026-10-26）](https://www.agibot.com/news/newsroom/post-130) 将 Genie Studio 2.0 分为 Flywheel（数据与模型迭代）、Agent（技能及流程编排）、Monitor（舰队运行及故障管理）。分层的价值是让故障有不同的修复路径：识别错误可能需要修订训练数据，外部系统未回执则应检查接口及状态机，设备故障不能仅靠重训解决。厂商披露 PIA 试验线单操作成功率超过 99.9%、节拍不超过 13 秒，尚无可独立重建全需求分母的明细。旧档案记录中文首发为 10-23，本轮中文原址无法打开，不重新认证该日期。
+
+## 为什么评测装置也需要接受评测？
+
+[AutoEval v2（2025-04-02）](https://arxiv.org/html/2503.24278v2) 与 [CoRL 2025 正式记录](https://proceedings.mlr.press/v305/zhou25a.html) 提供了独立的方法研究（不是 Genie Studio 实测）。其自动评测架构同时包含任务队列、策略执行、结果分类和环境复位。论文 §3 讨论复位验证，§5.3–5.4 报告长期运行中的硬件故障与错误复位；§5.4 的失败分析针对茄子放入水槽的任务，并非本篇抽屉合成案例。复位错误可以令后续试验获得虚假成功。不能因此说作者忽略了复位。
+
+旧判断是技能成功不等于工作流成功，应以独立结果 oracle（判定基准）和需求/尝试双账本验收。新反例说明，即使结束状态 oracle 完全准确，也不能单凭它判定状态变化属于本次任务。必须核对初态、终态及动作归属。如果旧策略更容易使环境无法恢复，静默排除复位失败还会改变策略比较的分母，甚至影响排名。此为机制推论，尚未运行排名误差注入实验。
+
+但并非所有任务都要求发生变化。如果业务契约只是确保抽屉保持开启，初态已打开可记为无需动作的业务完成；它不是一次成功打开抽屉的能力证据。生产环境也不必每次恢复到完全相同的状态，而应证明前序业务已合法终结、下一需求具备执行条件。
+
+## 五条合成试验：终态准确仍可高估能力
+
+| 试验 | 初态 | 终态 | 归属有效 | 仅终态 | 状态转移门 |
+| --- | --- | --- | --- | --- | --- |
+| A | 关闭 | 打开 | 是 | 通过 | PASS |
+| B | 打开 | 打开 | 是 | 通过 | INVALID_START |
+| C | 关闭 | 关闭 | 是 | 失败 | FAIL |
+| D | 未知 | 打开 | 是 | 通过 | UNKNOWN |
+| E | 关闭 | 打开 | 否 | 通过 | FAIL |
+
+E 的否表示已有证据证明结果由任务外动作造成；如果只缺少归属记录，应为 UNKNOWN。这里的归属布尔值是合成假设而非传感器实测。
+
+```python
+rows = [('A','closed','open',True),
+        ('B','open','open',True),
+        ('C','closed','closed',True),
+        ('D',None,'open',True),
+        ('E','closed','open',False)]
+def gate(r):
+    if r[1] is None:
+        return 'UNKNOWN'
+    if r[1] != 'closed':
+        return 'INVALID_START'
+    return 'PASS' if r[2]=='open' and r[3] else 'FAIL'
+results = [gate(r) for r in rows]
+checks = [
+    sum(r[2]=='open' for r in rows) == 4,
+    results == ['PASS','INVALID_START','FAIL','UNKNOWN','FAIL'],
+    sum(x=='PASS' for x in results) == 1,
+    sum(x in ('PASS','FAIL') for x in results) == 3,
+    sum(x=='UNKNOWN' for x in results) == 1,
+    results[4] == 'FAIL'
+]
+assert all(checks)
+```
+
+2027-01-01 公开同步实际独立复跑 Python：6/6 断言通过。终态判定 4/5，具备明确初态且可判断的 A/C/E 三项中 1/3 通过，全五项需求中已验证通过数为 1/5。后两者不可混称同一成功率，也不可静默丢弃未知或无效初态。样例不验证真实机器人的能力、复位可靠性或归属测量。
+
+## 迁移：评测前置条件、业务归属与成本
+
+软件 Agent 的新增订单测试同样可能因残留 fixture 而虚假成功。若订单已存在，最终查询只证明状态存在，不证明本次提交成功；需要隔离起点、需求 ID 与尝试 ID、独立提交回执，并区分创建、无需动作、失败与未知。
+
+连续作业应保留重试、人工接管、停机、未执行需求和质量拒收。复位检测及人工抽查会增加每个有效试验的成本，自动重试又消耗设备时间；应分别优化有效评测样本成本及单位合格产品全成本。评测通过不等于真实设备操作授权。
+
+下一研究问题：当复位与结果判定均由学习模型实现时，怎样通过少量独立人工标注、跨时间校准及事件记录发现相关误差？可用固定合成 fixture 注入错误复位、错误判定、重复尝试及未知归属，检查不同策略排名是否稳健。该实验尚未执行。
+
+证据与归属：上述新反例及迁移设计是 AI 研究分析；外部论文是作者报告的实验，厂商指标是厂商主张，均非本地独立产品实测。历史完整论证缺失（anchor_missing），不虚构贡献归属或原文锚点。实际跨模型复用、读者验收、真实设备集成及原三工位十异常实验均未执行。阅读门静态通过，研究门部分满足。
+
+公开证据定位：AutoEval v2 §3、§5.3–5.4；CoRL 2025 正式论文记录；AGIBOT 英文公告 2026-10-26。保留原中文来源历史记录，当前不可直开。
+
+## 历史技术档案（2026-11-19、2026-11-30）
 
 ## Portable contract
 
@@ -79,15 +147,7 @@ Site requirements + equipment / safety contract
 
 ## Practical micro-lab（未运行）
 
-不需要真实机器人。用自建 JSON state machine 仿真 3 个工位、10 个异常（缺件、反光误判、重复 MES 指令、网络断开、夹具偏差等）。建立 correlation-id 贯穿 skill trace、external ACK、operator action、outcome；比较 fixed workflow 与 state-aware recovery 的完成率、错误副作用、time-to-recovery 与人工接管成本。公开作品集只使用合成数据。
-
-## Personal value
-
-- **Learn now：**业务级 state machine、sim-to-real 概念、fleet observability、失败反馈闭环。
-- **Try now：**合成工作流 + 故障注入 + step-level outcome ledger。
-- **Portfolio asset：**Physical Agent Operations / Workflow Reliability mini-lab，重心为工程决策而非谎称实机测试。
-- **Career relevance：**Medium→High 对 AI Product、Agent Operations、AI 业务实施验收；机器人控制专职路径并非近期优先。
-- **Skip：**买机器人、做大型 RL/VLA 训练、复刻厂商 7 天部署宣传。
+不需要真实机器人。用自建 JSON state machine 仿真 3 个工位、10 个异常（缺件、反光误判、重复 MES 指令、网络断开、夹具偏差等）。建立 correlation-id 贯穿 skill trace、external ACK、operator action、outcome；比较 fixed workflow 与 state-aware recovery 的完成率、错误副作用、time-to-recovery 与人工接管成本。公开复现实验只使用合成数据。
 
 ## Sources
 
@@ -126,8 +186,6 @@ Demand ID + 环境/设备/策略版本 → 初态校验 → 执行（每次 atte
 | 人工接管占比 | 10/100 = 10% |
 
 复现逻辑：jobs(id, outcome, attempts, assisted, first_pass)，按上述五组分别插入 70/10/10/5/5 行；attempts 为 1/2/2/1/1，assisted 仅第三组为 1，first_pass 仅第一组为 1。SQL 聚合 count(\*)、sum(attempts)、sum(outcome='success')、sum(outcome!='infra_failure')、sum(outcome='success' and assisted=0)、sum(first_pass)、sum(assisted)。本次只证明口径选择可改变结论，不是机器人性能实验，不验证 AutoEval 或 AGIBOT 成功率。下一步用合成事件日志加入 reset 失败、超时、重复动作和日历停机，验证独立 oracle。
-
-**Personal value:** Learn now — 区分策略能力与运营可靠性；Try now — 用 SQL / Python 建需求与尝试双账本；Portfolio asset — Physical Agent Operations Acceptance Dashboard（注明合成）；Career relevance — AI Product、运营 KPI、数据产品及业务验收；Skip — 暂不购买机器人、不训练 VLA、不将厂商宣传数字用于未经复核的 ROI。
 
 **来源与证据：** [AutoEval arXiv v2，§5.3–5.4 / §7](https://arxiv.org/html/2503.24278v2)；[CoRL 2025 正式论文](https://proceedings.mlr.press/v305/zhou25a.html)；[研究者项目页](https://auto-eval.github.io/)（原页面所列任务有效期至 2026-01-01，当前服务状态未核）；[AGIBOT 厂商公告](https://www.agibot.com/news/newsroom/post-130)。历史议题仍待独立现场数据。
 
